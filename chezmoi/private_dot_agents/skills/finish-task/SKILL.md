@@ -1,14 +1,14 @@
 ---
 name: finish-task
-description: Merge a task's MR, transition its Jira ticket to Done, and clean up the local branch and worktree.
+description: Assess a task's MR against its ticket, merge it, transition the ticket to Done, and clean up the local branch and worktree.
 disable-model-invocation: true
 argument-hint: "[MR-iid-or-url | TICKET-KEY]"
 ---
 
 # Finish task
 
-Close out one task after review: merge, ticket, cleanup. `$ARGUMENTS` is an MR iid/URL or a ticket
-key; empty means the current branch.
+Close out one task after review: assess, merge, ticket, cleanup. `$ARGUMENTS` is an MR iid/URL or
+a ticket key; empty means the current branch.
 
 ## Steps
 
@@ -18,15 +18,23 @@ key; empty means the current branch.
 2. **Check.** Done when the MR is mergeable: out of draft (`glab mr update <iid> --ready`),
    pipeline passed, no unresolved threads, up to date with `main` (`glab mr rebase <iid>`, then
    wait for the new pipeline). Report the first failure you cannot fix, before anything merges.
-3. **Merge** with `glab mr merge <iid> --squash --remove-source-branch --yes`. Done when
+3. **Assess** whether the task is properly completed. Read the ticket (with its subtasks and
+   parent), the plan and the MR diff. Done when every acceptance item is marked done, partial or
+   missing against the diff, with a verdict.
+   - Partial or missing items: show them and ask whether to fix first or merge anyway.
+   - New issues the review surfaced (gaps, deferred work, problems found, out-of-scope
+     follow-ups): create a ticket for each under this task's parent, written to pass the cold-read
+     test of `jira-plan-breakdown` (`write-jira-ticket` structure, `atlassian-cli` to publish),
+     linked `Relates` to this task. They do not block the merge.
+4. **Merge** with `glab mr merge <iid> --squash --remove-source-branch --yes`. Done when
    `glab mr view <iid>` reads `merged`; `--yes` is unreliable, so poll, and fall back to
    `glab api -X PUT projects/:id/merge_requests/<iid>/merge`.
-4. **Ticket.** When the merged work departs significantly from the ticket (the plan's Revision
+5. **Ticket.** When the merged work departs significantly from the ticket (the plan's Revision
    Log and the MR description show scope, acceptance criteria or approach that changed), update
    the ticket to what was built and comment what changed and why. Then transition it to `Done`
    with `atlassian-cli`. For a subtask whose siblings are all `Done`, transition the parent too;
    otherwise report the parent's remaining children.
-5. **Clean up** this task's artifacts once step 3 reads `merged`; other branches stay as they are.
+6. **Clean up** this task's artifacts once step 4 reads `merged`; other branches stay as they are.
    First confirm nothing is lost: the worktree is clean (`git status --porcelain` is empty) and the
    branch tip equals the MR's head `sha` (`glab mr view <iid> --output json`). Otherwise show what
    would be discarded and ask before deleting.
@@ -39,5 +47,5 @@ key; empty means the current branch.
 
 ## Report
 
-MR state, ticket status, what was removed, siblings and dependents the merge unblocked, anything
-left.
+Verdict per acceptance item, follow-up tickets created, MR state, ticket status, what was
+removed, siblings and dependents the merge unblocked, anything left.
