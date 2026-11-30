@@ -1,5 +1,5 @@
 ---
-name: work-on
+name: start-task
 description: Start work on Jira tickets or an idea: branch, plan, approval, then execute-plan.
 disable-model-invocation: true
 argument-hint: "<TICKET-KEY>... | <idea>"

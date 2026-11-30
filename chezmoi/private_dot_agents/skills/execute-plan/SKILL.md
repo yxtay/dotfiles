@@ -1,12 +1,12 @@
 ---
 name: execute-plan
-description: Execute a plan file from plans/ step by step, verify, then commit, open an MR, review and fix. Use when asked to execute, implement or carry out a plan, or after work-on approves one.
+description: Execute a plan file from plans/ step by step, verify, then commit, open an MR, review and fix. Use when asked to execute, implement or carry out a plan, or after start-task approves one.
 argument-hint: "<plan-path> [TICKET-KEY]"
 ---
 
 # Execute plan
 
-`$ARGUMENTS`: the plan path (format: `work-on`'s `plan-format.md`) and optionally the ticket key
+`$ARGUMENTS`: the plan path (format: `start-task`'s `plan-format.md`) and optionally the ticket key
 (else take it from the branch name or plan title).
 
 ## 1. Parse
