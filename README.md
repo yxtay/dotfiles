@@ -64,6 +64,7 @@ Current skills:
 - `databricks` — Databricks jobs, clusters, pipelines, bundles, SQL warehouses, DBFS/volumes,
   and workspace objects
 - `execute-plan` — run an approved plan step by step, verify, then commit, draft MR, review and fix
+- `finish-task` — merge a task's MR, transition its Jira ticket to Done, clean up local branch/worktree
 - `glab` — GitLab merge requests, issues, CI/CD pipelines, pipeline jobs, and repositories
 - `okf` — OKF skill + wiki maintenance hook that distils cass-memory session diaries into the
   `~/wiki` OKF bundle and runs `cm reflect` daily (14-day window) to update the cass-memory playbook
