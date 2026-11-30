@@ -21,7 +21,10 @@ key; empty means the current branch.
 3. **Merge** with `glab mr merge <iid> --squash --remove-source-branch --yes`. Done when
    `glab mr view <iid>` reads `merged`; `--yes` is unreliable, so poll, and fall back to
    `glab api -X PUT projects/:id/merge_requests/<iid>/merge`.
-4. **Ticket.** Transition it to `Done` with `atlassian-cli`. For a subtask whose siblings are all
+4. **Ticket.** When the merged work departs significantly from the ticket (the plan's Revision
+   Log and the MR description show scope, acceptance criteria or approach that changed), update
+   the ticket to what was built and comment what changed and why. Then transition it to `Done`
+   with `atlassian-cli`. For a subtask whose siblings are all
    `Done`, transition the parent too; otherwise report the parent's remaining children.
 5. **Clean up** this task's artifacts once step 3 reads `merged`; other branches stay as they are.
    - Worktree: when `git worktree list` shows the branch checked out in a worktree, run

@@ -44,8 +44,9 @@ Take Jira tickets (any project) or an idea to an approved plan on its own branch
 4. **Approve.** Print the plan, seams included, and wait for the user's explicit yes; revise and
    re-present until it arrives. Then save it to `plans/NNN-<slug>.md` in the branch's checkout or
    worktree (`<app>/plans/` when the work sits in one app; `NNN` is the next number there).
-5. **In Progress.** Transition each approved ticket with `atlassian-cli`; a failure warns and
-   continues.
+5. **Ticket.** Transition each approved ticket to `In Progress` with `atlassian-cli`; a failure
+   warns and continues. When the approved plan changes the ticket's scope, acceptance criteria or
+   approach significantly, update the ticket to match and comment what changed and why.
 6. **Hand off.** Invoke `execute-plan` with the saved plan path and the ticket key. Several
    tickets: run steps 1–5 per ticket in the main session so each plan gets the user's approval,
    then run step 6 for all tickets in parallel subagents, each told its worktree path.
