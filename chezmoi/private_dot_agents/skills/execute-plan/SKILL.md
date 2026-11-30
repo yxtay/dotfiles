@@ -50,8 +50,9 @@ Done when all of these hold:
    opened as one).
 3. **Review** from this branch's directory (worktree or repo): `code-review` at `high`, then
    `security-review`.
-4. **Fix** every real finding, or dismiss it with a reason. Commit and push, then post one
-   unthreaded note on the MR (`glab mr note <iid> -m ...`) listing findings and changes.
+4. **Fix** every real finding, or dismiss it with a reason, then commit and push. Post one
+   unthreaded note on the MR (`glab mr note <iid> -m ...`) only for findings left unfixed,
+   including the dismissals; fixed findings need no note.
 
 Report the MR URL, findings fixed and dismissed, and anything left for the user. Merging and
 cleanup belong to `finish-task`.
