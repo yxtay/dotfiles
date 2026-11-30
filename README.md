@@ -58,14 +58,24 @@ pre-commit install
 
 Personal agent skills deployed by `chezmoi apply` to `~/.agents/skills/` and symlinked into `~/.claude/skills/`.
 
+The workflow skills (`start-task`, `execute-plan`, `finish-task`, `jira-plan-breakdown`) are
+Claude Code–oriented (worktrees under `.claude/worktrees/`, built-in `code-review` and
+`security-review`) and depend on skills this repo does not install: `atlassian-cli`,
+`write-jira-ticket` and `pr` from the `js-skills` Claude Code plugin (installed separately), and
+`tdd`, `to-tickets`, `grilling` and `wayfinder` from `~/.agents/skills/`.
+
 Current skills:
 
-- `acli` — Jira issues, JQL searches, sprints, boards, and Confluence pages/spaces
 - `databricks` — Databricks jobs, clusters, pipelines, bundles, SQL warehouses, DBFS/volumes,
   and workspace objects
+- `execute-plan` — run an approved plan step by step, verify, then commit, MR, review and fix
+- `finish-task` — merge a task's MR, transition its Jira ticket to Done, clean up local branch/worktree
 - `glab` — GitLab merge requests, issues, CI/CD pipelines, pipeline jobs, and repositories
+- `jira-plan-breakdown` — break a plan/spec into Jira tickets (parent, subtasks, blocking links),
+  reusing `to-tickets` slicing
 - `okf` — OKF skill + wiki maintenance hook that distils cass-memory session diaries into the
   `~/wiki` OKF bundle and runs `cm reflect` daily (14-day window) to update the cass-memory playbook
+- `start-task` — start Jira tickets or an idea: branch, plan, approval, then hand off to `execute-plan`
 - `update-summary` — standup digest from cass session index, cass-memory diaries, atuin and GitLab
   MRs, grouped by repo; supports date ranges and project filters. Ships as a skill-dir plugin whose
   `SessionEnd` hooks run `cm hook session-end` to save the diaries it reads and `cass index` (in the
