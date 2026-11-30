@@ -46,13 +46,12 @@ Done when all of these hold:
 2. **MR.** Use the repo's `.gitlab/merge_request_templates/` template if present, else the
    `pr` skill with the plan path, the ticket key (the subtask, not its parent) and a request to
    skip its template-review pause. Add sample CLI output to the description when CLI behaviour
-   changed. The MR is ready for review, not a draft (`glab mr update <iid> --ready` if it
-   opened as one).
+   changed. Open it ready for review (`glab mr update <iid> --ready` if it opened as a draft).
 3. **Review** from this branch's directory (worktree or repo): `code-review` at `high`, then
    `security-review`.
 4. **Fix** every real finding, or dismiss it with a reason, then commit and push. Post one
-   unthreaded note on the MR (`glab mr note <iid> -m ...`) only for findings left unfixed,
-   including the dismissals; fixed findings need no note.
+   unthreaded note on the MR (`glab mr note <iid> -m ...`) covering the findings left unfixed,
+   dismissals included.
 
 Report the MR URL, findings fixed and dismissed, and anything left for the user. Merging and
 cleanup belong to `finish-task`.
