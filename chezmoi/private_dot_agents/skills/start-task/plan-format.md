@@ -42,8 +42,7 @@ _No revisions yet._
 ````
 
 - Steps are vertical slices (tracer bullets): each is one behaviour, test then code at a seam the
-  user confirms at approval, with the `tdd` skill. Slices stay vertical; a step never writes all
-  the tests first.
+  user confirms at approval, with the `tdd` skill. Each step pairs its test with its code.
 - Seams: prefer the highest seam that reproduces the behaviour.
 - Docs- or config-only work has no seams: plain step titles.
 - Add a `## Design Decisions` table (option, description, chosen/rejected with reason) after Summary

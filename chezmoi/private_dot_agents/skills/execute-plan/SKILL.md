@@ -20,17 +20,18 @@ next `## Step`, `## Revision Log` or `## Verification`), Revision Log, Verificat
 Take the non-`[DONE]` steps one at a time, in order:
 
 1. Mark the step and the plan `[IN PROGRESS]`; save the file. A step found `[IN PROGRESS]` on
-   resume has partial edits: read `git status` and `git diff` and pass them to the subagent.
-2. Delegate the step to a fresh `general-purpose` subagent, giving it the Summary, Files table,
-   Design Decisions, Out of Scope, Revision Log, that step, and your digest of earlier steps'
-   reports (files touched, tests added). It reads the code first and implements the step with the
-   `tdd` skill at the plan's seams, typechecking and running single test files as it goes (the full
-   suite runs once, in Verify). For a `fix` plan the first step builds a tight failing feedback loop
-   and the regression test sits at the seam that reproduced it. It then reports (a) what changed
-   and tests run, and (b) on its own,
-   whether anything changed the step's approach, scope or location versus the plan. Without an
-   Agent tool (you run inside a subagent), do the step inline, with the same report.
-3. Resolve unresolved failures yourself or with another subagent before moving on.
+   resume has partial edits: read `git status` and `git diff` for the subagent's brief.
+2. Delegate the step to a fresh `general-purpose` subagent (when you run inside a subagent
+   yourself, do the step inline with the same report).
+   - **Brief:** the Summary, Files table, Design Decisions, Out of Scope, Revision Log, the step,
+     and your digest of earlier steps' reports (files touched, tests added).
+   - **Work:** read the code first; implement the step with the `tdd` skill at the plan's seams;
+     typecheck and run single test files as it goes, leaving the full suite to Verify. A `fix` plan
+     starts by building a tight failing feedback loop, and its regression test sits at the seam
+     that reproduced it.
+   - **Report:** (a) what changed and which tests ran; (b) separately, whether anything changed
+     the step's approach, scope or location versus the plan.
+3. Fix any failure the subagent reports as unresolved, yourself or with another subagent.
 4. Drift reported in (b): rewrite the affected steps, Files table or Design Decisions to match what
    was built and append a Revision Log entry (what changed, why). No drift: update only the status.
 5. Mark the step `[DONE]`; save the file. You are the plan file's only writer.
@@ -57,10 +58,9 @@ Then set the plan `COMPLETE`.
    changed. Open it ready for review (`glab mr update <iid> --ready` if it opened as a draft).
 3. **Review** from this branch's directory (worktree or repo): `code-review` at `high`, then
    `security-review`.
-4. **Fix** every real finding, or dismiss it with a reason, then commit and push. When findings
-   remain unfixed (dismissals included), post one unthreaded note on the MR
-   (`glab mr note <iid> -m ...`) covering them; when every finding is fixed, move on without a
-   note.
+4. **Fix** every real finding, or dismiss it with a reason, then commit and push. Post one
+   unthreaded note on the MR (`glab mr note <iid> -m ...`) covering the findings left unfixed,
+   dismissals included; a run where every finding is fixed ends here.
 
 Report the MR URL, findings fixed and dismissed, and anything left for the user. Merging and
 cleanup belong to `finish-task`.
