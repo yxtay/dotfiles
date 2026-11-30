@@ -31,8 +31,10 @@ Per non-`[DONE]` step, in order, never combined:
 
 ## 3. Verify
 
-Done when the plan is `COMPLETE`, reads as what was built (it feeds the MR description), and its
-Verification section, lint, typecheck and the full test suite all pass. Fix failures through
+Done when the plan is `COMPLETE`, reads as what was built (it feeds the MR description), every
+acceptance item in the ticket (and its subtasks) maps to something in the diff, and the plan's
+Verification section, lint, typecheck and the full test suite all pass. Fix an unmatched item, or
+state in the MR description why it is out of scope. Fix failures through
 subagents, re-running, for at most 3 cycles; then report what still fails.
 
 ## 4. Ship
