@@ -19,8 +19,12 @@ epic to file under (ask for project and epic when neither it nor the source give
    state the goal in one sentence.
 2. **Draft** — follow steps 1–4 of `~/.agents/skills/to-tickets/SKILL.md` (tracer-bullet slices,
    blocking edges, quiz you until approved); it is user-invoked, so read the file rather than
-   invoking it. Draft with `write-jira-ticket`'s structure. Each ticket is self-contained: full
-   context, what to build, acceptance criteria, nothing like "see above" or draft numbering.
+   invoking it. Draft with `write-jira-ticket`'s structure. Each subtask is self-contained: an
+   engineer or agent can do it from that ticket alone, with the context, what to build, the
+   decisions that constrain it and acceptance criteria written into the ticket. Reading the parent
+   is allowed only for shared background, and the subtask names that dependency. Sibling tickets
+   are never required reading (no "see above", no draft numbering); a blocking edge states what
+   the blocker delivers, not just its key.
 3. **Shape** — pick the parent by source:
    - Plan or spec, no ticket → one parent `Task` under the epic, slices as `Sub-task`s of it.
    - Existing Task/Story → slices as `Sub-task`s of it; do not edit it otherwise.
@@ -41,9 +45,12 @@ epic to file under (ask for project and epic when neither it nor the source give
    ```
 
    Priority is only settable via `--from-json`; set it when the source states one.
-5. **Audit** — done when: every ticket carries `ready-for-agent`; descriptions cite real keys, not
-   draft numbers (fix with `jira-write-description.sh edit`); links match the prose; no speculative
-   blockers (a docs ticket usually blocks on nothing).
+5. **Audit** — done when:
+   - each subtask passes the cold-read test: read alone, with at most its parent, you can start
+     work; if not, add the missing context;
+   - every ticket carries `ready-for-agent`;
+   - descriptions cite real keys, not draft numbers (fix with `jira-write-description.sh edit`);
+   - links match the prose, with no speculative blockers (a docs ticket usually blocks on nothing).
 
 ## Report
 
