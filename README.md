@@ -64,7 +64,6 @@ The workflow skills (`start-task`, `execute-plan`, `finish-task`, `jira-plan-bre
 
 Current skills:
 
-- `acli` — Jira issues, JQL searches, sprints, boards, and Confluence pages/spaces
 - `databricks` — Databricks jobs, clusters, pipelines, bundles, SQL warehouses, DBFS/volumes,
   and workspace objects
 - `execute-plan` — run an approved plan step by step, verify, then commit, MR, review and fix
