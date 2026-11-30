@@ -63,6 +63,7 @@ Current skills:
 - `acli` — Jira issues, JQL searches, sprints, boards, and Confluence pages/spaces
 - `databricks` — Databricks jobs, clusters, pipelines, bundles, SQL warehouses, DBFS/volumes,
   and workspace objects
+- `execute-plan` — run an approved plan step by step, verify, then commit, draft MR, review and fix
 - `glab` — GitLab merge requests, issues, CI/CD pipelines, pipeline jobs, and repositories
 - `okf` — OKF skill + wiki maintenance hook that distils cass-memory session diaries into the
   `~/wiki` OKF bundle and runs `cm reflect` daily (14-day window) to update the cass-memory playbook
@@ -70,6 +71,7 @@ Current skills:
   MRs, grouped by repo; supports date ranges and project filters. Ships as a skill-dir plugin whose
   `SessionEnd` hooks run `cm hook session-end` to save the diaries it reads and `cass index` (in the
   background) to keep the session index fresh
+- `work-on` — start Jira tickets or an idea: branch, plan, approval, then hand off to `execute-plan`
 
 Claude Code–only skills live in `~/.claude/skills/` directly: `continue` — `/continue` loads the
 last few entries of the previous session's transcript (the project session last updated before the
