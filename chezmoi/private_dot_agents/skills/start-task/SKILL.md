@@ -18,8 +18,7 @@ Take Jira tickets (any project) or an idea to an approved plan on its own branch
    - Idea: draft the ticket with `write-jira-ticket` and show the draft to the user. Create it with
      `atlassian-cli` once the user confirms the draft, the project and the parent epic, then
      continue with its key.
-   - A ticket with open blockers (links still not `Done`): stop and ask. Work too big for one
-     session goes to `wayfinder` instead of a plan.
+   - A ticket with open blockers (links still not `Done`): stop and ask.
 2. **Branch.** Done when `<type>/<key-lowercase>-<slug>` is checked out, created by:
 
    ```sh
@@ -39,9 +38,9 @@ Take Jira tickets (any project) or an idea to an approved plan on its own branch
      (`git worktree add --no-track -b <branch> .claude/worktrees/<slug> origin/main`, outside the
      sandbox), and every later step for that ticket runs inside its worktree.
 3. **Plan.** Read the repo (and `GLOSSARY.md` and ADRs in the touched area, when present, using
-   their terms), then write the plan in the format of [plan-format.md](plan-format.md). A vague
-   ticket, or one with several plausible approaches, goes through the `grilling` skill first
-   ("just plan it" skips it).
+   their terms), then write the plan in the format of [plan-format.md](plan-format.md). Tickets
+   arrive well defined (usually from `jira-plan-breakdown`), so plan from the ticket; ask only
+   about a decision it leaves open.
 4. **Approve.** Print the plan, seams included, and wait for the user's explicit yes; revise and
    re-present until it arrives. Then save it to `plans/NNN-<slug>.md` in the branch's checkout or worktree
    (`<app>/plans/` when the work sits in one app; `NNN` is the next number there).

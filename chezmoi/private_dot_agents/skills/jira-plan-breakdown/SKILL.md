@@ -17,6 +17,8 @@ epic to file under (ask for project and epic when neither it nor the source give
 
 1. **Source.** Read the plan, spec or ticket (fetch keys with `atlassian-cli`). Done when you can
    state the goal in one sentence.
+   - A vague source goes through the `grilling` skill until the goal and scope are clear.
+   - Work too big for one session goes to the user's `/wayfinder` first; say so and stop.
 2. **Draft** as tracer bullets: follow steps 1–4 of `~/.agents/skills/to-tickets/SKILL.md` (slices,
    blocking edges, quiz the user until they approve). Read the file; `to-tickets` is user-invoked, so
    invoking it fails. Structure each ticket as `write-jira-ticket` does, and write every subtask to
