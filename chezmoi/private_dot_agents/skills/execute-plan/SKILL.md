@@ -1,6 +1,6 @@
 ---
 name: execute-plan
-description: Execute a plan file from plans/ step by step, verify, then commit, open a draft MR, review and fix. Use when asked to execute, implement or carry out a plan, or after work-on approves one.
+description: Execute a plan file from plans/ step by step, verify, then commit, open an MR, review and fix. Use when asked to execute, implement or carry out a plan, or after work-on approves one.
 argument-hint: "<plan-path> [TICKET-KEY]"
 ---
 
@@ -43,10 +43,11 @@ Done when all of these hold:
 
 1. **Commit** the work and the plan (Conventional Commits, `(<KEY>)` in the title). Bump versions
    only in the release MR.
-2. **Draft MR.** Use the repo's `.gitlab/merge_request_templates/` template if present, else the
+2. **MR.** Use the repo's `.gitlab/merge_request_templates/` template if present, else the
    `pr` skill with the plan path, the ticket key (the subtask, not its parent) and a request to
    skip its template-review pause. Add sample CLI output to the description when CLI behaviour
-   changed. Confirm it is a draft (`glab mr update <iid> --draft`).
+   changed. The MR is ready for review, not a draft (`glab mr update <iid> --ready` if it
+   opened as one).
 3. **Review** from this branch's directory (worktree or repo): `code-review` at `high`, then
    `security-review`.
 4. **Fix** every real finding, or dismiss it with a reason. Commit and push, then post one

@@ -63,7 +63,7 @@ Current skills:
 - `acli` — Jira issues, JQL searches, sprints, boards, and Confluence pages/spaces
 - `databricks` — Databricks jobs, clusters, pipelines, bundles, SQL warehouses, DBFS/volumes,
   and workspace objects
-- `execute-plan` — run an approved plan step by step, verify, then commit, draft MR, review and fix
+- `execute-plan` — run an approved plan step by step, verify, then commit, MR, review and fix
 - `finish-task` — merge a task's MR, transition its Jira ticket to Done, clean up local branch/worktree
 - `glab` — GitLab merge requests, issues, CI/CD pipelines, pipeline jobs, and repositories
 - `jira-plan-breakdown` — break a plan/spec into Jira tickets (parent, subtasks, blocking links),
