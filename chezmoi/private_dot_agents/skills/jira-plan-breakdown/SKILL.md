@@ -1,6 +1,6 @@
 ---
 name: jira-plan-breakdown
-description: Break a plan, spec or conversation into Jira tickets (parent + subtasks, blocking links) and publish them.
+description: Break a plan, spec or conversation into Jira tickets (parent, subtasks, blocking links) and publish them.
 disable-model-invocation: true
 argument-hint: "[plan-path | TICKET-KEY | spec] [--epic EPIC-KEY]"
 ---
@@ -15,20 +15,20 @@ epic to file under (ask for project and epic when neither it nor the source give
 
 ## Steps
 
-1. **Source** — read the plan, spec or ticket (fetch keys with `atlassian-cli`). Done when you can
+1. **Source.** Read the plan, spec or ticket (fetch keys with `atlassian-cli`). Done when you can
    state the goal in one sentence.
-2. **Draft** — follow steps 1–4 of `~/.agents/skills/to-tickets/SKILL.md` (tracer-bullet slices,
-   blocking edges, quiz you until approved); it is user-invoked, so read the file rather than
-   invoking it. Draft with `write-jira-ticket`'s structure. Each subtask is self-contained: an
-   engineer or agent can do it from that ticket alone, with the context, what to build, the
-   decisions that constrain it and acceptance criteria written into the ticket. Reading the parent
-   is allowed only for shared background, and the subtask names that dependency. Sibling tickets
-   are never required reading (no "see above", no draft numbering); a blocking edge states what
-   the blocker delivers, not just its key.
-3. **Shape** — pick the parent by source:
-   - Plan or spec, no ticket → one parent `Task` under the epic, slices as `Sub-task`s of it.
-   - Existing Task/Story → slices as `Sub-task`s of it; do not edit it otherwise.
-   - Existing Epic → slices as `Story`s under it.
+2. **Draft** as tracer bullets: follow steps 1–4 of `~/.agents/skills/to-tickets/SKILL.md` (slices,
+   blocking edges, quiz until you approve). Read the file; `to-tickets` is user-invoked, so
+   invoking it fails. Structure each ticket as `write-jira-ticket` does, and write every subtask to
+   pass the cold-read test of step 5:
+   - It carries its own context, what to build, constraining decisions and acceptance criteria.
+   - Shared background lives in the parent, and the subtask says when to read it.
+   - Siblings are described in plain words, with real keys once they exist; a blocking edge states
+     what the blocker delivers, not only its key.
+3. **Shape.** Pick the parent by source:
+   - Plan or spec without a ticket: one parent `Task` under the epic, slices as its `Sub-task`s.
+   - Existing Task/Story: slices as its `Sub-task`s; the ticket itself stays unchanged.
+   - Existing Epic: slices as `Story`s under it.
 4. **Publish** in dependency order (blockers first), one explicit command per ticket:
 
    ```sh
@@ -37,20 +37,21 @@ epic to file under (ask for project and epic when neither it nor the source give
      --label ready-for-agent
    ```
 
-   (The helper ships with the `atlassian-cli` skill and converts Markdown→ADF; never pass raw
-   `--description`.) Then one command per blocking edge, no loops and no `--from-csv` (both fail):
+   The helper ships with `atlassian-cli` and converts Markdown→ADF for the description. Then one
+   command per blocking edge (loops and `--from-csv` fail):
 
    ```sh
    acli jira workitem link --out <BLOCKER> --in <BLOCKED> --type Blocks
    ```
 
-   Priority is only settable via `--from-json`; set it when the source states one.
-5. **Audit** — done when:
+   Priority is settable only via `--from-json`; set it when the source states one.
+5. **Audit.** Done when:
    - each subtask passes the cold-read test: read alone, with at most its parent, you can start
-     work; if not, add the missing context;
+     work; the missing context goes in when you cannot;
    - every ticket carries `ready-for-agent`;
-   - descriptions cite real keys, not draft numbers (fix with `jira-write-description.sh edit`);
-   - links match the prose, with no speculative blockers (a docs ticket usually blocks on nothing).
+   - descriptions cite real keys instead of draft numbers (fix with `jira-write-description.sh
+     edit`);
+   - links match the prose, and every blocker is real (a docs ticket usually blocks on nothing).
 
 ## Report
 
