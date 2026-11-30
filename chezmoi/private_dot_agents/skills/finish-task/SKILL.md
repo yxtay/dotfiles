@@ -27,6 +27,9 @@ key; empty means the current branch.
    with `atlassian-cli`. For a subtask whose siblings are all `Done`, transition the parent too;
    otherwise report the parent's remaining children.
 5. **Clean up** this task's artifacts once step 3 reads `merged`; other branches stay as they are.
+   First confirm nothing is lost: the worktree is clean (`git status --porcelain` is empty) and the
+   branch tip equals the MR's head `sha` (`glab mr view <iid> --output json`). Otherwise show what
+   would be discarded and ask before deleting.
    - Worktree: when `git worktree list` shows the branch checked out in a worktree, run
      `git worktree remove <path>` from the main checkout, outside the sandbox, before deleting the
      branch.

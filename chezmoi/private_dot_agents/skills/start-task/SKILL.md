@@ -33,6 +33,8 @@ Take Jira tickets (any project) or an idea to an approved plan on its own branch
      when the text gives no signal. Ask when the two disagree.
    - `<slug>`: summary lowercased, non-alphanumerics → `-`, collapsed, at most 50 chars cut at a
      hyphen.
+   - Single ticket: `git status --porcelain` is empty first, so the branch starts clean; with
+     uncommitted edits or a different in-progress branch, ask (or use a worktree).
    - Branch exists: compare it with `origin/main` (ahead/behind), report, offer to switch to it.
    - Several tickets: a worktree replaces the checkout, one per ticket
      (`git worktree add --no-track -b <branch> .claude/worktrees/<slug> origin/main`, outside the

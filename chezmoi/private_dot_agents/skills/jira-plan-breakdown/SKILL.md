@@ -35,13 +35,19 @@ epic to file under (ask for project and epic when neither it nor the source give
    - Plan or spec without a ticket: one parent `Task` under the epic, slices as its `Sub-task`s.
    - Existing Task/Story: slices as its `Sub-task`s; the ticket itself stays unchanged.
    - Existing Epic: slices as `Story`s under it.
-4. **Publish** in dependency order (blockers first), one explicit command per ticket:
+4. **Publish** in dependency order (blockers first), one explicit command per ticket. Check the
+   project's issue-type names first (the sub-task type varies, e.g. `Sub-task` or `Subtask`). A
+   failed or interrupted publish resumes: list the parent's children and create only the missing
+   tickets.
 
    ```sh
    bash <atlassian-cli skill dir>/scripts/jira-write-description.sh create \
      --project <P> --type <Type> --summary "<title>" --md <file.md> --parent <KEY> \
      --label ready-for-agent
    ```
+
+   `--label ready-for-agent` goes on leaf tickets (subtasks, or stories under an epic); a grouping
+   parent Task takes none.
 
    The helper ships with `atlassian-cli` and converts Markdown→ADF for the description. Then one
    command per blocking edge (loops and `--from-csv` fail):
@@ -54,7 +60,7 @@ epic to file under (ask for project and epic when neither it nor the source give
 5. **Audit.** Done when:
    - each subtask passes the cold-read test: read alone, with at most its parent, you can start
      work; the missing context goes in when you cannot;
-   - every ticket this run created carries `ready-for-agent`;
+   - every leaf ticket this run created carries `ready-for-agent`, and no grouping parent does;
    - descriptions cite real keys instead of draft numbers (fix with `jira-write-description.sh
      edit`);
    - links match the prose, and every blocker is real (a docs ticket usually blocks on nothing).
