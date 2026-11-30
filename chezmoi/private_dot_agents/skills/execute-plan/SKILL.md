@@ -58,7 +58,9 @@ Then set the plan `COMPLETE`.
    changed. Open it ready for review (`glab mr update <iid> --ready` if it opened as a draft).
 3. **Review** from this branch's directory (worktree or repo): `code-review` at `high`, then
    `security-review`.
-4. **Fix** every real finding, or dismiss it with a reason, then commit and push. Post one
+4. **Fix** every real finding, or dismiss it with a reason, then commit and push. A fix that
+   changes the approach or scope significantly goes into the plan too (steps, Files table, Revision
+   Log entry), in the same commit. Post one
    unthreaded note on the MR (`glab mr note <iid> -m ...`) covering the findings left unfixed,
    dismissals included; a run where every finding is fixed ends here.
 

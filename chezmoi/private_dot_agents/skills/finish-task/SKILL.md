@@ -24,8 +24,8 @@ key; empty means the current branch.
 4. **Ticket.** When the merged work departs significantly from the ticket (the plan's Revision
    Log and the MR description show scope, acceptance criteria or approach that changed), update
    the ticket to what was built and comment what changed and why. Then transition it to `Done`
-   with `atlassian-cli`. For a subtask whose siblings are all
-   `Done`, transition the parent too; otherwise report the parent's remaining children.
+   with `atlassian-cli`. For a subtask whose siblings are all `Done`, transition the parent too;
+   otherwise report the parent's remaining children.
 5. **Clean up** this task's artifacts once step 3 reads `merged`; other branches stay as they are.
    - Worktree: when `git worktree list` shows the branch checked out in a worktree, run
      `git worktree remove <path>` from the main checkout, outside the sandbox, before deleting the
