@@ -23,8 +23,12 @@ epic to file under (ask for project and epic when neither it nor the source give
    pass the cold-read test of step 5:
    - It carries its own context, what to build, constraining decisions and acceptance criteria.
    - Shared background lives in the parent, and the subtask says when to read it.
+   - It names behaviour and acceptance criteria, leaving out file paths and code snippets, which
+     go stale.
    - Siblings are described in plain words, with real keys once they exist; a blocking edge states
      what the blocker delivers, not only its key.
+   A wide refactor (one mechanical change breaking many call sites) goes as expand, then migrate
+   batches, then a contract ticket blocked by every batch.
 3. **Shape.** Pick the parent by source:
    - Plan or spec without a ticket: one parent `Task` under the epic, slices as its `Sub-task`s.
    - Existing Task/Story: slices as its `Sub-task`s; the ticket itself stays unchanged.

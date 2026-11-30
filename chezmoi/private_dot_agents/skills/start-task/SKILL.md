@@ -18,6 +18,8 @@ Take Jira tickets (any project) or an idea to an approved plan on its own branch
    - Idea: draft the ticket with `write-jira-ticket` and show the draft to the user. Create it with
      `atlassian-cli` once the user confirms the draft, the project and the parent epic, then
      continue with its key.
+   - A ticket with open blockers (links still not `Done`): stop and ask. Work too big for one
+     session goes to `wayfinder` instead of a plan.
 2. **Branch.** Done when `<type>/<key-lowercase>-<slug>` is checked out, created by:
 
    ```sh
@@ -36,11 +38,12 @@ Take Jira tickets (any project) or an idea to an approved plan on its own branch
    - Several tickets: a worktree replaces the checkout, one per ticket
      (`git worktree add --no-track -b <branch> .claude/worktrees/<slug> origin/main`, outside the
      sandbox), and every later step for that ticket runs inside its worktree.
-3. **Plan.** Read the repo, then write the plan in the format of [plan-format.md](plan-format.md).
-   A vague ticket, or one with several plausible approaches, gets 1–3 questions first (two rounds
-   at most; "just plan it" skips them).
-4. **Approve.** Print the plan and wait for the user's explicit yes; revise and re-present until it
-   arrives. Then save it to `plans/NNN-<slug>.md` in the branch's checkout or worktree
+3. **Plan.** Read the repo (and `GLOSSARY.md` and ADRs in the touched area, when present, using
+   their terms), then write the plan in the format of [plan-format.md](plan-format.md). A vague
+   ticket, or one with several plausible approaches, goes through the `grilling` skill first
+   ("just plan it" skips it).
+4. **Approve.** Print the plan, seams included, and wait for the user's explicit yes; revise and
+   re-present until it arrives. Then save it to `plans/NNN-<slug>.md` in the branch's checkout or worktree
    (`<app>/plans/` when the work sits in one app; `NNN` is the next number there).
 5. **In Progress.** Transition each approved ticket with `atlassian-cli`; a failure warns and
    continues.

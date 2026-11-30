@@ -23,8 +23,11 @@ Take the non-`[DONE]` steps one at a time, in order:
    resume has partial edits: read `git status` and `git diff` and pass them to the subagent.
 2. Delegate the step to a fresh `general-purpose` subagent, giving it the Summary, Files table,
    Design Decisions, Out of Scope, Revision Log, that step, and your digest of earlier steps'
-   reports (files touched, tests added). It reads the code first, implements the step, runs the
-   relevant tests until green, then reports (a) what changed and tests run, and (b) on its own,
+   reports (files touched, tests added). It reads the code first and implements the step with the
+   `tdd` skill at the plan's seams, typechecking and running single test files as it goes (the full
+   suite runs once, in Verify). For a `fix` plan the first step builds a tight failing feedback loop
+   and the regression test sits at the seam that reproduced it. It then reports (a) what changed
+   and tests run, and (b) on its own,
    whether anything changed the step's approach, scope or location versus the plan. Without an
    Agent tool (you run inside a subagent), do the step inline, with the same report.
 3. Resolve unresolved failures yourself or with another subagent before moving on.

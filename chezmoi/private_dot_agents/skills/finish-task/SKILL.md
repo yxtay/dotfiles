@@ -33,4 +33,5 @@ key; empty means the current branch.
 
 ## Report
 
-MR state, ticket status, what was removed, anything left.
+MR state, ticket status, what was removed, siblings and dependents the merge unblocked, anything
+left.
