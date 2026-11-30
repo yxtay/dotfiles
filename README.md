@@ -66,6 +66,8 @@ Current skills:
 - `execute-plan` — run an approved plan step by step, verify, then commit, draft MR, review and fix
 - `finish-task` — merge a task's MR, transition its Jira ticket to Done, clean up local branch/worktree
 - `glab` — GitLab merge requests, issues, CI/CD pipelines, pipeline jobs, and repositories
+- `jira-plan-breakdown` — break a plan/spec into Jira tickets (parent, subtasks, blocking links),
+  reusing `to-tickets` slicing
 - `okf` — OKF skill + wiki maintenance hook that distils cass-memory session diaries into the
   `~/wiki` OKF bundle and runs `cm reflect` daily (14-day window) to update the cass-memory playbook
 - `update-summary` — standup digest from cass session index, cass-memory diaries, atuin and GitLab
