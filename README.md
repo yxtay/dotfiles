@@ -58,6 +58,10 @@ pre-commit install
 
 Personal agent skills deployed by `chezmoi apply` to `~/.agents/skills/` and symlinked into `~/.claude/skills/`.
 
+The workflow skills (`start-task`, `execute-plan`, `finish-task`, `jira-plan-breakdown`) call
+`atlassian-cli`, `write-jira-ticket` and `pr` from the `js-skills` Claude Code plugin, `tdd` and
+`to-tickets` from `~/.agents/skills/`, and the built-in `code-review` and `security-review`.
+
 Current skills:
 
 - `acli` — Jira issues, JQL searches, sprints, boards, and Confluence pages/spaces

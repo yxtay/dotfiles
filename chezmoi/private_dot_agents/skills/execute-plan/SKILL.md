@@ -19,11 +19,14 @@ next `## Step`, `## Revision Log` or `## Verification`), Revision Log, Verificat
 
 Take the non-`[DONE]` steps one at a time, in order:
 
-1. Mark the step and the plan `[IN PROGRESS]`; save the file.
-2. Delegate the step to a fresh `general-purpose` subagent, giving it only the Summary, Files table
-   and that step. It reads the code first, implements the step, runs the relevant tests until
-   green, then reports (a) what changed and tests run, and (b) on its own, whether anything changed
-   the step's approach, scope or location versus the plan.
+1. Mark the step and the plan `[IN PROGRESS]`; save the file. A step found `[IN PROGRESS]` on
+   resume has partial edits: read `git status` and `git diff` and pass them to the subagent.
+2. Delegate the step to a fresh `general-purpose` subagent, giving it the Summary, Files table,
+   Design Decisions, Out of Scope, Revision Log, that step, and your digest of earlier steps'
+   reports (files touched, tests added). It reads the code first, implements the step, runs the
+   relevant tests until green, then reports (a) what changed and tests run, and (b) on its own,
+   whether anything changed the step's approach, scope or location versus the plan. Without an
+   Agent tool (you run inside a subagent), do the step inline, with the same report.
 3. Resolve unresolved failures yourself or with another subagent before moving on.
 4. Drift reported in (b): rewrite the affected steps, Files table or Design Decisions to match what
    was built and append a Revision Log entry (what changed, why). No drift: update only the status.
@@ -33,11 +36,13 @@ Take the non-`[DONE]` steps one at a time, in order:
 
 Done when all of these hold:
 
-- the plan is `COMPLETE` and reads as what was built, since it feeds the MR description;
+- the plan reads as what was built, since it feeds the MR description;
 - every acceptance item in the ticket (and its subtasks) maps to something in the diff; an
   unmatched item is fixed, or the MR description says why it is out of scope;
 - the plan's Verification section, lint, typecheck and the full test suite pass. Fix failures
   through subagents for at most 3 cycles, then report what still fails.
+
+Then set the plan `COMPLETE`.
 
 ## 4. Ship
 
@@ -49,9 +54,10 @@ Done when all of these hold:
    changed. Open it ready for review (`glab mr update <iid> --ready` if it opened as a draft).
 3. **Review** from this branch's directory (worktree or repo): `code-review` at `high`, then
    `security-review`.
-4. **Fix** every real finding, or dismiss it with a reason, then commit and push. Post one
-   unthreaded note on the MR (`glab mr note <iid> -m ...`) covering the findings left unfixed,
-   dismissals included.
+4. **Fix** every real finding, or dismiss it with a reason, then commit and push. When findings
+   remain unfixed (dismissals included), post one unthreaded note on the MR
+   (`glab mr note <iid> -m ...`) covering them; when every finding is fixed, move on without a
+   note.
 
 Report the MR URL, findings fixed and dismissed, and anything left for the user. Merging and
 cleanup belong to `finish-task`.

@@ -24,8 +24,9 @@ key; empty means the current branch.
 4. **Ticket.** Transition it to `Done` with `atlassian-cli`. For a subtask whose siblings are all
    `Done`, transition the parent too; otherwise report the parent's remaining children.
 5. **Clean up** this task's artifacts once step 3 reads `merged`; other branches stay as they are.
-   - Worktree (branch under `.claude/worktrees/`): `git worktree remove <path>`, from the main
-     checkout, outside the sandbox.
+   - Worktree: when `git worktree list` shows the branch checked out in a worktree, run
+     `git worktree remove <path>` from the main checkout, outside the sandbox, before deleting the
+     branch.
    - Main checkout: `git checkout main && git pull --ff-only`.
    - `git branch -D <branch>` (a squash merge leaves it looking unmerged), then
      `git fetch --prune`.

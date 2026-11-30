@@ -7,8 +7,8 @@ argument-hint: "[plan-path | TICKET-KEY | spec] [--epic EPIC-KEY]"
 
 # Jira plan breakdown
 
-Turn a plan into Jira tickets: slice it, get your approval, publish with parent links and blocking
-edges. Jira site `sgtechstack.atlassian.net`; all Jira writes go through `atlassian-cli`.
+Turn a plan into Jira tickets: slice it, get the user's approval, publish with parent links and
+blocking edges. Jira site `sgtechstack.atlassian.net`; all Jira writes go through `atlassian-cli`.
 
 `$ARGUMENTS`: a plan/spec path, a Jira key, or nothing (use the conversation); `--epic` names the
 epic to file under (ask for project and epic when neither it nor the source gives one).
@@ -18,7 +18,7 @@ epic to file under (ask for project and epic when neither it nor the source give
 1. **Source.** Read the plan, spec or ticket (fetch keys with `atlassian-cli`). Done when you can
    state the goal in one sentence.
 2. **Draft** as tracer bullets: follow steps 1–4 of `~/.agents/skills/to-tickets/SKILL.md` (slices,
-   blocking edges, quiz until you approve). Read the file; `to-tickets` is user-invoked, so
+   blocking edges, quiz the user until they approve). Read the file; `to-tickets` is user-invoked, so
    invoking it fails. Structure each ticket as `write-jira-ticket` does, and write every subtask to
    pass the cold-read test of step 5:
    - It carries its own context, what to build, constraining decisions and acceptance criteria.
@@ -48,7 +48,7 @@ epic to file under (ask for project and epic when neither it nor the source give
 5. **Audit.** Done when:
    - each subtask passes the cold-read test: read alone, with at most its parent, you can start
      work; the missing context goes in when you cannot;
-   - every ticket carries `ready-for-agent`;
+   - every ticket this run created carries `ready-for-agent`;
    - descriptions cite real keys instead of draft numbers (fix with `jira-write-description.sh
      edit`);
    - links match the prose, and every blocker is real (a docs ticket usually blocks on nothing).
