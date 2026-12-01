@@ -44,7 +44,8 @@ Take Jira tickets (any project) or an idea to an approved plan on its own branch
    arrive well defined (usually from `jira-plan-breakdown`), so plan from the ticket; ask only
    about a decision it leaves open.
 4. **Approve.** Print the plan, seams included, and wait for the user's explicit yes; revise and
-   re-present until it arrives. Then save it to `plans/NNN-<slug>.md` in the branch's checkout or
+   re-present until it arrives. Open Questions must be `None.` first: ask the user each one. Then
+   save it to `plans/NNN-<slug>.md` in the branch's checkout or
    worktree (`<app>/plans/` when the work sits in one app; `NNN` is the next number there).
 5. **Ticket.** Transition each approved ticket to `In Progress` with `atlassian-cli`; a failure
    warns and continues. When the approved plan changes the ticket's scope, acceptance criteria or
