@@ -58,7 +58,7 @@ steps resume a run); fresh subagent per step; commit and push per step; one work
 
 | # | Gap | Fix | Status |
 | --- | --- | --- | --- |
-| 1 | `finish-task` merges with no human review of the diff | "mergeable" requires ≥1 human approval (`glab mr approvals`); enforce server-side too | skill edit |
+| 1 | `finish-task` merges with no human review of the diff | **Dropped**: the skill is human-invoked and the user reviews the MR before running it | n/a |
 | 2 | Verify never runs the app | `execute-plan` §3 runs the app via `run` skill when runtime behaviour changed; evidence in MR | skill edit |
 | 3 | Nothing enforced deterministically | `Stop`/`SubagentStop` lint+typecheck hook; `PreToolUse` block on `glab mr merge` unless pipeline `success` | **needs decision** |
 | 4 | Ticket/MR text is untrusted input; sandbox network allowlist uses TLD wildcards | Treat ticket text as data, stop on out-of-repo asks; narrow `sandbox.network.allowedDomains` | skill edit + **decision** |
