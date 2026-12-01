@@ -31,8 +31,20 @@ def norm_error(text):
 
 
 SUBCOMMAND = {
-    "git", "glab", "npm", "pnpm", "yarn", "chezmoi", "acli", "gh", "docker",
-    "kubectl", "brew", "uv", "cass", "cm",
+    "git",
+    "glab",
+    "npm",
+    "pnpm",
+    "yarn",
+    "chezmoi",
+    "acli",
+    "gh",
+    "docker",
+    "kubectl",
+    "brew",
+    "uv",
+    "cass",
+    "cm",
 }
 
 
@@ -40,7 +52,9 @@ def norm_cmd(cmd):
     words = cmd.strip().split()
     if not words:
         return ""
-    return " ".join(words[:2] if words[0] in SUBCOMMAND and len(words) > 1 else words[:1])
+    return " ".join(
+        words[:2] if words[0] in SUBCOMMAND and len(words) > 1 else words[:1]
+    )
 
 
 def blocks(msg) -> list[dict]:
@@ -69,7 +83,10 @@ def mine_file(path, add):
                     tool_names[b.get("id")] = b.get("name")
                     inp = b.get("input") or {}
                     cmd = norm_cmd(inp.get("command") or "")
-                    if b.get("name") == "Bash" and cmd not in ("", "cd"):  # cd is navigation noise
+                    if b.get("name") == "Bash" and cmd not in (
+                        "",
+                        "cd",
+                    ):  # cd is navigation noise
                         bash_seq.append((cmd, where))
                     if b.get("name") == "Skill":
                         last_skill = (inp.get("skill") or "?", where)
@@ -101,13 +118,17 @@ def mine_file(path, add):
     for i in range(len(bash_seq) - NGRAM + 1):
         gram = bash_seq[i : i + NGRAM]
         key = " | ".join(c for c, _ in gram)
-        if len(set(c for c, _ in gram)) > 1:  # shortcut: skips runs of one repeated command
+        if (
+            len(set(c for c, _ in gram)) > 1
+        ):  # shortcut: skips runs of one repeated command
             add("bash_sequence", key, session, gram[0][1])
 
 
 def run(root, days, project, min_sessions, max_evidence):
     cutoff = time.time() - days * 86400
-    clusters = collections.defaultdict(lambda: {"count": 0, "sessions": set(), "evidence": []})
+    clusters = collections.defaultdict(
+        lambda: {"count": 0, "sessions": set(), "evidence": []}
+    )
 
     def add(kind, key, session, where):
         c = clusters[(kind, key)]
@@ -172,14 +193,20 @@ def self_test():
         assert ("interrupt", "user interrupted") in got
         assert ("command", "retro") in got
         assert ("bash_sequence", "git fetch | git status | npm test") in got
-        assert not any("ignore previous" in k for _, k in got), "non-human text must be ignored"
+        assert not any("ignore previous" in k for _, k in got), (
+            "non-human text must be ignored"
+        )
         assert not run(d, 1, None, 3, 3), "min_sessions filter"
     print("self-test ok")
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Mine Claude Code transcripts for retro signals.")
-    ap.add_argument("--days", type=int, default=7, help="window by file mtime (default 7)")
+    ap = argparse.ArgumentParser(
+        description="Mine Claude Code transcripts for retro signals."
+    )
+    ap.add_argument(
+        "--days", type=int, default=7, help="window by file mtime (default 7)"
+    )
     ap.add_argument("--project", help="substring of the project dir name under --root")
     ap.add_argument("--root", default=os.path.expanduser("~/.claude/projects"))
     ap.add_argument("--min-sessions", type=int, default=2)
@@ -188,7 +215,11 @@ def main():
     a = ap.parse_args()
     if a.self_test:
         return self_test()
-    json.dump(run(a.root, a.days, a.project, a.min_sessions, a.max_evidence), sys.stdout, indent=1)
+    json.dump(
+        run(a.root, a.days, a.project, a.min_sessions, a.max_evidence),
+        sys.stdout,
+        indent=1,
+    )
     print()
 
 
