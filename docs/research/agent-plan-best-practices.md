@@ -82,7 +82,7 @@ effects; below are the owner's stated positions.
   indented transcripts/diffs under "Artifacts and Notes" and prescribes signatures [O1]; Spec Kit
   moves them out [S1]; Cursor lists "code references" (pointers) [C2].
 
-## 3. Gap analysis vs `start-task/plan-format.md`
+## 3. Gap analysis vs `start-task/plan-template.md`
 
 Already aligned: Summary (purpose), Out of Scope, TDD vertical slices with failing test first,
 status headers (cf. Progress / `passes`), Revision Log (living document), plan-level Verification,
@@ -113,7 +113,7 @@ Suggested additions (all small; each one line or one column):
 9. **Risky steps (migrations, destructive ops): one line "re-run safe? rollback".** [O1].
    Skip for ordinary steps.
 10. **Verification: require evidence** (command and output) in the report, not "tests pass". [A1].
-    This is an execute-plan wording change, not a plan-format change.
+    This is an execute-plan wording change, not a plan-template change.
 
 Suggested removals / non-additions:
 

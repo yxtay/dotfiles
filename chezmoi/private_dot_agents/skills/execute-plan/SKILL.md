@@ -6,8 +6,8 @@ argument-hint: "<plan-path> [TICKET-KEY]"
 
 # Execute plan
 
-`$ARGUMENTS`: the plan path (format: `start-task`'s `plan-format.md`) and optionally the ticket key
-(else take it from the branch name or plan title).
+`$ARGUMENTS`: the plan path (template: `start-task`'s `plan-template.md`) and optionally the
+ticket key (else take it from the branch name or plan title).
 
 ## 1. Parse
 

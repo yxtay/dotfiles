@@ -1,4 +1,4 @@
-# Plan format
+# Plan template
 
 `execute-plan` parses the `## Step N [STATUS]: Title` headers; keep them exactly.
 

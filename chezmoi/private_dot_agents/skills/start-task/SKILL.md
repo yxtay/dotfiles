@@ -42,7 +42,7 @@ Take Jira tickets (any project) or an idea to an approved plan on its own branch
      (`git worktree add --no-track -b <branch> .claude/worktrees/<slug> origin/main`, outside the
      sandbox), and every later step for that ticket runs inside its worktree.
 3. **Plan.** Read the repo (and `GLOSSARY.md` and ADRs in the touched area, when present, using
-   their terms), then write the plan in the format of [plan-format.md](plan-format.md). Tickets
+   their terms), then write the plan from [plan-template.md](plan-template.md). Tickets
    arrive well defined (usually from `jira-plan-breakdown`), so plan from the ticket; ask only
    about a decision it leaves open.
 4. **Approve.** Print the plan, seams included, and wait for the user's explicit yes; revise and
