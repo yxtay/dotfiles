@@ -127,33 +127,34 @@ For ranges ≤ 7 days, process in a single pass.
    ```sh
    acli jira workitem search --limit 100 --json \
      --jql 'status CHANGED BY currentUser() DURING ("<start-date> 00:00", "<end-date> 23:59")' \
-     --fields "key,summary,status" 2>/dev/null \
+     --fields "key,summary,status" \
      | jq '[.[] | {key, summary: .fields.summary, status: .fields.status.name}]'
    ```
 
    `status` is the ticket's current status, which may be later than the transition in the range.
+   Let errors show (no `2>/dev/null`): a rejected field or expired login otherwise reads as "no
+   transitions".
 
-7. **Synthesize** — sessions are returned in chronological order. Group by `workspace` yourself during
-   synthesis; preserve that chronological order within each group. Extract every distinct concrete
-   task or change per repo. Shell history fills gaps; session summaries supply intent. MR data from
-   step 5 adds concrete merge/review activity; Jira data from step 6 adds ticket titles and
-   outcomes. One bullet per logical task, deduplicated across all
-   sources.
+7. **Synthesize** — sessions are returned in chronological order. Group by `workspace` yourself
+   during synthesis, keeping that order within each group. Extract every distinct concrete task or
+   change per repo, one bullet per logical task, deduplicated across all sources:
+   - Session summaries supply intent; shell history fills gaps.
+   - MR data (step 5) adds merge/review activity.
+   - Jira data (step 6) adds ticket titles and outcomes.
 
-   **References** — cite the Jira ticket, not the MR/PR number. Take keys matching
-   `[A-Z][A-Z0-9]+-[0-9]+` from MR titles, `source_branch`, diary text and commit messages in shell
-   history, and attach each to its task as `(KEY)`; a task with several tickets lists them
-   comma-separated. Only a task with no Jira key falls back to `!<iid>` (GitLab) or `#<n>` (GitHub).
-   Never list both. Do not look up other tickets in Jira; use only keys already in the data,
-   including those from step 6. A step 6 ticket that matches no task goes under `Other` as
-   `<verb> <summary> (KEY)`, with the verb taken from its status (for example "Close" for Done).
+   **References** — cite the Jira ticket. Take keys matching `[A-Z][A-Z0-9]+-[0-9]+` from MR
+   titles, `source_branch`, diary text, commit messages in shell history and step 6, and end the
+   task with `(KEY)`; several tickets are comma-separated. A task with no key ends with `!<iid>`
+   (GitLab) or `#<n>` (GitHub). Every key comes from the loaded data; Jira is queried only in
+   step 6. A step 6 ticket that matches no task goes under `Other` as `<verb> <summary> (KEY)`,
+   the verb taken from its status (for example "Close" for Done).
 
 8. **Output** — fenced code block only. One bullet per task ≤12 words.
    Nest sub-tasks one level deep only when genuinely distinct. Skip exploration-only sessions.
    Terminals don't wrap lines inside a code fence, so long lines get clipped. Aim for lines of
    about 90 characters or fewer, indent included (a guideline, not a hard limit). When asked for
    more detail, add sub-bullets rather than lengthening a bullet.
-   Put the reference at the end of the bullet, inside the word and line budget.
+   The reference counts toward the 12 words and the line width.
    Aggregate all tasks across the entire date range — do not split or label by date.
    Apply `--project` filter: drop repos whose path doesn't contain the pattern;
    omit `Other` when filter is active.
