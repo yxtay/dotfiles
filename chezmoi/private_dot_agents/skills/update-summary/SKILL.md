@@ -23,10 +23,10 @@ Parse `$ARGUMENTS` (order-independent):
 
 ## Steps
 
-Execution order: `[1 ‖ 2] → [3 ‖ 4 ‖ 5] → 6 → 7`
+Execution order: `[1 ‖ 2] → [3 ‖ 4 ‖ 5 ‖ 6] → 7 → 8`
 
 **Chunking**: if the range spans more than 7 days, split into weekly sub-ranges and run
-`[3 ‖ 4 ‖ 5] → 6` independently for each week, then merge all per-week syntheses before step 7.
+`[3 ‖ 4 ‖ 5 ‖ 6] → 7` independently for each week, then merge all per-week syntheses before step 8.
 For ranges ≤ 7 days, process in a single pass.
 
 1. **Resolve dates** — interpret dates in the local timezone. Get the offset with:
@@ -47,7 +47,7 @@ For ranges ≤ 7 days, process in a single pass.
    ```
 
    Incremental; run `cass index --full` only if `cass health --json` reports `not_initialized`.
-   If cass is missing or the index fails, note "cass unavailable" and continue with steps 4–5.
+   If cass is missing or the index fails, note "cass unavailable" and continue with steps 4–6.
 
 3. **Load sessions**:
 
@@ -106,29 +106,60 @@ For ranges ≤ 7 days, process in a single pass.
    glab api --hostname "$HOST" \
      "/merge_requests?scope=created_by_me&state=all&created_after=<start>&created_before=<end>" \
      2>/dev/null \
-     | jq '[.[] | {iid, title, web_url, project_path: .references.full, state, role: "author"}]'
+     | jq '[.[] | {iid, title, source_branch, web_url, state, role: "author",
+         project_path: .references.full}]'
 
    # MRs approved by me
    me_id=$(glab api --hostname "$HOST" /user 2>/dev/null | jq -r '.id')
    q="approved_by_ids[]=$me_id&state=merged&created_after=<start>&created_before=<end>"
    glab api --hostname "$HOST" "/merge_requests?$q" 2>/dev/null \
-     | jq '[.[] | {iid, title, web_url, project_path: .references.full, state, role: "approved"}]'
+     | jq '[.[] | {iid, title, source_branch, web_url, state, role: "approved",
+         project_path: .references.full}]'
    ```
 
    Deduplicate by `(host, iid, project_path)`. Use `project_path` to match MRs to session `workspace`s
    during synthesis; unmatched MRs go under `Other`.
 
-6. **Synthesize** — sessions are returned in chronological order. Group by `workspace` yourself during
-   synthesis; preserve that chronological order within each group. Extract every distinct concrete
-   task or change per repo. Shell history fills gaps; session summaries supply intent. MR data from
-   step 5 adds concrete merge/review activity. One bullet per logical task, deduplicated across all
-   sources.
+6. **Load Jira tickets** — skip entire step if `acli` is not installed or not authenticated.
+   List tickets I transitioned or created in the range. JQL reads dates in Jira's timezone, so
+   use the local dates here, not the UTC values. Let errors show (no `2>/dev/null`): a rejected
+   field or expired login otherwise reads as "no tickets".
 
-7. **Output** — fenced code block only. One bullet per task ≤12 words.
+   ```sh
+   s="<start-date> 00:00"; e="<end-date> 23:59"
+   jira() {  # $1 = kind, $2 = JQL
+     acli jira workitem search --limit 100 --json --jql "$2" --fields "key,summary,status" \
+       | jq --arg kind "$1" '[.[] | {key, summary: .fields.summary,
+           status: .fields.status.name, kind: $kind}]'
+   }
+   jira transitioned "status CHANGED BY currentUser() DURING (\"$s\", \"$e\")"
+   jira created "reporter = currentUser() AND created >= \"$s\" AND created <= \"$e\""
+   ```
+
+   `status` is the ticket's current status, which may be later than the transition in the range.
+   A ticket in both lists keeps both kinds.
+
+7. **Synthesize** — sessions are returned in chronological order. Group by `workspace` yourself
+   during synthesis, keeping that order within each group. Extract every distinct concrete task or
+   change per repo, one bullet per logical task, deduplicated across all sources:
+   - Session summaries supply intent; shell history fills gaps.
+   - MR data (step 5) adds merge/review activity.
+   - Jira data (step 6) adds ticket titles and outcomes.
+
+   **References** — cite the Jira ticket. Take keys matching `[A-Z][A-Z0-9]+-[0-9]+` from MR
+   titles, `source_branch`, diary text, commit messages in shell history and step 6, and end the
+   task with `(KEY)`; several tickets are comma-separated. A task with no key ends with `!<iid>`
+   (GitLab) or `#<n>` (GitHub). Every key comes from the loaded data; Jira is queried only in
+   step 6. A step 6 ticket that matches no task goes under `Other` as `<verb> <summary> (KEY)`,
+   the verb "File" for kind `created`, else taken from its status (for example "Close" for
+   Done).
+
+8. **Output** — fenced code block only. One bullet per task ≤12 words.
    Nest sub-tasks one level deep only when genuinely distinct. Skip exploration-only sessions.
    Terminals don't wrap lines inside a code fence, so long lines get clipped. Aim for lines of
    about 90 characters or fewer, indent included (a guideline, not a hard limit). When asked for
    more detail, add sub-bullets rather than lengthening a bullet.
+   The reference counts toward the 12 words and the line width.
    Aggregate all tasks across the entire date range — do not split or label by date.
    Apply `--project` filter: drop repos whose path doesn't contain the pattern;
    omit `Other` when filter is active.
@@ -136,10 +167,10 @@ For ranges ≤ 7 days, process in a single pass.
 ````text
 ```
 - `<repo-path>`
-  - <task>
+  - <task> (<JIRA-KEY>)
     - <sub-task if distinct>
 - `<repo-path-2>`
-  - <task>
+  - <task without a ticket> (!<iid>)
 - Other                ← omitted when --project filter active
   - <task not tied to a repo>
 ```
