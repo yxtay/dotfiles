@@ -83,9 +83,6 @@ Current skills:
   `SessionEnd` hooks run `cm hook session-end` to save the diaries it reads and `cass index` (in the
   background) to keep the session index fresh
 
-Research notes behind the workflow skills (cited, with unverified claims marked) are in
-`docs/research/`.
-
 Claude Code–only skills live in `~/.claude/skills/` directly: `continue` — `/continue` loads the
 last few entries of the previous session's transcript (the project session last updated before the
 current one started) and pulls more context only where needed.
