@@ -120,20 +120,24 @@ For ranges ≤ 7 days, process in a single pass.
    Deduplicate by `(host, iid, project_path)`. Use `project_path` to match MRs to session `workspace`s
    during synthesis; unmatched MRs go under `Other`.
 
-6. **Load Jira transitions** — skip entire step if `acli` is not installed or not authenticated.
-   List tickets I moved to a new status in the range. JQL reads dates in Jira's timezone, so use
-   the local dates here, not the UTC values:
+6. **Load Jira tickets** — skip entire step if `acli` is not installed or not authenticated.
+   List tickets I transitioned or created in the range. JQL reads dates in Jira's timezone, so
+   use the local dates here, not the UTC values. Let errors show (no `2>/dev/null`): a rejected
+   field or expired login otherwise reads as "no tickets".
 
    ```sh
-   acli jira workitem search --limit 100 --json \
-     --jql 'status CHANGED BY currentUser() DURING ("<start-date> 00:00", "<end-date> 23:59")' \
-     --fields "key,summary,status" \
-     | jq '[.[] | {key, summary: .fields.summary, status: .fields.status.name}]'
+   s="<start-date> 00:00"; e="<end-date> 23:59"
+   jira() {  # $1 = kind, $2 = JQL
+     acli jira workitem search --limit 100 --json --jql "$2" --fields "key,summary,status" \
+       | jq --arg kind "$1" '[.[] | {key, summary: .fields.summary,
+           status: .fields.status.name, kind: $kind}]'
+   }
+   jira transitioned "status CHANGED BY currentUser() DURING (\"$s\", \"$e\")"
+   jira created "reporter = currentUser() AND created >= \"$s\" AND created <= \"$e\""
    ```
 
    `status` is the ticket's current status, which may be later than the transition in the range.
-   Let errors show (no `2>/dev/null`): a rejected field or expired login otherwise reads as "no
-   transitions".
+   A ticket in both lists keeps both kinds.
 
 7. **Synthesize** — sessions are returned in chronological order. Group by `workspace` yourself
    during synthesis, keeping that order within each group. Extract every distinct concrete task or
@@ -147,7 +151,8 @@ For ranges ≤ 7 days, process in a single pass.
    task with `(KEY)`; several tickets are comma-separated. A task with no key ends with `!<iid>`
    (GitLab) or `#<n>` (GitHub). Every key comes from the loaded data; Jira is queried only in
    step 6. A step 6 ticket that matches no task goes under `Other` as `<verb> <summary> (KEY)`,
-   the verb taken from its status (for example "Close" for Done).
+   the verb "File" for kind `created`, else taken from its status (for example "Close" for
+   Done).
 
 8. **Output** — fenced code block only. One bullet per task ≤12 words.
    Nest sub-tasks one level deep only when genuinely distinct. Skip exploration-only sessions.
