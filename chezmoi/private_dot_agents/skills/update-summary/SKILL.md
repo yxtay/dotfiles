@@ -127,9 +127,8 @@ For ranges ≤ 7 days, process in a single pass.
    ```sh
    acli jira workitem search --limit 100 --json \
      --jql 'status CHANGED BY currentUser() DURING ("<start-date> 00:00", "<end-date> 23:59")' \
-     --fields "key,summary,status,parent" 2>/dev/null \
-     | jq '[.[] | {key, summary: .fields.summary, status: .fields.status.name,
-         parent: .fields.parent.key}]'
+     --fields "key,summary,status" 2>/dev/null \
+     | jq '[.[] | {key, summary: .fields.summary, status: .fields.status.name}]'
    ```
 
    `status` is the ticket's current status, which may be later than the transition in the range.
