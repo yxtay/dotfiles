@@ -1,6 +1,6 @@
 ---
 name: start-task
-description: Start work on Jira tickets or an idea: branch, plan, approval, then execute-plan.
+description: Start work on Jira tickets or an idea, from branch and plan through approval to execute-plan.
 disable-model-invocation: true
 argument-hint: "<TICKET-KEY>... | <idea>"
 ---
