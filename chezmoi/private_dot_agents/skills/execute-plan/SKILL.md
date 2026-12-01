@@ -1,6 +1,6 @@
 ---
 name: execute-plan
-description: Execute a plan file from plans/ step by step, verify, then commit, open an MR, review and fix. Use when asked to execute, implement or carry out a plan, or after start-task approves one.
+description: Execute an approved plan from plans/ step by step, verify, then commit, open an MR, review and fix. Use after start-task approves a plan, or when asked to execute one.
 argument-hint: "<plan-path> [TICKET-KEY]"
 ---
 
@@ -28,9 +28,8 @@ Take the non-`[DONE]` steps one at a time, in order:
      tests added).
    - **Work:** read the code first; implement the step with the `tdd` skill at the plan's seams;
      typecheck and run single test files as it goes, leaving the full suite to Verify. A `fix` plan
-     starts by building a tight failing feedback loop, and its regression test sits at the seam
-     that reproduced it. Never edit, delete or skip a test to get it green; a test that looks wrong
-     goes in the report.
+     starts with a tight loop that goes red on the bug, and its regression test sits at the seam
+     that reproduced it. Tests stay as written: one that looks wrong goes in the report.
    - **Report:** (a) what changed and which tests ran, with the step's `Done when` command and its
      output as evidence; (b) separately, whether anything changed the step's approach, scope or
      location versus the plan.
@@ -47,9 +46,9 @@ Done when all of these hold:
 
 - the plan reads as what was built, since it feeds the MR description;
 - every acceptance item in the ticket (and its subtasks) maps to something in the diff, judged by a
-  read-only reviewer subagent (agents grade their own work too kindly) given only the ticket and
-  `git diff origin/main...HEAD`, with the plan's `Covers:` tags as a cross-check; an unmatched item
-  is fixed, or the MR description says why it is out of scope;
+  read-only reviewer subagent given only the ticket and `git diff origin/main...HEAD` (an author
+  grades its own work too kindly), with the plan's `Covers:` tags as a cross-check; an unmatched
+  item is fixed, or the MR description says why it is out of scope;
 - no test was weakened: list test files changed or deleted against `origin/main` and grep the diff
   for added `skip`, `only` or `xfail`; each removal or skip is justified in the MR description;
 - when runtime behaviour changed, the app was run with the `run` skill and the evidence (command
@@ -69,7 +68,7 @@ Then set the plan `COMPLETE`.
    skip its template-review pause. Add sample CLI output to the description when CLI behaviour
    changed. Open it ready for review (`glab mr update <iid> --ready` if it opened as a draft).
 3. **Pipeline.** Poll the MR's pipeline until it finishes. A failed job: read its log
-   (`glab ci trace <job-id>`), fix and push, within the same 3-cycle budget as Verify, before review.
+   (`glab ci trace <job-id>`), then fix and push, within Verify's 3-cycle budget, before review.
 4. **Review** from this branch's directory (worktree or repo): `code-review` at `high`, then
    `security-review`.
 5. **Fix** every real finding, or dismiss it with a reason, then commit and push. A fix that
