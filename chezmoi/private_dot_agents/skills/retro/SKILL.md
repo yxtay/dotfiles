@@ -40,10 +40,15 @@ it says. Redact secrets before quoting.
    - a fact every session in one repo needs: an AGENTS.md line, or a path-scoped rule;
    - durable cross-project knowledge: the `~/wiki` concept (amend in place);
    - permission or sandbox friction: hand off to `fewer-permission-prompts`.
-7. **Present** the ranked proposals. Each gives its type, target file, the smallest diff, one line
-   of why, 2–3 evidence links (`cass view <path> -n <line> -C 3`), and for a skill change a test
-   scenario drawn from the sessions that triggered it. Done when the user has picked which to apply.
-8. **Apply** only the picked ones, editing the chezmoi source, not the deployed copy. Edit, don't
+7. **Research** each candidate classified as a new skill or a skill edit: use the `research` skill
+   to find current best practice for that task and for writing the skill, from primary sources
+   (vendor docs, first-party posts, specs). Done when the proposal's design cites what it follows
+   and notes where it departs; a claim without a primary source is marked unverified.
+8. **Present** the ranked proposals. Each gives its type, target file, the smallest diff, one line
+   of why, 2–3 evidence links (`cass view <path> -n <line> -C 3`), the sources from step 7, and for
+   a skill change a test scenario drawn from the sessions that triggered it. Done when the user has
+   picked which to apply.
+9. **Apply** only the picked ones, editing the chezmoi source, not the deployed copy. Edit, don't
    add: when the target file is near 200 lines, remove or merge one line for each added. Change only
    the lines that matter; never regenerate a file. A new or changed skill goes through
    `skill-creator` and its evals before it is committed; commit each proposal on its own.
