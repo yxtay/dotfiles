@@ -106,13 +106,15 @@ For ranges ≤ 7 days, process in a single pass.
    glab api --hostname "$HOST" \
      "/merge_requests?scope=created_by_me&state=all&created_after=<start>&created_before=<end>" \
      2>/dev/null \
-     | jq '[.[] | {iid, title, web_url, project_path: .references.full, state, role: "author"}]'
+     | jq '[.[] | {iid, title, source_branch, web_url, state, role: "author",
+         project_path: .references.full}]'
 
    # MRs approved by me
    me_id=$(glab api --hostname "$HOST" /user 2>/dev/null | jq -r '.id')
    q="approved_by_ids[]=$me_id&state=merged&created_after=<start>&created_before=<end>"
    glab api --hostname "$HOST" "/merge_requests?$q" 2>/dev/null \
-     | jq '[.[] | {iid, title, web_url, project_path: .references.full, state, role: "approved"}]'
+     | jq '[.[] | {iid, title, source_branch, web_url, state, role: "approved",
+         project_path: .references.full}]'
    ```
 
    Deduplicate by `(host, iid, project_path)`. Use `project_path` to match MRs to session `workspace`s
@@ -124,11 +126,18 @@ For ranges ≤ 7 days, process in a single pass.
    step 5 adds concrete merge/review activity. One bullet per logical task, deduplicated across all
    sources.
 
+   **References** — cite the Jira ticket, not the MR/PR number. Take keys matching
+   `[A-Z][A-Z0-9]+-[0-9]+` from MR titles, `source_branch`, diary text and commit messages in shell
+   history, and attach each to its task as `(KEY)`; a task with several tickets lists them
+   comma-separated. Only a task with no Jira key falls back to `!<iid>` (GitLab) or `#<n>` (GitHub).
+   Never list both. Do not look up tickets in Jira; use only keys already in the data.
+
 7. **Output** — fenced code block only. One bullet per task ≤12 words.
    Nest sub-tasks one level deep only when genuinely distinct. Skip exploration-only sessions.
    Terminals don't wrap lines inside a code fence, so long lines get clipped. Aim for lines of
    about 90 characters or fewer, indent included (a guideline, not a hard limit). When asked for
    more detail, add sub-bullets rather than lengthening a bullet.
+   Put the reference at the end of the bullet, inside the word and line budget.
    Aggregate all tasks across the entire date range — do not split or label by date.
    Apply `--project` filter: drop repos whose path doesn't contain the pattern;
    omit `Other` when filter is active.
@@ -136,10 +145,10 @@ For ranges ≤ 7 days, process in a single pass.
 ````text
 ```
 - `<repo-path>`
-  - <task>
+  - <task> (<JIRA-KEY>)
     - <sub-task if distinct>
 - `<repo-path-2>`
-  - <task>
+  - <task without a ticket> (!<iid>)
 - Other                ← omitted when --project filter active
   - <task not tied to a repo>
 ```
