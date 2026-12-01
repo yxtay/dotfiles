@@ -75,6 +75,8 @@ Current skills:
   reusing `to-tickets` slicing
 - `okf` — OKF skill + wiki maintenance hook that distils cass-memory session diaries into the
   `~/wiki` OKF bundle and runs `cm reflect` daily (14-day window) to update the cass-memory playbook
+- `retro` — mine recent Claude transcripts (`cass`, `cm reflect --dry-run` and a bundled miner script)
+  for repeated failures and corrections, then propose new skills, hooks or skill edits with evidence
 - `start-task` — start Jira tickets or an idea: branch, plan, approval, then hand off to `execute-plan`
 - `update-summary` — standup digest from cass session index, cass-memory diaries, atuin and GitLab
   MRs, grouped by repo; supports date ranges and project filters. Ships as a skill-dir plugin whose
