@@ -11,9 +11,10 @@ ticket key (else take it from the branch name or plan title).
 
 ## 1. Parse
 
-Read the plan: title, Summary, Files table, steps (`## Step N [STATUS]: Title`, each running to the
-next `## Step`, `## Revision Log` or `## Verification`), Revision Log, Verification. Steps marked
-`[DONE]` are skipped, so an interrupted run resumes where it stopped.
+Read the plan: title, Summary, steps (`## Step N [STATUS]: Title`, each running to the next
+`## Step`, `## Revision Log` or `## Verification`) and whichever optional sections it has (Key
+files, Seams, Design Decisions, Revision Log, Verification). Steps marked `[DONE]` are skipped, so
+an interrupted run resumes where it stopped.
 
 ## 2. Execute steps
 
@@ -24,9 +25,8 @@ Take the non-`[DONE]` steps one at a time, in order:
 2. Do a small step (at most 3 files, one obvious change) inline, and so does a run inside a
    subagent; delegate any other step to a fresh `general-purpose` subagent. Either way, produce the
    same report.
-   - **Brief:** the Summary, Context the repo doesn't show, Seams, Files table, Design Decisions,
-     Out of Scope, Revision Log, the step, and your digest of earlier steps' reports (files touched,
-     tests added).
+   - **Brief:** the plan's sections above the steps, its Revision Log, the step, and your digest
+     of earlier steps' reports (files touched, tests added).
    - **Work:** read the code first; implement the step with the `tdd` skill at the plan's seams;
      typecheck and run single test files as it goes, leaving the full suite to Verify. A `fix` plan
      starts with a tight loop that goes red on the bug, and its regression test sits at the seam
@@ -35,8 +35,9 @@ Take the non-`[DONE]` steps one at a time, in order:
      output as evidence; (b) separately, whether anything changed the step's approach, scope or
      location versus the plan.
 3. Fix any failure the subagent reports as unresolved, yourself or with another subagent.
-4. Drift reported in (b): rewrite the affected steps, Files table or Design Decisions to match what
-   was built and append a Revision Log entry (what changed, why). No drift: update only the status.
+4. Drift reported in (b): rewrite the affected steps, Key files or Design Decisions to match what
+   was built and append a Revision Log entry (what changed, why; the first entry creates the
+   section). No drift: update only the status.
 5. Mark the step `[DONE]`; save the file. You are the plan file's only writer. Then commit the
    step's work and the plan, and push (Conventional Commits, `(<KEY>)` in the title when there is a
    key; bump versions only in the release MR).

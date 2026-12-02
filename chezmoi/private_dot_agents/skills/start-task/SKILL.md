@@ -51,17 +51,19 @@ Scale the ceremony to the task: a **small task** (at most 3 files, one obvious s
    is fine), folding relevant playbook rules into the plan. Then write the plan from
    [plan-template.md](plan-template.md). Tickets arrive well defined (usually from
    `jira-plan-breakdown`), so plan from the ticket; ask only about a decision it leaves open.
+   Several tickets: each plan carries Key files.
 4. **Approve.** Print the plan, seams included, and wait for the user's explicit yes; revise and
-   re-present until it arrives. Open Questions read `None.` first: ask the user each one. Then save
-   it to `plans/NNN-<slug>.md` in the branch's checkout or worktree (`<app>/plans/` when the work
-   sits in one app; `NNN` is the next number there).
+   re-present until it arrives. Done when no Open Questions section remains: ask the user each
+   one and fold the answer into the plan. Then save it to `plans/NNN-<slug>.md` in the branch's
+   checkout or worktree (`<app>/plans/` when the work sits in one app; `NNN` is the next number
+   there).
 5. **Transition.** Move each approved ticket to `In Progress` with `atlassian-cli`; a failure
    warns and continues. When the approved plan changes the ticket's scope, acceptance criteria or
    approach significantly, update the ticket to match and comment what changed and why.
 6. **Hand off.** Invoke `run-plan` with the saved plan path and the ticket key. Several
    tickets: run steps 1–5 per ticket in the main session so each plan gets the user's approval,
    then run step 6 for the tickets in parallel subagents, each told its worktree path, at most 3 at
-   a time. Tickets whose plans' Files tables overlap run one after another.
+   a time. Tickets whose plans' Key files overlap run one after another.
 
 ## Small task
 
