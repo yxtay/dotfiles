@@ -13,6 +13,10 @@ Take Jira tickets (any project) or an idea to an approved plan on its own branch
 Scale the ceremony to the task: a **small task** (at most 3 files, one obvious step) takes
 [Small task](#small-task); everything else takes the steps below.
 
+Outside plan mode, recommend `/plan` before going on: steps 1 and 3 only read, and `ExitPlanMode`
+is the explicit yes of step 4. In plan mode, edits are blocked, so run step 2 and the plan save
+after that yes.
+
 ## Steps
 
 1. **Ticket.** Done when you can state each ticket's title, type and description.
