@@ -22,7 +22,9 @@ command -v jq &>/dev/null || exit 0
 
 # Acquire exclusive lock via atomic mkdir — POSIX portable, no flock/shlock needed.
 if ! mkdir "${LOCK_FILE}" 2>/dev/null; then
-  exit 0
+  # A killed run never reaches the EXIT trap; a lock older than 2h is stale, so reclaim it.
+  [ -n "$(find "${LOCK_FILE}" -maxdepth 0 -mmin +120 2>/dev/null)" ] || exit 0
+  rmdir "${LOCK_FILE}" 2>/dev/null && mkdir "${LOCK_FILE}" 2>/dev/null || exit 0
 fi
 trap 'rmdir "${LOCK_FILE}"' EXIT
 
