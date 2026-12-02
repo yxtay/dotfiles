@@ -1,13 +1,13 @@
 ---
 name: run-plan
-description: Execute an approved plan from plans/ step by step, committing each, then hand off to ship for verify, MR, review and fix. Use after start-task approves a plan, or when asked to execute one.
+description: Execute an approved plan from plans/ step by step, committing each, then ship it. Use after start-task approves a plan, or when asked to execute one.
 argument-hint: "<plan-path> [TICKET-KEY]"
 ---
 
 # Run plan
 
 `$ARGUMENTS`: the plan path (template: `start-task`'s `plan-template.md`) and optionally the
-ticket key (else take it from the branch name or plan title; none is fine).
+ticket key (else take it from the branch name or plan title).
 
 ## 1. Parse
 
@@ -21,9 +21,9 @@ Take the non-`[DONE]` steps one at a time, in order:
 
 1. Mark the step and the plan `[IN PROGRESS]`; save the file. A step found `[IN PROGRESS]` on
    resume has partial edits: read `git status` and `git diff` for the subagent's brief.
-2. Do the step inline when it touches at most 2 files and nothing in it runs in parallel (or when
-   you run inside a subagent yourself); otherwise delegate it to a fresh `general-purpose` subagent.
-   Either way, produce the same report.
+2. Do a small step (at most 3 files, one obvious change) inline, and so does a run inside a
+   subagent; delegate any other step to a fresh `general-purpose` subagent. Either way, produce the
+   same report.
    - **Brief:** the Summary, Context the repo doesn't show, Seams, Files table, Design Decisions,
      Out of Scope, Revision Log, the step, and your digest of earlier steps' reports (files touched,
      tests added).

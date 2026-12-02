@@ -46,8 +46,8 @@ skill for the format and bundle-maintenance conventions.
 - Do small, targeted reads inline (a file you're about to edit, a grep with a known match), and when
   a subagent's result was wrong or incomplete and fixing it would need repeated round-trips.
   Delegation doesn't improve answers; a fresh reviewer does.
-- After two failed corrections on the same issue, stop: `/clear` and re-plan with a sharper prompt
-  rather than a third attempt.
+- After two failed corrections on the same issue, stop and propose a fresh session with a sharper
+  prompt.
 - If a subagent needs the full prior conversation (not a fresh scoped task) but its own tool noise
   still shouldn't return to the parent, use a fork instead of a plain subagent.
 

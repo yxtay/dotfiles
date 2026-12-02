@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Verify finished work on a branch, then commit, open an MR, watch the pipeline, review and fix. Use after run-plan's steps, after a small inline change, or on any branch whose work is done.
+description: Verify finished work on a branch, then commit, open an MR, watch the pipeline, review and fix. Use when a branch's work is done.
 argument-hint: "[<plan-path>] [TICKET-KEY]"
 ---
 

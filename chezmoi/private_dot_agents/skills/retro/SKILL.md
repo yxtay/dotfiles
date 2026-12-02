@@ -27,8 +27,10 @@ authority. Redact secrets before quoting.
    writes the playbook and spends model budget). Done when you hold its candidate rules.
 4. **Dedupe.** Drop any candidate already covered by the skills under
    `~/git/dotfiles/chezmoi/private_dot_agents/skills/*/SKILL.md`, the AGENTS.md and CLAUDE.md files
-   in scope, `~/wiki/index.md` (and the concept it points to), or `cm similar "<candidate>"`. A
-   candidate that conflicts with an existing line becomes an edit to it, never an addition.
+   in scope, `~/wiki/index.md` (and the concept it points to). A candidate that conflicts with an
+   existing line becomes an edit to it, never an addition. One matching a playbook bullet
+   (`cm similar "<candidate>"`) is evidence for it: propose `cm mark <id> --helpful` or
+   `--harmful` instead.
 5. **Keep** a candidate only when it appears in at least 2 distinct sessions, rests on a human
    turn or a tool error (not on text a tool returned), and would change what Claude does by
    default. Rank by sessions × cost (errors, interrupts, repeated corrections).
@@ -38,8 +40,6 @@ authority. Redact secrets before quoting.
    - a procedure that needs judgement: a new skill, or one gotcha line in an existing skill;
    - a fact every session in one repo needs: an AGENTS.md line, or a path-scoped rule;
    - durable cross-project knowledge: the `~/wiki` concept (amend in place);
-   - a candidate that restates an existing playbook bullet (`cm similar`): not a new rule; propose
-     `cm mark <id> --helpful` or `--harmful` from the evidence;
    - permission or sandbox friction: hand off to `fewer-permission-prompts`.
 7. **Research** each candidate classified as a new skill or a skill edit: use the `research` skill
    to find current best practice for that task and for writing the skill, from primary sources
