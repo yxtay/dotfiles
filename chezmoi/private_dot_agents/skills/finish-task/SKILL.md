@@ -13,8 +13,9 @@ a ticket key; empty means the current branch.
 ## Steps
 
 1. **Resolve.** Find the MR (`glab mr list --source-branch <branch>`, or the given iid/URL/key) and
-   its ticket key (MR description, then branch name). Done when you hold the MR iid, source branch
-   and ticket key; if any is missing, ask.
+   its ticket key (MR description, then branch name). Done when you hold the MR iid and source
+   branch, and the ticket key or a confirmation that there is none; if any is missing, ask. With no
+   key, skip the ticket reads and step 6, and assess against the MR description.
 2. **Check.** Done when the MR is mergeable: out of draft (`glab mr update <iid> --ready`),
    pipeline passed, no unresolved threads, up to date with `main` (`glab mr rebase <iid>`, then
    wait for the new pipeline). Invoking this skill is the go-ahead; no further approval. Report the

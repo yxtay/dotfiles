@@ -38,6 +38,8 @@ authority. Redact secrets before quoting.
    - a procedure that needs judgement: a new skill, or one gotcha line in an existing skill;
    - a fact every session in one repo needs: an AGENTS.md line, or a path-scoped rule;
    - durable cross-project knowledge: the `~/wiki` concept (amend in place);
+   - a candidate that restates an existing playbook bullet (`cm similar`): not a new rule; propose
+     `cm mark <id> --helpful` or `--harmful` from the evidence;
    - permission or sandbox friction: hand off to `fewer-permission-prompts`.
 7. **Research** each candidate classified as a new skill or a skill edit: use the `research` skill
    to find current best practice for that task and for writing the skill, from primary sources
