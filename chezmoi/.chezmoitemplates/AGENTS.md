@@ -39,14 +39,15 @@ skill for the format and bundle-maintenance conventions.
 
 - Scope searches narrowly. Don't read entire codebase — target specific files and symbols. Don't let
   exploration fill context — scope it, summarize findings, move on.
-- Delegate tool calls that pull raw content into context — WebSearch, WebFetch, Read, Grep, bash
-  output/logs, LSP reference/symbol lookups, MCP tool results — to a subagent unless the raw output
-  is needed verbatim. Tell the subagent exactly what information to return; it should reply with
-  only that summary or extracted answer, never the full raw output. Default to a lighter model (e.g.
-  haiku) unless the task needs deeper reasoning.
-- Skip delegation for small, targeted reads (e.g. a file you're about to edit, a grep with an
-  already-known match), or when a subagent's result was wrong or incomplete and fixing it would need
-  repeated round-trips — handle those directly.
+- Delegate to a subagent only when output is large or noisy (WebSearch, WebFetch, long logs,
+  broad Grep/LSP sweeps, MCP results) and the raw text isn't needed verbatim, or when work is
+  independent and parallel. Tell it exactly what to return; it replies with only that summary, never
+  raw output. Default to a lighter model (e.g. haiku) unless the task needs deeper reasoning.
+- Do small, targeted reads inline (a file you're about to edit, a grep with a known match), and when
+  a subagent's result was wrong or incomplete and fixing it would need repeated round-trips.
+  Delegation doesn't improve answers; a fresh reviewer does.
+- After two failed corrections on the same issue, stop and propose a fresh session with a sharper
+  prompt.
 - If a subagent needs the full prior conversation (not a fresh scoped task) but its own tool noise
   still shouldn't return to the parent, use a fork instead of a plain subagent.
 
@@ -61,7 +62,8 @@ skill for the format and bundle-maintenance conventions.
 ## Git Workflow
 
 - Work in a feature branch, not the default branch.
-- Branch naming: `<type>/<short-description>` (e.g., `feat/add-auth`, `fix/login-redirect`).
+- Branch naming: `<type>/<key>-<slug>` with a ticket (e.g., `feat/aiap-123-add-auth`), else
+  `<type>/<slug>` (e.g., `fix/login-redirect`).
 - Make commits regularly as you progress — don't accumulate large uncommitted changes.
 - Follow [Conventional Commits](https://www.conventionalcommits.org/).
 - Push the feature branch regularly so work isn't lost.
