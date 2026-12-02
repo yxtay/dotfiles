@@ -22,9 +22,9 @@ Take the non-`[DONE]` steps one at a time, in order:
 
 1. Mark the step and the plan `[IN PROGRESS]`; save the file. A step found `[IN PROGRESS]` on
    resume has partial edits: read `git status` and `git diff` for the subagent's brief.
-2. Do a small step (at most 3 files, one obvious change) inline, and so does a run inside a
-   subagent; delegate any other step to a fresh `general-purpose` subagent. Either way, produce the
-   same report.
+2. Do the step inline when it is small (at most 3 files, one obvious change) or you already run
+   inside a subagent; otherwise delegate it to a fresh `general-purpose` subagent. Either way,
+   produce the same report.
    - **Brief:** the plan's sections above the steps, its Revision Log, the step, and your digest
      of earlier steps' reports (files touched, tests added).
    - **Work:** read the code first; implement the step with the `tdd` skill at the plan's seams;
