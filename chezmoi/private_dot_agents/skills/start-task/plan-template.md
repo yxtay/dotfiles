@@ -29,19 +29,24 @@ Done when: `<command>` → <expected result>.
 
 ## Optional sections
 
-Add each only when its condition holds, in this order, between Summary and the steps (Revision Log
-and Verification go after them):
+Add each only when the condition after its name holds, in this order, between Summary and the
+steps (Revision Log and Verification go after them):
 
-| Section | Add when |
-| --- | --- |
-| `## Context the repo doesn't show` | a decision, environment detail or gotcha the code cannot reveal |
-| `## Seams` | code work with tests: `- <seam, highest first>: <what a test here catches, what it misses>`, preferring the highest seam that reproduces the behaviour; docs- or config-only work has none |
-| `## Out of Scope` | a boundary or constraint is not obvious from the Summary |
-| `## Key files` | a file or pattern to follow, one bullet each with its purpose; not an exhaustive list. Required when several units run in parallel, since `start-task` serialises plans whose Key files overlap |
-| `## Open Questions` | the plan cannot settle something alone; the section is gone before approval |
-| `## Design Decisions` | a real choice exists: a table of option, description, chosen/rejected with reason |
-| `## Revision Log` | drift happens; `run-plan` creates it on the first entry |
-| `## Verification` | whole-change checks go beyond the steps' `Done when`: commands and manual checks |
+- `## Context the repo doesn't show`: a decision, environment detail or gotcha the code cannot
+  reveal.
+- `## Seams`: code work with tests. List `- <seam, highest first>: <what a test here catches, what
+  it misses>`, preferring the highest seam that reproduces the behaviour; docs- or config-only work
+  has none.
+- `## Out of Scope`: a boundary or constraint is not obvious from the Summary.
+- `## Key files`: a file or pattern to follow, one bullet each with its purpose; not an exhaustive
+  list. Required when several units run in parallel, since `start-task` serialises plans whose Key
+  files overlap.
+- `## Open Questions`: the plan cannot settle something alone; the section is gone before approval.
+- `## Design Decisions`: a real choice exists. A table of option, description, chosen/rejected with
+  reason.
+- `## Revision Log`: drift happens; `run-plan` creates it on the first entry.
+- `## Verification`: whole-change checks go beyond the steps' `Done when`: commands and manual
+  checks.
 
 ## Writing the steps
 
