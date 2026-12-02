@@ -8,14 +8,16 @@ argument-hint: "[MR-iid-or-url | TICKET-KEY]"
 # Finish task
 
 Close out one task after review: assess, merge, ticket, cleanup. `$ARGUMENTS` is an MR iid/URL or
-a ticket key; empty means the current branch.
+a ticket key; empty means the current branch. An MR may cover several tickets: steps 3 and 6
+apply to each.
 
 ## Steps
 
 1. **Resolve.** Find the MR (`glab mr list --source-branch <branch>`, or the given iid/URL/key) and
-   its ticket key (MR description, then branch name). Done when you hold the MR iid and source
-   branch, and the ticket key or a confirmation that there is none; if any is missing, ask. With no
-   key, skip the ticket reads and step 6, and assess against the MR description.
+   its ticket keys (MR description, then branch name, which names only the lead). Done when you
+   hold the MR iid and source branch, and the ticket keys or a confirmation that there are none; if
+   any is missing, ask. With no key, skip the ticket reads and step 6, and assess against the MR
+   description.
 2. **Check.** Done when the MR is mergeable: out of draft (`glab mr update <iid> --ready`),
    pipeline passed, no unresolved threads, up to date with `main` (`glab mr rebase <iid>`, then
    wait for the new pipeline). Invoking this skill is the go-ahead; no further approval. Report the

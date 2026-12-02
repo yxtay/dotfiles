@@ -1,13 +1,13 @@
 ---
 name: run-plan
 description: Execute an approved plan from plans/ step by step, committing each, then ship it. Use after start-task approves a plan, or when asked to execute one.
-argument-hint: "<plan-path> [TICKET-KEY]"
+argument-hint: "<plan-path> [TICKET-KEY...]"
 ---
 
 # Run plan
 
 `$ARGUMENTS`: the plan path (template: `start-task`'s `plan-template.md`) and optionally the
-ticket key (else take it from the branch name or plan title).
+ticket keys (else take them from the branch name or plan title).
 
 ## 1. Parse
 
@@ -39,10 +39,10 @@ Take the non-`[DONE]` steps one at a time, in order:
    was built and append a Revision Log entry (what changed, why; the first entry creates the
    section). No drift: update only the status.
 5. Mark the step `[DONE]`; save the file. You are the plan file's only writer. Then commit the
-   step's work and the plan, and push (Conventional Commits, `(<KEY>)` in the title when there is a
-   key; bump versions only in the release MR).
+   step's work and the plan, and push (Conventional Commits, `(<KEY>[, <KEY>...])` in the title when
+   there are keys; bump versions only in the release MR).
 
 ## 3. Ship
 
-Invoke `ship` with the plan path and the ticket key. It verifies the whole diff against the ticket
+Invoke `ship` with the plan path and the ticket keys. It verifies the whole diff against the ticket
 (or the plan's `Done when` lines), opens the MR, watches the pipeline, reviews and fixes.

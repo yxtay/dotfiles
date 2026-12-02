@@ -1,15 +1,15 @@
 ---
 name: ship
 description: Verify finished work on a branch, then commit, open an MR, watch the pipeline, review and fix. Use when a branch's work is done.
-argument-hint: "[<plan-path>] [TICKET-KEY]"
+argument-hint: "[<plan-path>] [TICKET-KEY...]"
 ---
 
 # Ship
 
 Take finished work on the current branch to a reviewed, green MR. `$ARGUMENTS`: the plan path and
-the ticket key, both optional (the key falls back to the branch name or plan title).
+the ticket keys, both optional (the keys fall back to the branch name or plan title).
 
-**Acceptance source**, in order: the ticket and its subtasks; else the plan's `Done when` lines and
+**Acceptance source**, in order: the tickets and their subtasks; else the plan's `Done when` lines and
 `Verification`; else the goal the user stated in this conversation. Name it in one line before
 starting.
 
@@ -35,10 +35,10 @@ Then set the plan `COMPLETE` when there is one.
 
 ## 2. Ship
 
-1. **Commit** and push anything uncommitted (Conventional Commits, `(<KEY>)` in the title when
-   there is a key; bump versions only in the release MR).
+1. **Commit** and push anything uncommitted (Conventional Commits, `(<KEY>[, <KEY>...])` in the title
+   when there are keys; bump versions only in the release MR).
 2. **MR.** Use the repo's `.gitlab/merge_request_templates/` template if present, else the
-   `pr` skill with the plan path (if any), the ticket key (the subtask, not its parent) and a
+   `pr` skill with the plan path (if any), the ticket keys (each subtask, not its parent) and a
    request to skip its template-review pause. Add sample CLI output to the description when CLI
    behaviour changed. Open it ready for review (`glab mr update <iid> --ready` if it opened as a
    draft).
