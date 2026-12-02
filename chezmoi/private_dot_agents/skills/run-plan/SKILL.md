@@ -1,10 +1,10 @@
 ---
-name: execute-plan
+name: run-plan
 description: Execute an approved plan from plans/ step by step, verify, then commit, open an MR, review and fix. Use after start-task approves a plan, or when asked to execute one.
 argument-hint: "<plan-path> [TICKET-KEY]"
 ---
 
-# Execute plan
+# Run plan
 
 `$ARGUMENTS`: the plan path (template: `start-task`'s `plan-template.md`) and optionally the
 ticket key (else take it from the branch name or plan title).

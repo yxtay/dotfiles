@@ -1,6 +1,6 @@
 # Plan template
 
-`execute-plan` parses the `## Step N [STATUS]: Title` headers; keep them exactly.
+`run-plan` parses the `## Step N [STATUS]: Title` headers; keep them exactly.
 
 ````markdown
 # Plan: <ticket summary> (<KEY>)
