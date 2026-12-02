@@ -1,6 +1,6 @@
 ---
 name: start-task
-description: Start work on Jira tickets or an idea, from branch and plan through approval to execute-plan.
+description: Start work on Jira tickets or an idea, from branch and plan through approval to run-plan.
 disable-model-invocation: true
 argument-hint: "<TICKET-KEY>... | <idea>"
 ---
@@ -8,7 +8,7 @@ argument-hint: "<TICKET-KEY>... | <idea>"
 # Start task
 
 Take Jira tickets (any project) or an idea to an approved plan on its own branch, then hand off to
-`execute-plan`. `$ARGUMENTS` is ticket keys (`AIAP-2652 JS-5746`) or a free-text idea.
+`run-plan`. `$ARGUMENTS` is ticket keys (`AIAP-2652 JS-5746`) or a free-text idea.
 
 ## Steps
 
@@ -52,7 +52,7 @@ Take Jira tickets (any project) or an idea to an approved plan on its own branch
 5. **Transition.** Move each approved ticket to `In Progress` with `atlassian-cli`; a failure
    warns and continues. When the approved plan changes the ticket's scope, acceptance criteria or
    approach significantly, update the ticket to match and comment what changed and why.
-6. **Hand off.** Invoke `execute-plan` with the saved plan path and the ticket key. Several
+6. **Hand off.** Invoke `run-plan` with the saved plan path and the ticket key. Several
    tickets: run steps 1–5 per ticket in the main session so each plan gets the user's approval,
    then run step 6 for the tickets in parallel subagents, each told its worktree path, at most 3 at
    a time. Tickets whose plans' Files tables overlap run one after another.
