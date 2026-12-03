@@ -60,8 +60,8 @@ Personal agent skills deployed by `chezmoi apply` to `~/.agents/skills/` and sym
 The workflow skills (`start-task`, `run-plan`, `ship`, `finish-task`, `jira-plan-breakdown`) are
 Claude Code–oriented (worktrees under `.claude/worktrees/`, built-in `code-review` and
 `security-review`) and depend on skills this repo does not install: `atlassian-cli`,
-`write-jira-ticket` and `pr` from the `js-skills` Claude Code plugin (installed separately), and
-`tdd`, `to-tickets`, `grilling` and `wayfinder` from `~/.agents/skills/`.
+`write-jira-ticket` and `js-skills:pr` from the `js-skills` Claude Code plugin (installed
+separately), and `tdd`, `to-tickets`, `grilling` and `wayfinder` from `~/.agents/skills/`.
 
 Current skills:
 
