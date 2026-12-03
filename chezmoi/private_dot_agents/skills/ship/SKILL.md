@@ -38,9 +38,8 @@ Then set the plan `COMPLETE` when there is one.
 1. **Commit** and push anything uncommitted (Conventional Commits, `(<KEY>[, <KEY>...])` in the title
    when there are keys; bump versions only in the release MR).
 2. **MR.** Use the repo's `.gitlab/merge_request_templates/` template if present, else the
-   `js-skills:pr` skill (not the global `pr`, which only writes a PR body) with the plan path (if
-   any), the ticket keys (each subtask, not its parent) and a request to skip its
-   template-review pause. Add sample CLI output to the description when CLI
+   `pr` skill with the plan path (if any), the ticket keys (each subtask, not its parent) and a
+   request to skip its template-review pause. Add sample CLI output to the description when CLI
    behaviour changed. Open it ready for review (`glab mr update <iid> --ready` if it opened as a
    draft).
 3. **Pipeline.** Poll the MR's pipeline until it finishes. A failed job: read its log

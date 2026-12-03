@@ -59,8 +59,8 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    git checkout -b <branch> --no-track origin/main
    ```
 
-   - `<type>` is one of `feat|fix|refactor|chore|perf|security`, the set
-     `js-skills:pr` maps to changelog categories; docs, tooling and config work is `chore`.
+   - `<type>` is one of `feat|fix|refactor|chore|perf|security`, the set `pr` maps to changelog
+     categories; docs, tooling and config work is `chore`.
    - Read the type from what the ticket does: correcting a failure is `fix`, even on a Story. Use
      the issue type (Bug→`fix`, Story/Task/Epic→`feat`, Sub-task→its parent's type, other→`chore`)
      when the text gives no signal. Ask when the two disagree.
