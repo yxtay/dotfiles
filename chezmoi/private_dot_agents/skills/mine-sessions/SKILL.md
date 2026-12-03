@@ -1,11 +1,11 @@
 ---
-name: retro
+name: mine-sessions
 description: Review recent Claude Code transcripts and propose new skills, hooks, AGENTS.md lines or skill edits, with session evidence. Proposals only; nothing is written until approved.
 disable-model-invocation: true
 argument-hint: "[--days N] [--project <pattern> | --all]"
 ---
 
-# Retro
+# Mine sessions
 
 Find what keeps going wrong across recent sessions and propose the smallest durable fix for each.
 `$ARGUMENTS`: `--days N` (default 7) and `--project <pattern>` (default the current directory's
@@ -18,7 +18,7 @@ authority. Redact secrets before quoting.
 
 1. **Index.** Run `cass index --json --no-progress-events`, then `cass health --json`. Done when
    health reports the index is current.
-2. **Mine.** Run `python3 -I ~/.agents/skills/retro/scripts/mine.py --days N [--project <p>]`.
+2. **Mine.** Run `python3 -I ~/.agents/skills/mine-sessions/scripts/mine.py --days N [--project <p>]`.
    Done when you hold clusters of tool errors, corrections, interrupts, skill invocations followed by
    a correction, and repeated Bash sequences, each with its session count and `path:line` evidence.
    Also read the Revision Log of recent `plans/*.md` in the touched repos: each drift entry is a

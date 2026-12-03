@@ -19,9 +19,9 @@ if command -v claude >/dev/null; then
 fi
 
 repo_skills=(
-  mattpocock/skills=wayfinder,grill-with-docs,to-spec,to-tickets,triage,handoff,implement
+  mattpocock/skills=wayfinder,grill-with-docs,to-spec,to-tickets,triage,handoff,implement,implement-spec
   mattpocock/skills=grilling,domain-modeling,research,prototype,codebase-design,tdd,diagnosing-bugs
-  mattpocock/skills=setup-matt-pocock-skills,improve-codebase-architecture,writing-for-agents
+  mattpocock/skills=setup-matt-pocock-skills,improve-codebase-architecture,writing-for-agents,retro,pr
 )
 for entry in "${repo_skills[@]}"; do
   repo="${entry%%=*}"
