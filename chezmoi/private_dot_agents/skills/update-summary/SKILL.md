@@ -29,6 +29,12 @@ Execution order: `[1 ‖ 2] → [3 ‖ 4 ‖ 5 ‖ 6] → 7 → 8`
 `[3 ‖ 4 ‖ 5 ‖ 6] → 7` independently for each week, then merge all per-week syntheses before step 8.
 For ranges ≤ 7 days, process in a single pass.
 
+**Delegation**: steps 3 and 4 produce the bulk of the raw output (sessions, diaries, up to 5000
+history lines). Run them in one `haiku` subagent per pass (weeks in parallel when chunked), told to
+return only per-workspace task bullets: intent from the diaries plus the shell commands that
+matter, not the raw records. Steps 5–6 and 7–8 stay inline. If step 4's sandbox bypass cannot be
+approved from inside the subagent, run step 4 inline.
+
 1. **Resolve dates** — interpret dates in the local timezone. Get the offset with:
 
    ```sh
