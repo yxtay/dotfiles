@@ -2,6 +2,7 @@
 name: jira-plan-breakdown
 description: Break a plan, spec or conversation into Jira tickets (parent, subtasks, blocking links) and publish them.
 disable-model-invocation: true
+model: opus
 argument-hint: "[plan-path | TICKET-KEY | spec] [--epic EPIC-KEY]"
 ---
 
