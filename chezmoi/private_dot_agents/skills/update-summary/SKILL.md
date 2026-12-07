@@ -49,7 +49,10 @@ For ranges ≤ 7 days, process in a single pass.
    Incremental; run `cass index --full` only if `cass health --json` reports `not_initialized`.
    If cass is missing or the index fails, note "cass unavailable" and continue with steps 4–6.
 
-3. **Load sessions**:
+3. **Load sessions**, together with step 4, in one `haiku` subagent per pass (weeks in parallel
+   when chunked) that returns only per-workspace task bullets: intent from the diaries plus the
+   shell commands that matter. If step 4's sandbox bypass cannot be approved from inside it, run
+   step 4 inline. Query:
 
    ```sh
    cass sessions --since "<start-date>" --limit 1000 --json \
