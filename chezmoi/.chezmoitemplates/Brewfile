@@ -60,6 +60,7 @@ brew "glab"
 
 # terminals & editors
 brew "helix"
+brew "herdr"
 brew "tmux"
 
 # dev
