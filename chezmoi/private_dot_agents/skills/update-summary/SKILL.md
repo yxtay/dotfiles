@@ -29,12 +29,6 @@ Execution order: `[1 ‖ 2] → [3 ‖ 4 ‖ 5 ‖ 6] → 7 → 8`
 `[3 ‖ 4 ‖ 5 ‖ 6] → 7` independently for each week, then merge all per-week syntheses before step 8.
 For ranges ≤ 7 days, process in a single pass.
 
-**Delegation**: steps 3 and 4 produce the bulk of the raw output (sessions, diaries, up to 5000
-history lines). Run them in one `haiku` subagent per pass (weeks in parallel when chunked), told to
-return only per-workspace task bullets: intent from the diaries plus the shell commands that
-matter, not the raw records. Steps 5–6 and 7–8 stay inline. If step 4's sandbox bypass cannot be
-approved from inside the subagent, run step 4 inline.
-
 1. **Resolve dates** — interpret dates in the local timezone. Get the offset with:
 
    ```sh
@@ -55,7 +49,10 @@ approved from inside the subagent, run step 4 inline.
    Incremental; run `cass index --full` only if `cass health --json` reports `not_initialized`.
    If cass is missing or the index fails, note "cass unavailable" and continue with steps 4–6.
 
-3. **Load sessions**:
+3. **Load sessions**, together with step 4, in one `haiku` subagent per pass (weeks in parallel
+   when chunked) that returns only per-workspace task bullets: intent from the diaries plus the
+   shell commands that matter. If step 4's sandbox bypass cannot be approved from inside it, run
+   step 4 inline. Query:
 
    ```sh
    cass sessions --since "<start-date>" --limit 1000 --json \

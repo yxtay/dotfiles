@@ -1,6 +1,6 @@
 ---
 name: start-task
-description: Start work on Jira tickets or an idea, from branch and plan through approval to run-plan.
+description: Start work on Jira tickets or an idea, from branch and plan through approval to run-plan. Use when the user gives Jira keys or asks to start or plan a task.
 model: opus
 argument-hint: "<TICKET-KEY>... | <idea>"
 ---

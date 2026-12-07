@@ -42,9 +42,9 @@ authority. Redact secrets before quoting.
    - durable cross-project knowledge: the `~/wiki` concept (amend in place);
    - permission or sandbox friction: hand off to `fewer-permission-prompts`.
 7. **Research** each candidate classified as a new skill or a skill edit, one subagent per
-   candidate in parallel, each returning only its cited design: use the `research` skill
-   to find current best practice for that task and for writing the skill, from primary sources
-   (vendor docs, first-party posts, specs). Done when the proposal's design cites what it follows
+   candidate in parallel, each using the `research` skill to find current best practice for that
+   task and for writing the skill, from primary sources (vendor docs, first-party posts, specs),
+   and returning only its cited design. Done when the proposal's design cites what it follows
    and notes where it departs; a claim without a primary source is marked unverified.
 8. **Present** the ranked proposals. Each gives its type, target file, the smallest diff, one line
    of why, 2–3 evidence links (`cass view <path> -n <line> -C 3`), the sources from step 7, and for
