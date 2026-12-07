@@ -44,8 +44,9 @@ Then set the plan `COMPLETE` when there is one.
    draft).
 3. **Pipeline.** Poll the MR's pipeline until it finishes. A failed job: read its log
    (`glab ci trace <job-id>`), then fix and push, within Verify's 3-cycle budget, before review.
-4. **Review** from this branch's directory (worktree or repo): `code-review` at `high`, then
-   `security-review`.
+4. **Review** from this branch's directory (worktree or repo). Spawn one `general-purpose` Agent
+   with `model: "opus"` (the per-call override; nested reviewers inherit it) to run `code-review` at
+   `high`, then `security-review`, and return the findings only.
 5. **Fix** every real finding, or dismiss it with a reason, then commit and push. A fix that
    changes the approach or scope significantly goes into the plan too (steps, Revision Log
    entry), in the same commit. Post one unthreaded note on the MR

@@ -59,7 +59,9 @@ epic to file under (ask for project and epic when neither it nor the source give
    Priority is settable only via `--from-json`; set it when the source states one.
 5. **Audit.** Done when:
    - each subtask passes the cold-read test: read alone, with at most its parent, you can start
-     work; the missing context goes in when you cannot;
+     work; the missing context goes in when you cannot. Judge it with fresh `general-purpose`
+     subagents, one per subtask in parallel (an author reads its own tickets too kindly), each given
+     only that subtask's text and its parent's, and returning what it could not start without;
    - every leaf ticket this run created carries `ready-for-agent`, and no grouping parent does;
    - descriptions cite real keys instead of draft numbers (fix with `jira-write-description.sh
      edit`);
