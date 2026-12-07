@@ -2,6 +2,7 @@
 name: start-task
 description: Start work on Jira tickets or an idea, from branch and plan through approval to run-plan.
 disable-model-invocation: true
+model: opus
 argument-hint: "<TICKET-KEY>... | <idea>"
 ---
 
