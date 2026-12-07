@@ -20,8 +20,8 @@ Done when all of these hold:
 - when a plan exists, it reads as what was built, since it feeds the MR description;
 - every acceptance item maps to something in the diff, judged by a read-only reviewer subagent
   given only the acceptance source and `git diff origin/main...HEAD` (an author grades its own work
-  too kindly), with the plan's `Covers:` tags as a cross-check; an unmatched item is fixed, or the
-  MR description says why it is out of scope;
+  too kindly) and run with `model: "opus"`, with the plan's `Covers:` tags as a cross-check; an
+  unmatched item is fixed, or the MR description says why it is out of scope;
 - no test was weakened: list test files changed or deleted against `origin/main` and grep the diff
   for added `skip`, `only` or `xfail`; each removal or skip is justified in the MR description;
 - when runtime behaviour changed, the app was run with the `run` skill and the evidence (command
