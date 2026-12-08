@@ -23,8 +23,9 @@ Done when all of these hold:
 - when runtime behaviour changed, the app was run with the `run` skill and the evidence (command
   and output, or a screenshot) goes in the MR description;
 - the plan's Verification section (if any), lint, typecheck and the full test suite pass. Run them
-  in a subagent that returns only pass or fail and each failure's first error. Fix failures for at
-  most 3 cycles (subagents for non-trivial ones), then report what still fails.
+  in a subagent that returns only pass or fail and each failure's first error. Fix failures with
+  the `diagnosing-bugs` skill for at most 3 cycles (subagents for non-trivial ones), then report
+  what still fails.
 
 Then set the plan `COMPLETE` when there is one.
 
@@ -39,11 +40,14 @@ Then set the plan `COMPLETE` when there is one.
    draft).
 3. **Pipeline.** Wait for the MR's pipeline with one background `until` loop. A failed job: have a
    `haiku` subagent read its log (`glab ci trace <job-id>`) and return the failing step and the
-   error excerpt; then diagnose, fix and push, within Verify's 3-cycle budget, before review.
+   error excerpt; then diagnose (`diagnosing-bugs`), fix and push, within Verify's 3-cycle budget,
+   before review.
 4. **Review** from this branch's directory (worktree or repo). Spawn one `general-purpose` Agent
-   with `model: "opus"` (the per-call override; nested reviewers inherit it) to run `code-review` at
-   `high`, then `security-review`, and return the findings only.
-5. **Fix** every real finding, or dismiss it with a reason, then commit and push. A fix that
+   with `model: "opus"` (the per-call override; nested reviewers inherit it) to run `simplify`, then
+   `code-review` at `high`, then `security-review`. It returns the findings only, plus a list of the
+   edits `simplify` made (it edits the tree, so the reviews read the simplified code).
+5. **Fix** every real finding, or dismiss it with a reason. When `simplify` edited files, rerun
+   Verify's lint and tests and revert any edit that breaks them. Then commit and push. A fix that
    changes the approach or scope significantly goes into the plan too (steps, Revision Log
    entry), in the same commit. Post one unthreaded note on the MR
    (`glab mr note <iid> -m ...`) covering the findings left unfixed, dismissals included; a run
