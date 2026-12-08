@@ -34,7 +34,8 @@ Take the non-`[DONE]` steps one at a time, in order:
    - **Report:** (a) what changed and which tests ran, with the step's `Done when` command and its
      output as evidence; (b) separately, whether anything changed the step's approach, scope or
      location versus the plan.
-3. Fix any failure the subagent reports as unresolved, yourself or with another subagent.
+3. Fix any failure the subagent reports as unresolved with the `diagnosing-bugs` skill, yourself or
+   in another subagent.
 4. Drift reported in (b): rewrite the affected steps, Key files or Design Decisions to match what
    was built and append a Revision Log entry (what changed, why; the first entry creates the
    section). No drift: update only the status.

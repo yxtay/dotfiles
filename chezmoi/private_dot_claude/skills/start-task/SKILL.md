@@ -22,9 +22,11 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    tickets, the **units**: each unit is the tickets that share one branch, plan and MR.
    - Keys: fetch with `atlassian-cli` (site `sgtechstack.atlassian.net`). Not found: stop and
      report. Ambiguous reference: ask.
-   - Idea: ask whether it gets a ticket. With one, draft it with `write-jira-ticket` and show the
-     draft to the user; step 4 creates it once the user confirms the draft, the project and the
-     parent epic. Without one, state the goal and its `Done when` in one line and skip step 4.
+   - Idea: when it is vague, run the `grilling` skill on it first, until you can state the goal and
+     its `Done when` in one line. Then ask whether it gets a ticket. With one, draft it with
+     `write-jira-ticket` and show the draft to the user; step 4 creates it once the user confirms
+     the draft, the project and the parent epic. Without one, state the goal and its `Done when` in
+     one line and skip step 4.
    - Several tickets: group them. Tickets share a unit when they touch the same files or seam, or
      one blocks the other (so separate branches would stack), and the unit stays within the
      400-line review size `ship` flags. Otherwise they are separate units: independent, of a
