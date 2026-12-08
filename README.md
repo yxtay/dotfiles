@@ -62,9 +62,9 @@ in `~/.claude/skills/` directly.
 The workflow skills (`start-task`, `run-plan`, `ship`, `finish-task`, `jira-plan-breakdown`,
 `assess-task`, `review-mr`) are Claude Code–oriented (worktrees under `.claude/worktrees/`, built-in
 `code-review` and `security-review`) and depend on skills this repo does not install:
-`atlassian-cli`, `write-jira-ticket`, `pr` and `post-inline-mr-comment` from the `js-skills` Claude
-Code plugin (installed separately), and `tdd`, `to-tickets`, `grilling` and `wayfinder` from
-`~/.agents/skills/`.
+`atlassian-cli`, `write-jira-ticket`, `pr`, `post-inline-mr-comment` and `address-pr-comments` from
+the `js-skills` Claude Code plugin (installed separately), and `tdd`, `to-tickets`, `grilling` and
+`wayfinder` from `~/.agents/skills/`.
 
 Authors and reviewers share `assess-task`: author `start-task → run-plan → ship`, reviewer
 `review-mr`, author `address-pr-comments`, then `finish-task`.

@@ -9,9 +9,9 @@ argument-hint: "[<plan-path>] [TICKET-KEY...]"
 Take finished work on the current branch to a reviewed, green MR. `$ARGUMENTS`: the plan path and
 the ticket keys, both optional (the keys fall back to the branch name or plan title).
 
-**Acceptance source**, in order: the tickets and their subtasks; else the plan's `Done when` lines and
-`Verification`; else the goal the user stated in this conversation. Name it in one line before
-starting.
+**Acceptance source**: the tickets and their subtasks, plus the plan's `Done when` lines and
+`Verification` when there is a plan; else the goal the user stated in this conversation. Name it in
+one line before starting.
 
 ## 1. Verify
 
@@ -42,9 +42,9 @@ Then set the plan `COMPLETE` when there is one.
 3. **Pipeline.** Wait for the MR's pipeline with one background `until` loop. A failed job: have a
    `haiku` subagent read its log (`glab ci trace <job-id>`) and return the failing step and the
    error excerpt; then diagnose, fix and push, within Verify's 3-cycle budget, before review.
-4. **Review** from this branch's directory (worktree or repo) with `review-mr`'s Review step
-   (`code-review` at `high`, then `security-review`, in one opus subagent); it returns the findings
-   only, and nothing is posted.
+4. **Review** from this branch's directory (worktree or repo). Spawn one `general-purpose` Agent
+   with `model: "opus"` (the per-call override; nested reviewers inherit it) to run `code-review` at
+   `high`, then `security-review`, and return the findings only. `review-mr` step 5 does the same.
 5. **Fix** every real finding, or dismiss it with a reason, then commit and push. A fix that
    changes the approach or scope significantly goes into the plan too (steps, Revision Log
    entry), in the same commit. Post one unthreaded note on the MR
