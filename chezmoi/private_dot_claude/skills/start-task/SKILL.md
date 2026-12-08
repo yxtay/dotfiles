@@ -51,8 +51,9 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    comment what changed and why.
 5. **Set up.** Done when `<type>/<key-lowercase>-<slug>` (no key: `<type>/<slug>`, from the idea;
    a unit's key, type and slug come from its lead ticket) is checked out and the plan is saved to
-   `plans/NNN-<slug>.md` in its checkout or worktree (`<app>/plans/` when the work sits in one app;
-   `NNN` is the next number there). Create the branch by:
+   `plans/<serial>-<slug>.md` in its checkout or worktree (`<app>/plans/` when the work sits in one
+   app). `<serial>` follows the numbering already in that `plans/` directory; with none to follow,
+   use today's date as `YYYYMMDD`. Create the branch by:
 
    ```sh
    git fetch origin main
