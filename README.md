@@ -59,11 +59,15 @@ Personal agent skills deployed by `chezmoi apply`. Agent-agnostic skills (`datab
 live in `~/.agents/skills/` and are symlinked into `~/.claude/skills/`; Claude Code–only skills live
 in `~/.claude/skills/` directly.
 
-The workflow skills (`start-task`, `run-plan`, `ship`, `finish-task`, `jira-plan-breakdown`) are
-Claude Code–oriented (worktrees under `.claude/worktrees/`, built-in `code-review` and
-`security-review`) and depend on skills this repo does not install: `atlassian-cli`,
-`write-jira-ticket` and `pr` from the `js-skills` Claude Code plugin (installed separately), and
-`tdd`, `to-tickets`, `grilling` and `wayfinder` from `~/.agents/skills/`.
+The workflow skills (`start-task`, `run-plan`, `ship`, `finish-task`, `jira-plan-breakdown`,
+`assess-task`, `review-mr`) are Claude Code–oriented (worktrees under `.claude/worktrees/`, built-in
+`code-review` and `security-review`) and depend on skills this repo does not install:
+`atlassian-cli`, `write-jira-ticket`, `pr`, `post-inline-mr-comment` and `address-pr-comments` from
+the `js-skills` Claude Code plugin (installed separately), and `tdd`, `to-tickets`, `grilling` and
+`wayfinder` from `~/.agents/skills/`.
+
+Authors and reviewers share `assess-task`: author `start-task → run-plan → ship`, reviewer
+`review-mr`, author `address-pr-comments`, then `finish-task`.
 
 Current skills:
 
@@ -72,6 +76,10 @@ Current skills:
 - `run-plan` — run an approved plan step by step, committing each, then hand off to `ship`
 - `ship` — verify finished work, open an MR, watch the pipeline, review and fix; also usable alone
   after a small inline change
+- `assess-task` — read-only judge of a diff against its tickets, plan or goal: per-item verdicts,
+  weakened tests, size; shared by `ship`, `finish-task` and `review-mr`
+- `review-mr` — review someone else's MR: assess, code/security review, draft findings, then post
+  them as inline comments after approval
 - `finish-task` — merge a task's MR, transition its Jira ticket to Done, clean up local branch/worktree
 - `glab` — GitLab merge requests, issues, CI/CD pipelines, pipeline jobs, and repositories
 - `jira-plan-breakdown` — break a plan/spec into Jira tickets (parent, subtasks, blocking links),

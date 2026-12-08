@@ -45,4 +45,4 @@ Take the non-`[DONE]` steps one at a time, in order:
 ## 3. Ship
 
 Invoke `ship` with the plan path and the ticket keys. It verifies the whole diff against the ticket
-(or the plan's `Done when` lines), opens the MR, watches the pipeline, reviews and fixes.
+and the plan's `Done when` lines, opens the MR, watches the pipeline, reviews and fixes.
