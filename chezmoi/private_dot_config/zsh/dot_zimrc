@@ -110,7 +110,6 @@ comps=(
   ty "ty generate-shell-completion zsh"
   uv "uv generate-shell-completion zsh"
   uvx "uvx --generate-shell-completion zsh"
-  wezterm "wezterm shell-completion --shell zsh"
   yq "yq shell-completion zsh"
 )
 

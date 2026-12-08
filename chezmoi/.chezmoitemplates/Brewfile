@@ -59,9 +59,7 @@ brew "glab"
 ###
 
 # terminals & editors
-brew "helix"
 brew "herdr"
-brew "tmux"
 
 # dev
 brew "ansible"
@@ -183,7 +181,6 @@ cask "github"
 cask "herdr-app"
 cask "temurin@17"
 cask "visual-studio-code"
-cask "wezterm"
 
 # entertainment
 cask "spotify"
