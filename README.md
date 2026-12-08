@@ -5,7 +5,7 @@ Personal macOS and Linux shell setup managed with [chezmoi](https://chezmoi.io/)
 
 ## What's in this repo
 
-- `chezmoi/`: templated dotfiles for shell and tool config (zsh, git, helix, wezterm, bat, etc.)
+- `chezmoi/`: templated dotfiles for shell and tool config (zsh, git, bat, etc.)
 - `bin/`: convenience maintenance scripts (`update-all.zsh`, `cleanup-all.zsh`)
 
 ## Apply directly from repo
