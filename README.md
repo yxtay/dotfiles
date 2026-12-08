@@ -55,7 +55,9 @@ pre-commit install
 
 ## Agent skills
 
-Personal agent skills deployed by `chezmoi apply` to `~/.agents/skills/` and symlinked into `~/.claude/skills/`.
+Personal agent skills deployed by `chezmoi apply`. Agent-agnostic skills (`databricks`, `glab`, `okf`)
+live in `~/.agents/skills/` and are symlinked into `~/.claude/skills/`; Claude Code–only skills live
+in `~/.claude/skills/` directly.
 
 The workflow skills (`start-task`, `run-plan`, `ship`, `finish-task`, `jira-plan-breakdown`) are
 Claude Code–oriented (worktrees under `.claude/worktrees/`, built-in `code-review` and
@@ -86,7 +88,7 @@ Current skills:
   `SessionEnd` hooks run `cm hook session-end` to save the diaries it reads and `cass index` (in the
   background) to keep the session index fresh
 
-Claude Code–only skills live in `~/.claude/skills/` directly: `continue` — `/continue` loads the
+`continue` (Claude Code–only) — `/continue` loads the
 last few entries of the previous session's transcript (the project session last updated before the
 current one started) and pulls more context only where needed.
 
