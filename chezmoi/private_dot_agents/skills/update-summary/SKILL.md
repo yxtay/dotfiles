@@ -51,8 +51,8 @@ For ranges ≤ 7 days, process in a single pass.
 
 3. **Load sessions**, together with step 4, in one `haiku` subagent per pass (weeks in parallel
    when chunked) that returns only per-workspace task bullets: intent from the diaries plus the
-   shell commands that matter. If step 4's sandbox bypass cannot be approved from inside it, run
-   step 4 inline. Query:
+   shell commands that matter. If the subagent cannot be spawned, run steps 3 and 4 inline.
+   Query:
 
    ```sh
    cass sessions --since "<start-date>" --limit 1000 --json \
@@ -85,8 +85,7 @@ For ranges ≤ 7 days, process in a single pass.
 
    If `sessions` is empty, note "No cass sessions found for `<range>`" and continue.
 
-4. **Load shell history** (`dangerouslyDisableSandbox: true` — sandbox blocks atuin's sqlite
-   permission fix) — run:
+4. **Load shell history** — run (works inside the sandbox):
 
    ```sh
    ATUIN_SESSION=$(atuin uuid) atuin search --after "<start>" --before "<end>" \
