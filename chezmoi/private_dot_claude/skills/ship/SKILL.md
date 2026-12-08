@@ -9,19 +9,17 @@ argument-hint: "[<plan-path>] [TICKET-KEY...]"
 Take finished work on the current branch to a reviewed, green MR. `$ARGUMENTS`: the plan path and
 the ticket keys, both optional (the keys fall back to the branch name or plan title).
 
-**Acceptance source**: the tickets and their subtasks, plus the plan's `Done when` lines and
-`Verification` when there is a plan; else the goal the user stated in this conversation. Name it in
-one line before starting.
-
 ## 1. Verify
 
 Done when all of these hold:
 
 - when a plan exists, it reads as what was built, since it feeds the MR description;
-- `assess-task` (given the acceptance source and the plan path) reports no `partial` or `missing`
-  item, no unjustified weakened test and no size flag: fix each, or the MR description says why it
-  is out of scope or justified; over about 400 changed lines, offer to split the work (through
-  `jira-plan-breakdown` when tickets are in use);
+- `assess-task`, run with the plan path and the ticket keys, reports no `partial` or `missing` item
+  and no unjustified weakened test: fix each, or the MR description says why it is out of scope or
+  justified;
+- a size flag from `assess-task` (over about 400 changed lines) is met by offering to split the
+  work (through `jira-plan-breakdown` when tickets are in use), or the MR description says why it
+  stays whole;
 - when runtime behaviour changed, the app was run with the `run` skill and the evidence (command
   and output, or a screenshot) goes in the MR description;
 - the plan's Verification section (if any), lint, typecheck and the full test suite pass. Run them
@@ -44,7 +42,7 @@ Then set the plan `COMPLETE` when there is one.
    error excerpt; then diagnose, fix and push, within Verify's 3-cycle budget, before review.
 4. **Review** from this branch's directory (worktree or repo). Spawn one `general-purpose` Agent
    with `model: "opus"` (the per-call override; nested reviewers inherit it) to run `code-review` at
-   `high`, then `security-review`, and return the findings only. `review-mr` step 5 does the same.
+   `high`, then `security-review`, and return the findings only.
 5. **Fix** every real finding, or dismiss it with a reason, then commit and push. A fix that
    changes the approach or scope significantly goes into the plan too (steps, Revision Log
    entry), in the same commit. Post one unthreaded note on the MR
