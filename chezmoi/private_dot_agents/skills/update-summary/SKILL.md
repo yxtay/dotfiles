@@ -85,7 +85,7 @@ For ranges ≤ 7 days, process in a single pass.
 
    If `sessions` is empty, note "No cass sessions found for `<range>`" and continue.
 
-4. **Load shell history** — run (works inside the sandbox):
+4. **Load shell history** — run:
 
    ```sh
    ATUIN_SESSION=$(atuin uuid) atuin search --after "<start>" --before "<end>" \
