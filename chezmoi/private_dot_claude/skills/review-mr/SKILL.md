@@ -2,6 +2,7 @@
 name: review-mr
 description: Review someone else's GitLab MR against its ticket, draft the findings, and post them as inline comments after approval.
 disable-model-invocation: true
+model: opus
 argument-hint: "<MR-iid-or-url | branch>"
 ---
 
