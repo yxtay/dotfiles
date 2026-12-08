@@ -15,11 +15,24 @@ tap "oven-sh/bun", trusted: true
 
 # shell
 brew "atuin"
-brew "btop"
-brew "procs"
+brew "fzf"
+brew "herdr"
 brew "tlrc"
+brew "zoxide"
 
 cargo "pay-respects"
+
+# system
+brew "btop"
+brew "duf"
+brew "dust"
+brew "procs"
+
+# files
+brew "bat"
+brew "dtrx"
+brew "eza"
+brew "fd"
 
 # text
 brew "jq"
@@ -27,24 +40,14 @@ brew "ripgrep"
 brew "sd"
 brew "yq"
 
-# files
-brew "bat"
-brew "dtrx"
-brew "duf"
-brew "dust"
-brew "eza"
-brew "fd"
-brew "fzf"
-brew "zoxide"
-
-# security
-brew "gnupg"
-
 # data transfer
 brew "httpie"
 brew "rclone"
 brew "rsync"
 brew "unison"
+
+# security
+brew "gnupg"
 
 # git
 brew "gh"
@@ -55,39 +58,40 @@ brew "git-lfs"
 brew "glab"
 
 ###
-# misc
+# dev
 ###
 
-# terminals & editors
-brew "herdr"
-
-# dev
-brew "ansible"
-brew "bitwarden-cli"
+# languages & runtimes
 brew "oven-sh/bun/bun"
 brew "deno"
-brew "direnv"
 brew "go"
-brew "just"
-brew "libomp"
 brew "mise"
 brew "node"
 brew "pnpm"
 brew "rust"
-brew "hashicorp/tap/terraform"
-brew "terragrunt"
 brew "yarn"
 
-# language servers (claude lsp plugins)
+# python
+brew "ruff"
+brew "ty"
+brew "uv"
+
+# dev tools
+brew "direnv"
+brew "just"
+brew "libomp"
+brew "playwright-cli"
+brew "pre-commit"
+
+# language servers
 brew "gopls"
 brew "pyright"
 brew "typescript-language-server"
 
-# python
-brew "uv"
-brew "pre-commit"
-brew "ruff"
-brew "ty"
+# infrastructure as code
+brew "ansible"
+brew "hashicorp/tap/terraform"
+brew "terragrunt"
 
 # cloud
 brew "atlassian/homebrew-acli/acli"
@@ -104,15 +108,23 @@ brew "docker-credential-helper"
 brew "helm"
 brew "kubernetes-cli"
 
+###
 # ai
-brew "ctx7"
-brew "can1357/tap/omp"
+###
+
 brew "dicklesworthstone/tap/cass"
 brew "dicklesworthstone/tap/cm"
+brew "ctx7"
+brew "can1357/tap/omp"
 brew "opencode"
 
 {{- if eq .chezmoi.os "darwin" }}
 
+###
+# macOS
+###
+
+# container runtime
 brew "colima"
 
 ###
@@ -129,8 +141,8 @@ brew "wdiff"
 brew "wget"
 
 # GNU programs whose BSD counterpart is installed in macOS
-brew "coreutils"
 brew "binutils"
+brew "coreutils"
 brew "diffutils"
 brew "ed"
 brew "findutils"
@@ -156,9 +168,9 @@ brew "nano"
 # BSD programs existing in macOS which are outdated
 brew "flex"
 
-##
+###
 # casks
-##
+###
 
 # mac
 cask "rectangle"
