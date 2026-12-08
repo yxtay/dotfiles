@@ -1,6 +1,6 @@
 ---
 name: assess-task
-description: Assess a diff against its tickets, plan or goal: per-item verdicts, weakened tests, size flag.
+description: Assess a diff against its tickets, plan or goal, returning per-item verdicts, weakened tests and a size flag.
 model: opus
 argument-hint: "[<plan-path>] [TICKET-KEY...] [--mr <iid>]"
 ---
