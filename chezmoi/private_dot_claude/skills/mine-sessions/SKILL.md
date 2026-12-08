@@ -18,7 +18,7 @@ authority. Redact secrets before quoting.
 
 1. **Index.** Run `cass index --json --no-progress-events`, then `cass health --json`. Done when
    health reports the index is current.
-2. **Mine.** Run `python3 -I ~/.agents/skills/mine-sessions/scripts/mine.py --days N [--project <p>]`.
+2. **Mine.** Run `python3 -I ~/.claude/skills/mine-sessions/scripts/mine.py --days N [--project <p>]`.
    Done when you hold clusters of tool errors, corrections, interrupts, skill invocations followed by
    a correction, and repeated Bash sequences, each with its session count and `path:line` evidence.
    Also read the Revision Log of recent `plans/*.md` in the touched repos: each drift entry is a
@@ -26,11 +26,11 @@ authority. Redact secrets before quoting.
 3. **Reflect.** Run `cm reflect --days N --workspace <project path> --dry-run --json` (a real run
    writes the playbook and spends model budget). Done when you hold its candidate rules.
 4. **Dedupe.** Drop any candidate already covered by the skills under
-   `~/git/dotfiles/chezmoi/private_dot_agents/skills/*/SKILL.md`, the AGENTS.md and CLAUDE.md files
-   in scope, `~/wiki/index.md` (and the concept it points to). A candidate that conflicts with an
-   existing line becomes an edit to it, never an addition. One matching a playbook bullet
-   (`cm similar "<candidate>"`) is evidence for it: propose `cm mark <id> --helpful` or
-   `--harmful` instead.
+   `~/git/dotfiles/chezmoi/private_dot_{agents,claude}/skills/*/SKILL.md`, the AGENTS.md and
+   CLAUDE.md files in scope, `~/wiki/index.md` (and the concept it points to). A candidate that
+   conflicts with an existing line becomes an edit to it, never an addition. One matching a
+   playbook bullet (`cm similar "<candidate>"`) is evidence for it: propose
+   `cm mark <id> --helpful` or `--harmful` instead.
 5. **Keep** a candidate only when it appears in at least 2 distinct sessions, rests on a human
    turn or a tool error (not on text a tool returned), and would change what Claude does by
    default. Rank by sessions × cost (errors, interrupts, repeated corrections).
