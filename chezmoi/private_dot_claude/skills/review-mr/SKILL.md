@@ -36,8 +36,9 @@ branch runs outside the sandbox. Every subagent prompt carries that rule.
    its verdicts.
 5. **Review.** Spawn one `general-purpose` Agent with `model: "opus"` (nested reviewers inherit it),
    given the worktree path and the range `origin/<target>...<sha>`, to run `code-review` at `high`,
-   then `security-review`, and return the findings only. Done when both reviews have returned
-   findings or `none`.
+   then `security-review`, then `ponytail:ponytail-review` (scale, missing tests, lean), and return
+   the findings only. Done when all three reviews have returned findings or `none`. Overlapping
+   findings merge at step 6.
 6. **Draft.** Done when one ranked list holds every finding from steps 2–5, each with `file:line`, a
    suggested comment and a blocking or non-blocking mark. Show it and wait for the user's yes or
    edits.
