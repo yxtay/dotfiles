@@ -55,13 +55,16 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    a unit's key, type and slug come from its lead ticket) is checked out and the plan is saved to
    `plans/<serial>-<slug>.md` in its checkout or worktree (`<app>/plans/` when the work sits in one
    app). `<serial>` follows the numbering already in that `plans/` directory; with none to follow,
-   use today's date as `YYYYMMDD`. Create the branch by:
+   use today's date as `YYYYMMDD`. Create the branch off the latest `main`, by:
 
    ```sh
    git fetch origin main
-   git checkout -b <branch> --no-track origin/main
+   git checkout -b <branch> --no-track <base>
    ```
 
+   - `<base>` is `origin/main`, including for a unit merely related to an open MR. Only a unit
+     whose code needs unmerged work to build or test uses `origin/<parent-branch>` (fetched
+     too); `ship` rebases it onto `main` once the parent merges.
    - `<type>` is one of `feat|fix|refactor|chore|perf|security`, the set `pr` maps to changelog
      categories; docs, tooling and config work is `chore`.
    - Read the type from what the ticket does: correcting a failure is `fix`, even on a Story. Use
@@ -71,9 +74,9 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
      hyphen.
    - Single unit: `git status --porcelain` is empty first, so the branch starts clean; with
      uncommitted edits or a different in-progress branch, ask (or use a worktree).
-   - Branch exists: compare it with `origin/main` (ahead/behind), report, offer to switch to it.
+   - Branch exists: compare it with its base (ahead/behind), report, offer to switch to it.
    - Several units: a worktree replaces the checkout, one per unit
-     (`git worktree add --no-track -b <branch> .claude/worktrees/<slug> origin/main`, outside the
+     (`git worktree add --no-track -b <branch> .claude/worktrees/<slug> <base>`, outside the
      sandbox), and every later step for that unit runs inside its worktree.
 6. **Hand off.** Invoke `run-plan` with the saved plan path and the unit's ticket keys. Several
    units: run steps 1–5 in the main session so each plan gets the user's approval, then run step 6

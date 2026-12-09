@@ -33,20 +33,25 @@ Then set the plan `COMPLETE` when there is one.
 
 1. **Commit** and push anything uncommitted (Conventional Commits, `(<KEY>[, <KEY>...])` in the title
    when there are keys; bump versions only in the release MR).
-2. **MR.** Use the repo's `.gitlab/merge_request_templates/` template if present, else the
+2. **Sync with main.** Done when `git fetch origin main` then
+   `git merge-base --is-ancestor origin/main HEAD` holds and Verify's lint and tests pass. When
+   behind, rebase onto `origin/main` (merge when the branch is shared or its history is reviewed),
+   then push (`--force-with-lease` after a rebase). A branch based on a parent branch: when the
+   parent has merged, `git rebase --onto origin/main <parent-branch>`; when not, stop and ask.
+3. **MR.** Use the repo's `.gitlab/merge_request_templates/` template if present, else the
    `pr` skill with the plan path (if any), the ticket keys (each subtask, not its parent) and a
    request to skip its template-review pause. Add sample CLI output to the description when CLI
    behaviour changed. Open it ready for review (`glab mr update <iid> --ready` if it opened as a
    draft).
-3. **Pipeline.** Wait for the MR's pipeline with one background `until` loop. A failed job: have a
+4. **Pipeline.** Wait for the MR's pipeline with one background `until` loop. A failed job: have a
    `haiku` subagent read its log (`glab ci trace <job-id>`) and return the failing step and the
    error excerpt; then diagnose (`diagnosing-bugs`), fix and push, within Verify's 3-cycle budget,
    before review.
-4. **Review** from this branch's directory (worktree or repo). Spawn one `general-purpose` Agent
+5. **Review** from this branch's directory (worktree or repo). Spawn one `general-purpose` Agent
    with `model: "opus"` (the per-call override; nested reviewers inherit it) to run `simplify`, then
    `code-review` at `high`, then `security-review`. It returns the findings only, plus a list of the
    edits `simplify` made (it edits the tree, so the reviews read the simplified code).
-5. **Fix** every real finding, or dismiss it with a reason. When `simplify` edited files, rerun
+6. **Fix** every real finding, or dismiss it with a reason. When `simplify` edited files, rerun
    Verify's lint and tests and revert any edit that breaks them. Then commit and push. A fix that
    changes the approach or scope significantly goes into the plan too (steps, Revision Log
    entry), in the same commit. Post one unthreaded note on the MR
