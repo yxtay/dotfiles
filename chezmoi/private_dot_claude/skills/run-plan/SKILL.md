@@ -37,8 +37,10 @@ Take the non-`[DONE]` steps one at a time, in order:
    - **Work:** read the notes and the code first; implement the step with the `tdd` skill at the
      plan's seams; typecheck and run single test files as it goes, leaving the full suite to
      Verify. A `fix` plan starts with a tight loop that goes red on the bug, and its regression
-     test sits at the seam that reproduced it. Tests stay as written: one that looks wrong goes in
-     the report.
+     test sits at the seam that reproduced it. The commit message names the confirmed cause. When no
+     seam can lock the bug down, report that as a finding: it is the architecture follow-up that
+     `improve-codebase-architecture` exists for. Tests stay as written: one that looks wrong goes
+     in the report.
    - **Report:** (a) what changed and which tests ran, with the step's `Done when` command and its
      output as evidence; (b) separately, whether anything changed the step's approach, scope or
      location versus the plan.

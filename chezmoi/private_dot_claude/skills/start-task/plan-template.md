@@ -56,6 +56,8 @@ steps (Revision Log and Verification go after them):
   output as evidence. `Covers: AC<n>` names the ticket acceptance criteria (numbered in order;
   `<KEY> AC<n>` when the plan has several tickets) the step delivers; every criterion is covered by
   some step.
+- A term the plan settles, or a hard-to-reverse decision, is written down in the step that
+  introduces it, with the `domain-modeling` skill's formats for `GLOSSARY.md` and ADRs.
 - Point at code, not into it: name the file whose pattern to follow, and give a signature only for a
   new public interface. Snippets go stale.
 - A risky step (migration, deletion, external call) adds one line on how to rerun or roll it back.

@@ -48,7 +48,10 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    Key files.
 3. **Approve.** Print the units (several tickets) and each plan with its seams; the user may
    regroup. Wait for the explicit yes; revise and re-present until it arrives. Done when no Open
-   Questions section remains: ask the user each one and fold the answer into the plan.
+   Questions section remains: ask the user all of them as one `grilling` round (numbered, each
+   with your recommended answer) and fold the answers into the plan. A question only running
+   code can answer (a state model, a UI to see) goes through `prototype` first: park the
+   prototype on a throwaway branch and leave a pointer to it on the ticket.
 4. **Transition.** Jira writes with `atlassian-cli`, skipped when there is no ticket. Done when
    each ticket exists and is `In Progress`: create an idea's confirmed draft first, then move each
    approved ticket; a transition failure warns and continues. When the approved plan changes the
