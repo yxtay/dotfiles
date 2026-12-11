@@ -27,8 +27,12 @@ apply to each.
    `--mr <iid>`. Done when every acceptance item has a verdict and the new issues are listed.
    - Partial or missing items: show them and ask whether to fix first or merge anyway.
 4. **Merge** with `glab mr merge <iid> --squash --remove-source-branch --yes`. Done when
-   `glab mr view <iid>` reads `merged`; `--yes` is unreliable, so poll, and fall back to
-   `glab api -X PUT projects/:id/merge_requests/<iid>/merge`.
+   `glab mr view <iid>` reads `merged`; `--yes` often only enables auto-merge, so poll briefly,
+   then fall back to
+   `glab api -X PUT projects/:id/merge_requests/<iid>/merge -f squash=true -f should_remove_source_branch=true`
+   (405 means the MR is behind `main`: rebase and wait for its pipeline). Several MRs: each merge
+   leaves the rest behind, so run `merge-mrs.sh <iid>...` from this skill's folder in the
+   background (rebase, wait, merge, in order) and watch its output.
 5. **Watch main.** Done when the pipeline on `main` for the merge commit has finished, and any
    deploy job it triggers. A failure: report it and offer `git revert <squash-sha>` as a new MR; the
    ticket waits until that is settled.
@@ -42,13 +46,16 @@ apply to each.
      parent too; otherwise report the parent's remaining children.
 7. **Clean up** this task's artifacts once step 4 reads `merged`; other branches stay as they are.
    Confirm nothing is lost first: the worktree is clean (`git status --porcelain` is empty) and the
-   branch tip equals the MR's head `sha` (`glab mr view <iid> --output json`); otherwise show what
-   would be discarded and ask before deleting.
+   branch tip equals the MR's head `sha` (`glab mr view <iid> --output json`). A server-side rebase
+   changes that sha: then check the branch's diff against its merge base reverse-applies cleanly
+   (`git apply -R --check`) in a scratch worktree of `origin/main`. Otherwise show what would be
+   discarded and ask before deleting.
    - Worktree: when `git worktree list` shows the branch checked out in a worktree, run
      `git worktree remove <path>` from the main checkout, outside the sandbox, before deleting the
      branch.
    - Plan: delete the branch's plan file (path per `start-task` step 5) and its `-notes.md`.
-   - Main checkout: `git checkout main && git pull --ff-only`.
+   - Main checkout: `git checkout main && git pull --ff-only` only when it is on `main`; on any
+     other branch (the user's work in progress) run `git fetch` and leave it.
    - `git branch -D <branch>` (a squash merge leaves it looking unmerged), then
      `git fetch --prune`.
 

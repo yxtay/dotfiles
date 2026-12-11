@@ -58,6 +58,12 @@ skill for the format and bundle-maintenance conventions.
   instead.
 - A manual task done twice is technical debt — script it, with
   help text, before a third.
+- Validate against server-provided data (an allow list the API returns), never a hardcoded or
+  built-in list. When that data is unavailable (logged out, request failed), skip the check.
+- Parsed YAML/JSON may lack keys its type promises: guard at the parse boundary, not in each
+  caller. Fix a bug at its root in shared code, after grepping every caller.
+- A file written by a command run with `dangerouslyDisableSandbox` is not under the sandbox's
+  `$TMPDIR`: print its absolute path when you create it.
 
 ## Git Workflow
 
