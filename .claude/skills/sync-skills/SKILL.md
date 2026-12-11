@@ -37,8 +37,9 @@ drift into `chezmoi/` so `chezmoi apply` reproduces the live set. Live is the ne
    Done when no path is unclassified and every ask is answered.
 3. **Import.** The chezmoi config sets `git.autoCommit` and `autoPush`, so a plain `add` commits
    with a generated message and runs the hooks. Go through
-   `bash <this skill's folder>/chezmoi-nogit.sh`, which turns both off, with `re-add <live file>...`
-   for modified files and `add <live file>...` for new ones. Go file by file: a directory import
+   `bash <this skill's folder>/chezmoi-nogit.sh`, which turns both off and sets `GITHUB_TOKEN` as
+   `bin/update-all.zsh` does, with `re-add <live file>...` for modified files and
+   `add <live file>...` for new ones. Go file by file: a directory import
    drags in `.claude` state. chezmoi picks the `dot_`, `executable_` and `literal_` names. Then read
    `git diff`: revert any hunk carrying a secret, an absolute home path or scratch debugging, and
    restore any removed hunk live never edited (a pull the live copy predates). Ask when a hunk
@@ -50,6 +51,7 @@ drift into `chezmoi/` so `chezmoi apply` reproduces the live set. Live is the ne
 5. **Document.** Add each newly synced skill to the README's `Current skills` list and drop each
    removed one. Done when every skill dir this sync added or removed is reflected.
 6. **Close.** Commit (`feat(skills): sync live skills ...`) on a feature branch, then hand off to
-   `ship`. The review and the pre-commit hooks may change imported files; `chezmoi apply` those
-   paths afterwards so live takes the changed source. Done when `chezmoi status` over the skill
-   paths prints only the paths classified skip or ask.
+   `ship`. The review and the pre-commit hooks may change imported files; apply those paths
+   afterwards (`chezmoi-nogit.sh apply <path>...`, for the token) so live takes the changed
+   source. Done when `chezmoi status` over the skill paths prints only the paths classified skip or
+   ask.
