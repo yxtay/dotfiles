@@ -91,9 +91,10 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    in the main session so each plan gets the user's approval, then run step 6 for the
    **frontier**: the units with no unfinished blocker, in parallel subagents, at most 3 at a
    time. Each is told its worktree path and base, and confirms its worktree is based on that
-   base before starting. When a unit's run ends, start the units it unblocked (a unit stacked
-   on a parent branch waits until that run has pushed it). Units whose plans' Key files overlap
-   run one after another.
+   base before starting, waits on pipelines in the foreground without background watchers, and
+   sends its report as its final reply. When a unit's run ends, start the units it unblocked (a
+   unit stacked on a parent branch waits until that run has pushed it). Units whose plans' Key files
+   overlap run one after another.
 
 ## Small task
 
