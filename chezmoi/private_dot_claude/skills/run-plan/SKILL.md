@@ -33,7 +33,9 @@ Take the non-`[DONE]` steps one at a time, in order:
    produce the same report.
    - **Brief:** pointers, not copies: the plan path (the subagent reads the sections above the
      steps and the Revision Log itself), the step number, the notes file, and the earlier
-     steps' commits (one per step). Add a digest only of what those do not show.
+     steps' commits (one per step). Add a digest only of what those do not show. Tell it to send
+     its report once, as its final reply, with no wait timers; the caller reads that reply, never
+     the subagent's output file (a raw transcript).
    - **Work:** read the notes and the code first and list every place the step must reach
      (callers, tests, fixtures, config, exports); implement it with the `tdd` skill at the
      plan's seams; a shortcut with a known limit gets a `shortcut: <limit>, <when to upgrade>`
