@@ -21,8 +21,9 @@ authority. Redact secrets before quoting.
 2. **Mine.** Run `python3 -I ~/.claude/skills/mine-sessions/scripts/mine.py --days N [--project <p>]`.
    Done when you hold clusters of tool errors, corrections, interrupts, skill invocations followed by
    a correction, and repeated Bash sequences, each with its session count and `path:line` evidence.
-   Also read the Revision Log of recent `plans/*.md` in the touched repos: each drift entry is a
-   candidate. The script's window is file mtime, so a long-lived session leaks older records in.
+   Also read the Revision Log of unfinished tasks' plans (`start-task` step 5 says where they
+   live) in the touched repos: each drift entry is a candidate. The script's window is file mtime,
+   so a long-lived session leaks older records in.
 3. **Reflect.** Run `cm reflect --days N --workspace <project path> --dry-run --json` (a real run
    writes the playbook and spends model budget). Done when you hold its candidate rules.
 4. **Dedupe.** Drop any candidate already covered by the skills under

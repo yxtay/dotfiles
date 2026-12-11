@@ -54,7 +54,7 @@ Then set the plan `COMPLETE` when there is one.
 6. **Fix** every real finding, or dismiss it with a reason. When `simplify` edited files, rerun
    Verify's lint and tests and revert any edit that breaks them. Then commit and push. A fix that
    changes the approach or scope significantly goes into the plan too (steps, Revision Log
-   entry), in the same commit. Post one unthreaded note on the MR
+   entry and ticket comment, as `run-plan` does). Post one unthreaded note on the MR
    (`glab mr note <iid> -m ...`) covering the findings left unfixed, dismissals included; a run
    where every finding is fixed ends here.
 

@@ -47,6 +47,7 @@ apply to each.
    - Worktree: when `git worktree list` shows the branch checked out in a worktree, run
      `git worktree remove <path>` from the main checkout, outside the sandbox, before deleting the
      branch.
+   - Plan: delete the branch's plan file (path per `start-task` step 5).
    - Main checkout: `git checkout main && git pull --ff-only`.
    - `git branch -D <branch>` (a squash merge leaves it looking unmerged), then
      `git fetch --prune`.

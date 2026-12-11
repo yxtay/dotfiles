@@ -52,10 +52,11 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    ticket's scope, acceptance criteria or approach significantly, update the ticket to match and
    comment what changed and why.
 5. **Set up.** Done when `<type>/<key-lowercase>-<slug>` (no key: `<type>/<slug>`, from the idea;
-   a unit's key, type and slug come from its lead ticket) is checked out and the plan is saved to
-   `plans/<serial>-<slug>.md` in its checkout or worktree (`<app>/plans/` when the work sits in one
-   app). `<serial>` follows the numbering already in that `plans/` directory; with none to follow,
-   use today's date as `YYYYMMDD`. Create the branch off the latest `main`, by:
+   a unit's key, type and slug come from its lead ticket) is checked out, the plan is saved
+   to `$(git rev-parse --path-format=absolute --git-common-dir)/plans/<branch, / → ->.md` (inside
+   `.git`, so the repo never tracks it) and, with tickets, posted as a comment on each ticket of
+   the unit (`acli jira workitem comment create --key <KEY> --body-file <plan-path>`, via
+   `atlassian-cli`; a failure warns and continues). Create the branch off the latest `main`, by:
 
    ```sh
    git fetch origin main
