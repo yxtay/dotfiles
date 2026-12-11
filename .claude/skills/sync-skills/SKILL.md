@@ -36,17 +36,15 @@ drift into `chezmoi/` so `chezmoi apply` reproduces the live set. Live is the ne
 
    Done when no path is unclassified and every ask is answered.
 3. **Import.** The chezmoi config sets `git.autoCommit` and `autoPush`, so a plain `add` commits
-   with a generated message and runs the pre-commit hooks. Import through a config without `[git]`:
-   `sed '/^\[git\]/,/^$/d' ~/.config/chezmoi/chezmoi.toml > $TMPDIR/chezmoi-nogit.toml`, then
-   `chezmoi --config $TMPDIR/chezmoi-nogit.toml --persistent-state ~/.config/chezmoi/chezmoistate.boltdb`
-   with `re-add <live file>...` for modified files and `add <live file>...` for new ones. Go file
-   by file: a directory import drags in `.claude` state. chezmoi picks the `dot_`, `executable_`
-   and `literal_` names. Then read `git diff`: revert any hunk carrying a secret, an absolute home
-   path or scratch debugging, and restore any removed hunk live never edited (a pull the live copy
-   predates). Ask when a hunk might be intentionally live-only. Done when `git diff` holds only
-   changes the user would ship and `git status` lists every path you added.
-4. **Review.** Invoke `writing-for-agents`, then read every imported skill or steering-file hunk
-   against it (no-ops, duplication, negation, vague completion criteria, sprawl) and fix the
+   with a generated message and runs the hooks. Go through
+   `bash <this skill's folder>/chezmoi-nogit.sh`, which turns both off, with `re-add <live file>...`
+   for modified files and `add <live file>...` for new ones. Go file by file: a directory import
+   drags in `.claude` state. chezmoi picks the `dot_`, `executable_` and `literal_` names. Then read
+   `git diff`: revert any hunk carrying a secret, an absolute home path or scratch debugging, and
+   restore any removed hunk live never edited (a pull the live copy predates). Ask when a hunk
+   might be intentionally live-only. Done when `git diff` holds only changes the user would ship
+   and `git status` lists every path you added.
+4. **Review.** Invoke `writing-for-agents`, then read every imported hunk against it and fix the
    findings in the source. Done when each imported file is checked and no finding is left open
    without the user's say-so.
 5. **Document.** Add each newly synced skill to the README's `Current skills` list and drop each

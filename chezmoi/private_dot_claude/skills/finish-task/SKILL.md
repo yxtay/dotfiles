@@ -11,8 +11,8 @@ Close out one task after review: assess, merge, ticket, cleanup. `$ARGUMENTS` is
 a ticket key; empty means the current branch. An MR may cover several tickets: steps 3 and 6
 apply to each.
 
-**Host.** Detect it from `git remote get-url origin`; commands below are GitLab's, and
-`<skills dir>/ship/git-hosts.md` maps each to GitHub's.
+**Host.** Commands below are GitLab's; when `git remote get-url origin` names `github.com`, use
+the `gh` equivalents in `<skills dir>/ship/git-hosts.md`.
 
 ## Steps
 
