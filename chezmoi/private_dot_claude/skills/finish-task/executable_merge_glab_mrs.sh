@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Merge several GitLab MRs in order, rebasing each onto the new main first.
-# Usage: merge-mrs.sh [-h] <iid>...   (run from the project repo, in the background)
+# Usage: merge_glab_mrs.sh [-h] <iid>...   (run from the project repo, in the background)
 # Per MR: rebase, wait for a pipeline on the rebased commit, squash-merge via the API.
 # Prints one line per MR ("!<iid> merged <sha>") and stops on the first failure.
 # Needs glab (authenticated) and python3. Network calls need the sandbox off.

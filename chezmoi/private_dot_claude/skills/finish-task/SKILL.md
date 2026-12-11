@@ -32,8 +32,8 @@ apply to each.
    `glab api -X PUT projects/:id/merge_requests/<iid>/merge -f squash=true -f should_remove_source_branch=true`
    (a 405 is often an MR behind `main`, but also a draft, unresolved discussions or a pipeline not
    yet green: read the response message before rebasing). Several MRs: each merge leaves the rest
-   behind, so run `<this skill's folder>/merge-mrs.sh <iid>...` from the project repo's root in the
-   background and watch its output (`-h` lists what it does).
+   behind, so run `<this skill's folder>/merge_glab_mrs.sh <iid>...` from the project repo's root
+   in the background and watch its output (`-h` lists what it does).
 5. **Watch main.** Done when the pipeline on `main` for the merge commit has finished, and any
    deploy job it triggers. A failure: report it and offer `git revert <squash-sha>` as a new MR; the
    ticket waits until that is settled.
