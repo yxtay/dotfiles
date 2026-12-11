@@ -13,8 +13,8 @@ drift into `chezmoi/` so `chezmoi apply` reproduces the live set. Live is the ne
 
 1. **Survey.** Run chezmoi sandboxed; a `chezmoistate.boltdb: operation not permitted` error means
    `~/.config/chezmoi` is missing from the sandbox write allowlist.
-   - Modified: `chezmoi status ~/.claude/skills ~/.agents/skills`, then each file's change with
-     `chezmoi diff --reverse --use-builtin-diff --pager cat --color=false <live file>` (`+` is
+   - Modified: `chezmoi status ~/.claude/skills ~/.agents/skills`, then their changes in one call:
+     `chezmoi diff --reverse --use-builtin-diff --pager cat --color=false <live file>...` (`+` is
      live; the config's `delta` pager garbles plain diffs, and a directory argument prints nothing).
    - Untracked: `chezmoi unmanaged --path-style=absolute ~/.claude/skills ~/.agents/skills`.
 

@@ -102,7 +102,7 @@ current one started) and pulls more context only where needed.
 
 `/sync-skills` is a repo-only skill (`.claude/skills/sync-skills/`, not deployed by chezmoi): it
 imports live skill edits and new skills from `~/.claude/skills` and `~/.agents/skills` back into
-`chezmoi/` using `chezmoi status`, `diff --reverse` and `unmanaged`.
+`chezmoi/`.
 
 ## License
 

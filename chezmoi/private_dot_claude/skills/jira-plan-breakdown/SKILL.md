@@ -55,7 +55,7 @@ epic to file under (ask for project and epic when neither it nor the source give
    command per blocking edge (loops and `--from-csv` fail):
 
    ```sh
-   acli jira workitem link create --out <BLOCKER> --in <BLOCKED> --type Blocks
+   acli jira workitem link create --out <BLOCKER> --in <BLOCKED> --type Blocks --yes
    ```
 
    Priority is settable only via `--from-json`; set it when the source states one.
