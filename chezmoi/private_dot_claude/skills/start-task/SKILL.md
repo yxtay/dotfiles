@@ -40,8 +40,8 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    their terms), and run `cm context "<ticket summary or idea>" --json` (an error or empty result
    is fine), folding relevant playbook rules into the plan. Check the work is not already done:
    search the code by domain concept, not the ticket's wording, and when it exists, report where
-   and stop. A Bug or `fix`: reproduce it first, or say why it cannot be, since a confirmed
-   reproduction makes the plan's first step concrete. Then write the plan from
+   and stop. A Bug: reproduce it first, or say why it cannot be; the reproduction becomes the
+   plan's first step. Then write the plan from
    [plan-template.md](plan-template.md); a drafted ticket has no key yet, so step 5 fills it in.
    Tickets arrive well defined (usually from `jira-plan-breakdown`), so plan from the ticket; ask
    only about a decision it leaves open. Each unit gets one plan; several units: each plan carries
@@ -82,14 +82,15 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    - Several units: a worktree replaces the checkout, one per unit
      (`git worktree add --no-track -b <branch> .claude/worktrees/<slug> <base>`, outside the
      sandbox), and every later step for that unit runs inside its worktree.
-6. **Hand off.** The plan is saved, so a long session (past about 100k tokens) can `/clear` first
-   and run `/run-plan <plan-path>` fresh. Invoke `run-plan` with the saved plan path and the unit's
-   ticket keys. Several units: run steps 1–5 in the main session so each plan gets the user's
-   approval, then run step 6 for the **frontier**: the units with no unfinished blocker, in
-   parallel subagents, at most 3 at a time. Each is told its worktree path and base, and confirms
-   its worktree is based on that base before starting. When a unit's run ends, start the units it
-   unblocked (a unit stacked on a parent branch waits until that run has pushed it). Units whose
-   plans' Key files overlap run one after another.
+6. **Hand off.** Invoke `run-plan` with the saved plan path and the unit's ticket keys. A single
+   unit in a long session (past about 100k tokens): tell the user they can `/clear` and run
+   `/run-plan <plan-path>` fresh instead, since the plan is saved. Several units: run steps 1–5
+   in the main session so each plan gets the user's approval, then run step 6 for the
+   **frontier**: the units with no unfinished blocker, in parallel subagents, at most 3 at a
+   time. Each is told its worktree path and base, and confirms its worktree is based on that
+   base before starting. When a unit's run ends, start the units it unblocked (a unit stacked
+   on a parent branch waits until that run has pushed it). Units whose plans' Key files overlap
+   run one after another.
 
 ## Small task
 

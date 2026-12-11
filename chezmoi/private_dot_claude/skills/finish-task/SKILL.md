@@ -54,9 +54,7 @@ apply to each.
 
 ## Report
 
-When the task went sideways (a Revision Log entry or more than one fix cycle), end with a
-suggestion to run `/retro` before clearing: it turns the session's mistakes into checks and
-standing rules.
-
 Verdict per acceptance item, follow-up tickets created, MR state, ticket status, what was
-removed, `main` pipeline state, siblings and dependents the merge unblocked, anything left.
+removed, `main` pipeline state, siblings and dependents the merge unblocked, anything left. When
+the task went sideways (a Revision Log entry or more than one fix cycle), end by suggesting
+`/retro` before clearing: it turns the session's mistakes into checks and standing rules.
