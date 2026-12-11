@@ -1,12 +1,12 @@
 ---
-name: review-architecture
+name: review-repo
 description: Review a codebase, document its architecture in the README (or a linked ARCHITECTURE.md) and propose ranked improvements that cut tech debt.
 disable-model-invocation: true
 model: opus
 argument-hint: "[module-or-directory]"
 ---
 
-# Review architecture
+# Review repo
 
 Review a repo or module, document how it is built, and propose the improvements worth making.
 `$ARGUMENTS` is the area to review; empty means the whole repo.
