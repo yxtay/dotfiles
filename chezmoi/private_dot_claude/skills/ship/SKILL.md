@@ -51,7 +51,8 @@ Then set the plan `COMPLETE` when there is one.
    Agent with `model: "opus"` (the per-call override), returning findings only. First `simplify`,
    which also returns the list of edits it made (it edits the tree, so the reviews read the
    simplified code). Then, in parallel, one Agent each for `code-review` at `high`,
-   `security-review` and `ponytail:ponytail-review`. Done when all four have returned.
+   `security-review` and `ponytail:ponytail-review`. Done when all four have returned findings or
+   `none`.
 6. **Fix** every real finding, or dismiss it with a reason. When `simplify` edited files, rerun
    Verify's lint and tests and revert any edit that breaks them. Then commit and push. A fix that
    changes the approach or scope significantly goes into the plan too (steps, Revision Log
