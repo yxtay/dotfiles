@@ -52,6 +52,6 @@ drift into `chezmoi/` so `chezmoi apply` reproduces the live set. Live is the ne
    removed one. Done when every skill dir this sync added or removed is reflected.
 6. **Close.** Commit (`feat(skills): sync live skills ...`) on a feature branch, then hand off to
    `ship`. The review and the pre-commit hooks may change imported files; apply those paths
-   afterwards (`chezmoi-nogit.sh apply <path>...`, for the token) so live takes the changed
-   source. Done when `chezmoi status` over the skill paths prints only the paths classified skip or
-   ask.
+   afterwards, files only (`chezmoi-nogit.sh apply --exclude=scripts <path>...`, so no `brew
+   install` runs) so live takes the changed source. Done when `chezmoi status` over the skill
+   paths prints only the paths classified skip or ask.
