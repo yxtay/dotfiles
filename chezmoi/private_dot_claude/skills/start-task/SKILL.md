@@ -87,7 +87,8 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    - Single unit: `git status --porcelain` is empty first, so the branch starts clean; with
      uncommitted edits or a different in-progress branch, ask (or use a worktree).
    - Branch exists: compare it with its base (ahead/behind), report, offer to switch to it.
-   - Several units: a worktree replaces the checkout, one per unit
+   - Several units: each unit's plan is its own file at its own branch's path (write each with the
+     Write tool), and a worktree replaces the checkout, one per unit
      (`git worktree add --no-track -b <branch> .claude/worktrees/<slug> <base>`, outside the
      sandbox), and every later step for that unit runs inside its worktree.
 6. **Hand off.** Invoke `run-plan` with the saved plan path and the unit's ticket keys. A single
