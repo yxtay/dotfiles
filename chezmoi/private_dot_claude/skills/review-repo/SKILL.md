@@ -20,7 +20,7 @@ Review a repo or module, document how it is built, and propose the improvements 
      user-invoked, so invoking it fails) and follow its Explore section and the card fields of its
      Present section, using the `codebase-design` vocabulary. Return the candidates as plain text,
      not HTML, and stop before its Grilling loop.
-   - **Debt.** Run `ponytail:ponytail-audit` on the same scope.
+   - **Debt.** Run `ponytail:ponytail-audit` and `ponytail:ponytail-debt` on the same scope.
 
    Done when both reports are in.
 3. **Document** on a `chore/architecture-review` branch off the latest `origin/main` (fetch
@@ -33,9 +33,11 @@ Review a repo or module, document how it is built, and propose the improvements 
      root and leave the README a short summary and a link.
    - Use the repo's `GLOSSARY.md` terms. Name directories and modules (line numbers go stale);
      leave commands and config to the environment, and agent workflow to `AGENTS.md`.
-4. **Present.** Merge both reports into one ranked table: finding, source, strength (`Strong`,
-   `Worth exploring`, `Speculative`), size (S/M/L), and the debt it removes. Bugs and security
-   holes go in a separate list. Done when you have the user's pick, defer or drop for each row.
+4. **Present.** Merge both reports into one numbered, ranked table: finding, source, the concrete
+   case that shows it (code called unused is grepped across the whole tree first), strength
+   (`Strong`, `Worth exploring`, `Speculative`), size (S/M/L), and the debt it removes. Bugs and
+   security holes go in a separate list. End with what was not read or run. Done when you have
+   the user's pick, defer or drop for each row, by number.
    - A dropped candidate with a load-bearing reason: offer an ADR, per the `domain-modeling`
      skill, so later reviews do not re-suggest it.
 5. **Shape.** A picked candidate whose interface or seam is not yet clear goes through the
