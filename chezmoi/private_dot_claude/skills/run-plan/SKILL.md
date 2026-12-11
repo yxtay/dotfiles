@@ -18,6 +18,12 @@ an interrupted run resumes where it stopped.
 
 ## 2. Execute steps
 
+When two or more steps will be delegated, first spawn one `general-purpose` subagent (it must be
+able to save files) to read what those steps touch, plus any external docs they need, and save
+markdown notes to `<plan path without .md>-notes.md` (inside `.git`, so never tracked). Later
+subagents start from the notes, not from scratch. A resumed run reuses the notes file when it
+exists.
+
 Take the non-`[DONE]` steps one at a time, in order:
 
 1. Mark the step and the plan `[IN PROGRESS]`; save the file. A step found `[IN PROGRESS]` on
@@ -25,12 +31,14 @@ Take the non-`[DONE]` steps one at a time, in order:
 2. Do the step inline when it is small (at most 3 files, one obvious change) or you already run
    inside a subagent; otherwise delegate it to a fresh `general-purpose` subagent. Either way,
    produce the same report.
-   - **Brief:** the plan's sections above the steps, its Revision Log, the step, and your digest
-     of earlier steps' reports (files touched, tests added).
-   - **Work:** read the code first; implement the step with the `tdd` skill at the plan's seams;
-     typecheck and run single test files as it goes, leaving the full suite to Verify. A `fix` plan
-     starts with a tight loop that goes red on the bug, and its regression test sits at the seam
-     that reproduced it. Tests stay as written: one that looks wrong goes in the report.
+   - **Brief:** pointers, not copies: the plan path (the subagent reads the sections above the
+     steps and the Revision Log itself), the step number, the notes file, and the earlier
+     steps' commits (`git log origin/main..HEAD`). Add a digest only of what those do not show.
+   - **Work:** read the notes and the code first; implement the step with the `tdd` skill at the
+     plan's seams; typecheck and run single test files as it goes, leaving the full suite to
+     Verify. A `fix` plan starts with a tight loop that goes red on the bug, and its regression
+     test sits at the seam that reproduced it. Tests stay as written: one that looks wrong goes in
+     the report.
    - **Report:** (a) what changed and which tests ran, with the step's `Done when` command and its
      output as evidence; (b) separately, whether anything changed the step's approach, scope or
      location versus the plan.
