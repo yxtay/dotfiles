@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Wait for the GitLab pipeline of a commit (or ref) to finish, then print its status and jobs.
 # Usage: watch_glab_pipeline.sh [-h] <sha|ref>   (run from the project repo, in the background)
-# Prints "pipeline <id> <status>" then one "<job> <status>" line per job. Exit 0 on success, 1 otherwise.
+# Prints "pipeline <id> <status>" then one "<job> <status>" line per job. Exit 0 on success, 1 otherwise (including a stop at a manual job).
 # Needs glab (authenticated) and jq. Network calls need the sandbox off.
 if [ "$1" = "-h" ] || [ $# -ne 1 ]; then
   sed -n 2,5p "$0"
-  exit 0
+  [ "$1" = "-h" ] && exit 0
+  exit 2
 fi
 
 ref=$1
@@ -23,8 +24,13 @@ done
 }
 
 while :; do
-  status=$(glab api "projects/:id/pipelines/$id" | jq -r .status)
-  case "$status" in success | failed | canceled | skipped) break ;; esac
+  status=$(glab api "projects/:id/pipelines/$id" | jq -r '.status // empty')
+  [ -n "$status" ] || {
+    echo "could not read pipeline $id"
+    exit 1
+  }
+  # manual: the pipeline waits on a gated job and will not finish by itself
+  case "$status" in success | failed | canceled | skipped | manual) break ;; esac
   sleep 20
 done
 
