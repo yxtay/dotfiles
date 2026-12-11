@@ -44,7 +44,7 @@ drift into `chezmoi/` so `chezmoi apply` reproduces the live set. Live is the ne
    and `literal_` names. Then read `git diff`: revert any hunk carrying a secret, an absolute home
    path or scratch debugging, and restore any removed hunk live never edited (a pull the live copy
    predates). Ask when a hunk might be intentionally live-only. Done when `git diff` holds only
-   changes the user would ship.
+   changes the user would ship and `git status` lists every path you added.
 4. **Document.** Add each newly synced skill to the README's `Current skills` list and drop each
    removed one. Done when every skill dir this sync added or removed is reflected.
 5. **Close.** Commit (`feat(skills): sync live skills ...`) on a feature branch, then hand off to

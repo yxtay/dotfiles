@@ -56,3 +56,5 @@ Key scripts:
 - Shell scripts exclude `.zsh` files from shellcheck/shfmt (zsh-specific syntax)
 - Pre-commit hooks enforce formatting on commit; CI verifies no uncommitted formatting changes
 - Commits follow conventional commits style (see git log)
+- The sandbox denies writes to `.claude/skills`: edit those files with Edit, not Bash, and commit
+  outside the sandbox when they changed (the pre-commit hooks write there)

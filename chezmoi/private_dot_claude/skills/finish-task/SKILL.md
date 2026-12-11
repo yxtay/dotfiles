@@ -11,6 +11,9 @@ Close out one task after review: assess, merge, ticket, cleanup. `$ARGUMENTS` is
 a ticket key; empty means the current branch. An MR may cover several tickets: steps 3 and 6
 apply to each.
 
+**Host.** Detect it from `git remote get-url origin`; commands below are GitLab's, and
+`<skills dir>/ship/git-hosts.md` maps each to GitHub's.
+
 ## Steps
 
 1. **Resolve.** Find the MR (`glab mr list --source-branch <branch>`, or the given iid/URL/key) and

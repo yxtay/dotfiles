@@ -9,6 +9,9 @@ argument-hint: "[<plan-path>] [TICKET-KEY...]"
 Take finished work on the current branch to a reviewed, green MR. `$ARGUMENTS`: the plan path and
 the ticket keys, both optional (the keys fall back to the branch name or plan title).
 
+**Host.** Detect it from `git remote get-url origin`; commands below are GitLab's, and
+[git-hosts.md](git-hosts.md) maps each to GitHub's.
+
 ## 1. Verify
 
 Done when all of these hold:
