@@ -35,19 +35,16 @@ drift into `chezmoi/` so `chezmoi apply` reproduces the live set. Live is the ne
      (`git mv`) or skip the leftover, and offer to delete it live.
 
    Done when no path is unclassified and every ask is answered.
-3. **Import.** The chezmoi config sets `git.autoCommit` and `autoPush`, so a plain `add` commits
-   with a generated message and runs the hooks. Go through
-   `bash <this skill's folder>/chezmoi-nogit.sh`, which turns both off and sets `GITHUB_TOKEN` as
-   `bin/update-all.zsh` does, with `re-add <live file>...` for modified files and
-   `add <live file>...` for new ones. Go file by file: a directory import
-   drags in `.claude` state. chezmoi picks the `dot_`, `executable_` and `literal_` names. Then read
-   `git diff`: revert any hunk carrying a secret, an absolute home path or scratch debugging, and
-   restore any removed hunk live never edited (a pull the live copy predates). Ask when a hunk
-   might be intentionally live-only. Done when `git diff` holds only changes the user would ship
-   and `git status` lists every path you added.
-4. **Review.** Invoke `writing-for-agents`, then read every imported hunk against it and fix the
-   findings in the source. Done when each imported file is checked and no finding is left open
-   without the user's say-so.
+3. **Import** with `bash <this skill's folder>/chezmoi-nogit.sh` (`-h` says why a plain `chezmoi`
+   will not do): `re-add <live file>...` for modified files, `add <live file>...` for new ones.
+   Go file by file, since a directory import drags in `.claude` state; chezmoi picks the `dot_`,
+   `executable_` and `literal_` names. Done when `git status` lists every path you added.
+4. **Review** `git diff` through two lenses. Shipping: revert any hunk carrying a secret, an
+   absolute home path or scratch debugging, restore any removed hunk live never edited (a pull
+   the live copy predates), and ask when a hunk might be intentionally live-only. Writing: invoke
+   `writing-for-agents` and read every imported hunk against it, fixing findings in the source.
+   Done when `git diff` holds only changes the user would ship and no finding is left open without
+   the user's say-so.
 5. **Document.** Add each newly synced skill to the README's `Current skills` list and drop each
    removed one. Done when every skill dir this sync added or removed is reflected.
 6. **Close.** Commit (`feat(skills): sync live skills ...`) on a feature branch, then hand off to
