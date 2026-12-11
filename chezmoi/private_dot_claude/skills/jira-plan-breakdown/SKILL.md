@@ -31,7 +31,8 @@ epic to file under (ask for project and epic when neither it nor the source give
    - Siblings are described in plain words, with real keys once they exist; a blocking edge states
      what the blocker delivers, not only its key.
    - A wide refactor (one mechanical change breaking many call sites) goes as expand, then migrate
-     batches, then a contract ticket blocked by every batch.
+     batches, then a contract ticket blocked by every batch. When a batch cannot stay green alone,
+     the batches share one integration branch and block a final integrate-and-verify ticket.
 3. **Shape.** Pick the parent by source:
    - Plan or spec without a ticket: one parent `Task` under the epic, slices as its `Sub-task`s.
    - Existing Task/Story: slices as its `Sub-task`s; the ticket itself stays unchanged.
