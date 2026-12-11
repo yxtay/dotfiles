@@ -43,9 +43,9 @@ apply to each.
      step 3 and the plan's Revision Log): update the ticket to what was built and comment what
      changed and why.
    - Each new issue from step 3: a ticket under this task's parent, written to pass the cold-read
-     test of `jira-plan-breakdown` (`write-jira-ticket` structure), linked `Relates` to this task:
-     `<this skill's folder>/create_jira_subtask.sh <parent> <summary> <sections.json> <this-key>…`
-     builds the ADF description and the links (`--dry-run` shows the payload).
+     test of `jira-plan-breakdown` (`write-jira-ticket` structure) and published as its step 4
+     does, then linked to this task:
+     `acli jira workitem link create --out <this-key> --in <new-key> --type Relates`.
    - Transition the task to `Done`. For a subtask whose siblings are all `Done`, transition the
      parent too; otherwise report the parent's remaining children.
 7. **Clean up** this task's artifacts once step 4 reads `merged`; other branches stay as they are.
