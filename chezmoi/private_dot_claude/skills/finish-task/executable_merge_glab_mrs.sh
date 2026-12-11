@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 # Merge several GitLab MRs in order, rebasing each onto the new main first.
-# Usage: merge_glab_mrs.sh [-h] <iid>...   (run from the project repo, in the background)
-# Per MR: rebase, wait for a pipeline on the rebased commit, squash-merge via the API.
-# Prints one line per MR ("!<iid> merged <sha>") and stops on the first failure.
+# Usage: merge_glab_mrs.sh [-h] [-n] <iid>...   (run from the project repo, in the background)
+# Per MR: rebase, wait for the new pipeline, squash-merge via the API. With -n, stop before the merge.
+# Prints one line per MR ("!<iid> merged <sha>", or "!<iid> ready" with -n) and stops on the first failure.
 # Needs glab (authenticated) and python3. Network calls need the sandbox off.
+nomerge=0
+[ "$1" = "-n" ] && {
+  nomerge=1
+  shift
+}
 if [ "$1" = "-h" ] || [ $# -eq 0 ]; then
   sed -n 2,6p "$0"
   exit 0
@@ -17,6 +22,9 @@ field() {
 }
 
 for i in "$@"; do
+  # A merge-result pipeline reports a temporary merge commit as its sha, never the MR head, so
+  # a new pipeline is recognised by its id, not its sha.
+  pre=$(field "$i" 'print((d.get("head_pipeline") or {}).get("id"))')
   # Always request the rebase: a lazily computed "behind" count can read 0 right after a merge.
   glab api -X PUT "$mr/$i/rebase" >/dev/null 2>&1 || {
     echo "!$i rebase failed"
@@ -25,17 +33,19 @@ for i in "$@"; do
   sleep 5 # let rebase_in_progress turn true
   nopipe=0
   for _ in $(seq 1 90); do
-    read -r rip sha hsha s <<<"$(field "$i" 'hp=d.get("head_pipeline") or {};print(d.get("rebase_in_progress"),d["sha"],hp.get("sha"),hp.get("status"))')"
+    read -r rip hid s <<<"$(field "$i" 'hp=d.get("head_pipeline") or {};print(d.get("rebase_in_progress"),hp.get("id"),hp.get("status"))')"
     if [ "$rip" = True ]; then
       sleep 10
       continue
     fi
-    if [ "$hsha" != "$sha" ]; then # no pipeline on the current commit yet
+    if [ "$hid" = "$pre" ]; then # no new pipeline yet
       nopipe=$((nopipe + 1))
-      [ $nopipe -ge 12 ] && {
-        echo "!$i no pipeline for ${sha:0:7}"
+      if [ $nopipe -ge 12 ]; then
+        # A rebase that changed nothing starts no pipeline: the existing green one still counts.
+        case "$s" in success | skipped) break ;; esac
+        echo "!$i no new pipeline after the rebase (last: $s)"
         exit 1
-      }
+      fi
       sleep 10
       continue
     fi
@@ -53,6 +63,10 @@ for i in "$@"; do
     exit 1
     ;;
   esac
+  [ $nomerge = 1 ] && {
+    echo "!$i ready"
+    continue
+  }
   out=$(glab api -X PUT "$mr/$i/merge" -f squash=true -f should_remove_source_branch=true 2>&1) || {
     echo "!$i merge failed: $out"
     exit 1

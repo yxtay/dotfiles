@@ -43,8 +43,11 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    and stop. A Bug: reproduce it first, or say why it cannot be; the reproduction becomes the
    plan's first step. Then write the plan from
    [plan-template.md](plan-template.md); a drafted ticket has no key yet, so step 5 fills it in.
-   Tickets arrive well defined (usually from `jira-plan-breakdown`), so plan from the ticket; ask
-   only about a decision it leaves open. Each unit gets one plan; several units: each plan carries
+   Before the plan settles a behaviour of shared code (what a function returns or throws on odd
+   input), run the tests of its callers against that behaviour: each test it breaks is a locked-in
+   behaviour, and the plan names it and settles it. Tickets arrive well defined (usually from
+   `jira-plan-breakdown`), so plan from the ticket; ask only about a decision it leaves open. Each
+   unit gets one plan; several units: each plan carries
    Key files.
 3. **Approve.** Print the units (several tickets) and each plan with its seams; the user may
    regroup. Wait for the explicit yes; revise and re-present until it arrives. Done when no Open
