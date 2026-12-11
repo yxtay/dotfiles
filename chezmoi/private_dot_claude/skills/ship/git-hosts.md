@@ -4,7 +4,7 @@
 "iid" as number, and swap each command for its equivalent here.
 
 | Step                     | GitLab (`glab`)                                             | GitHub (`gh`)                                                                      |
-| ------------------------ | ----------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+|--------------------------|-------------------------------------------------------------|------------------------------------------------------------------------------------|
 | Find the MR for a branch | `glab mr list --source-branch <b>`                          | `gh pr list --head <b>`                                                            |
 | State, draft, head sha   | `glab mr view <iid>` (`--output json`)                      | `gh pr view <n> --json state,isDraft,mergeStateStatus,headRefOid`                  |
 | Mark ready               | `glab mr update <iid> --ready`                              | `gh pr ready <n>`                                                                  |
