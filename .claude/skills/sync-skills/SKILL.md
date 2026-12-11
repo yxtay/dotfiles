@@ -35,7 +35,7 @@ drift into `chezmoi/` so `chezmoi apply` reproduces the live set. Live is the ne
      (`git mv`) or skip the leftover, and offer to delete it live.
 
    Done when no path is unclassified and every ask is answered.
-3. **Import** with `bash <this skill's folder>/chezmoi-nogit.sh` (`-h` says why a plain `chezmoi`
+3. **Import** with `bash <this skill's folder>/chezmoi-token.sh` (`-h` says why a plain `chezmoi`
    will not do): `re-add <live file>...` for modified files, `add <live file>...` for new ones.
    Go file by file, since a directory import drags in `.claude` state; chezmoi picks the `dot_`,
    `executable_` and `literal_` names. Done when `git status` lists every path you added.
@@ -49,6 +49,6 @@ drift into `chezmoi/` so `chezmoi apply` reproduces the live set. Live is the ne
    removed one. Done when every skill dir this sync added or removed is reflected.
 6. **Close.** Commit (`feat(skills): sync live skills ...`) on a feature branch, then hand off to
    `ship`. The review and the pre-commit hooks may change imported files; apply those paths
-   afterwards, files only (`chezmoi-nogit.sh apply --exclude=scripts <path>...`, so no `brew
+   afterwards, files only (`chezmoi-token.sh apply --exclude=scripts <path>...`, so no `brew
    install` runs) so live takes the changed source. Done when `chezmoi status` over the skill
    paths prints only the paths classified skip or ask.
