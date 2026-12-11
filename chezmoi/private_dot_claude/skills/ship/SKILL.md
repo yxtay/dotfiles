@@ -43,7 +43,9 @@ Then set the plan `COMPLETE` when there is one.
    request to skip its template-review pause. Add sample CLI output to the description when CLI
    behaviour changed. Open it ready for review (`glab mr update <iid> --ready` if it opened as a
    draft).
-4. **Pipeline.** Wait for the MR's pipeline with one background `until` loop. A failed job: have a
+4. **Pipeline.** Wait for the MR's pipeline: in the main session with one background `until` loop;
+   as a subagent, in the foreground with short repeated `glab ci status` checks, since nothing
+   wakes a subagent when a background loop ends. Return only on a final status. A failed job: have a
    `haiku` subagent read its log (`glab ci trace <job-id>`) and return the failing step and the
    error excerpt; then diagnose (`diagnosing-bugs`), fix and push, within Verify's 3-cycle budget,
    before review.
