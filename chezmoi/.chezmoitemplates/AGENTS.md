@@ -58,8 +58,6 @@ skill for the format and bundle-maintenance conventions.
   instead.
 - A manual task done twice is technical debt — script it, with
   help text, before a third.
-- In the sandbox, `mktemp -d` fails: put scratch dirs under
-  `$(git rev-parse --git-common-dir)/plans/`.
 
 ## Git Workflow
 
