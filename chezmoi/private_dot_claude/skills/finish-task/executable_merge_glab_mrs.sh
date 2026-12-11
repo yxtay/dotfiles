@@ -4,10 +4,10 @@
 # Per MR: rebase, wait for a pipeline on the rebased commit, squash-merge via the API.
 # Prints one line per MR ("!<iid> merged <sha>") and stops on the first failure.
 # Needs glab (authenticated) and python3. Network calls need the sandbox off.
-[ "$1" = "-h" -o $# -eq 0 ] && {
+if [ "$1" = "-h" ] || [ $# -eq 0 ]; then
   sed -n 2,6p "$0"
   exit 0
-}
+fi
 
 mr="projects/:id/merge_requests"
 # $1 = iid, $2 = python expression over the MR JSON `d`
