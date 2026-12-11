@@ -19,7 +19,7 @@ an interrupted run resumes where it stopped.
 ## 2. Execute steps
 
 When two or more steps will be delegated, first spawn one `general-purpose` subagent (it must be
-able to save files) to write `<plan path without .md>-notes.md` (inside `.git`, so never tracked).
+able to save files) to write `<plan path without .md>-notes.md` (same `~/.claude/plans/` directory).
 Done when the notes give, for every delegated step, the files it touches, the pattern to follow
 and the external docs it needs. Later subagents start from the notes, not from scratch. A resumed
 run reuses the notes file when it exists.
