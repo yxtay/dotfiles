@@ -191,6 +191,7 @@ cask "claude-code"
 cask "gcloud-cli"
 cask "github"
 cask "herdr-app"
+cask "hermes-desktop"
 cask "temurin@17"
 cask "visual-studio-code"
 

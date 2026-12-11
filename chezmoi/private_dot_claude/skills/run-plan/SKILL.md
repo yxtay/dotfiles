@@ -1,6 +1,6 @@
 ---
 name: run-plan
-description: Execute an approved plan from plans/ step by step, committing each, then ship it. Use after start-task approves a plan, or when asked to execute one.
+description: Execute an approved plan from its saved plan file step by step, committing each, then ship it. Use after start-task approves a plan, or when asked to execute one.
 argument-hint: "<plan-path> [TICKET-KEY...]"
 ---
 
@@ -38,10 +38,11 @@ Take the non-`[DONE]` steps one at a time, in order:
    in another subagent.
 4. Drift reported in (b): rewrite the affected steps, Key files or Design Decisions to match what
    was built and append a Revision Log entry (what changed, why; the first entry creates the
-   section). No drift: update only the status.
+   section), then comment that entry on each ticket, as `start-task` step 5 does for the plan. No
+   drift: update only the status.
 5. Mark the step `[DONE]`; save the file. You are the plan file's only writer. Then commit the
-   step's work and the plan, and push (Conventional Commits, `(<KEY>[, <KEY>...])` in the title when
-   there are keys; bump versions only in the release MR).
+   step's work and push (Conventional Commits, `(<KEY>[, <KEY>...])` in the title when there are
+   keys; bump versions only in the release MR).
 
 ## 3. Ship
 
