@@ -20,7 +20,8 @@ for _ in $(seq 1 30); do
   sleep 10
 done
 [ -n "$id" ] || {
-  echo "no pipeline found for $sha"; exit 1
+  echo "no pipeline found for $sha"
+  exit 1
 }
 
 # Cap at about an hour: a pipeline stuck pending never reaches a final status.
