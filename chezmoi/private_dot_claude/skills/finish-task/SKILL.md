@@ -47,7 +47,7 @@ apply to each.
    - Worktree: when `git worktree list` shows the branch checked out in a worktree, run
      `git worktree remove <path>` from the main checkout, outside the sandbox, before deleting the
      branch.
-   - Plan: delete the branch's plan file (path per `start-task` step 5).
+   - Plan: delete the branch's plan file (path per `start-task` step 5) and its `-notes.md`.
    - Main checkout: `git checkout main && git pull --ff-only`.
    - `git branch -D <branch>` (a squash merge leaves it looking unmerged), then
      `git fetch --prune`.
@@ -55,4 +55,6 @@ apply to each.
 ## Report
 
 Verdict per acceptance item, follow-up tickets created, MR state, ticket status, what was
-removed, `main` pipeline state, siblings and dependents the merge unblocked, anything left.
+removed, `main` pipeline state, siblings and dependents the merge unblocked, anything left. When
+the task went sideways (a Revision Log entry or more than one fix cycle), end by suggesting
+`/retro` before clearing: it turns the session's mistakes into checks and standing rules.

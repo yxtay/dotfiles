@@ -18,6 +18,12 @@ an interrupted run resumes where it stopped.
 
 ## 2. Execute steps
 
+When two or more steps will be delegated, first spawn one `general-purpose` subagent (it must be
+able to save files) to write `<plan path without .md>-notes.md` (inside `.git`, so never tracked).
+Done when the notes give, for every delegated step, the files it touches, the pattern to follow
+and the external docs it needs. Later subagents start from the notes, not from scratch. A resumed
+run reuses the notes file when it exists.
+
 Take the non-`[DONE]` steps one at a time, in order:
 
 1. Mark the step and the plan `[IN PROGRESS]`; save the file. A step found `[IN PROGRESS]` on
@@ -25,15 +31,22 @@ Take the non-`[DONE]` steps one at a time, in order:
 2. Do the step inline when it is small (at most 3 files, one obvious change) or you already run
    inside a subagent; otherwise delegate it to a fresh `general-purpose` subagent. Either way,
    produce the same report.
-   - **Brief:** the plan's sections above the steps, its Revision Log, the step, and your digest
-     of earlier steps' reports (files touched, tests added).
-   - **Work:** read the code first; implement the step with the `tdd` skill at the plan's seams;
-     typecheck and run single test files as it goes, leaving the full suite to Verify. A `fix` plan
-     starts with a tight loop that goes red on the bug, and its regression test sits at the seam
-     that reproduced it. Tests stay as written: one that looks wrong goes in the report.
+   - **Brief:** pointers, not copies: the plan path (the subagent reads the sections above the
+     steps and the Revision Log itself), the step number, the notes file, and the earlier
+     steps' commits (one per step). Add a digest only of what those do not show.
+   - **Work:** read the notes and the code first and list every place the step must reach
+     (callers, tests, fixtures, config, exports); implement it with the `tdd` skill at the
+     plan's seams; a shortcut with a known limit gets a `shortcut: <limit>, <when to upgrade>`
+     comment; typecheck and run single test files as it goes, leaving the full suite to
+     Verify. A `fix` plan starts with a tight loop that goes red on the bug, and its regression
+     test sits at the seam that reproduced it. Grep every caller of the function you fix and fix
+     the root cause once, in the shared code. The commit message names the confirmed cause. When no
+     seam can lock the bug down, report that as a finding: it is the architecture follow-up that
+     `improve-codebase-architecture` exists for. Tests stay as written: one that looks wrong goes
+     in the report.
    - **Report:** (a) what changed and which tests ran, with the step's `Done when` command and its
      output as evidence; (b) separately, whether anything changed the step's approach, scope or
-     location versus the plan.
+     location versus the plan; (c) what it skipped or could not check.
 3. Fix any failure the subagent reports as unresolved with the `diagnosing-bugs` skill, yourself or
    in another subagent.
 4. Drift reported in (b): rewrite the affected steps, Key files or Design Decisions to match what

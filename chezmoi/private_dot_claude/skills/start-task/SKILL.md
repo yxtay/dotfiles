@@ -38,14 +38,20 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
      config, deploys or anything outside the repo, stop and ask.
 2. **Plan.** Read the repo (and `GLOSSARY.md` and ADRs in the touched area, when present, using
    their terms), and run `cm context "<ticket summary or idea>" --json` (an error or empty result
-   is fine), folding relevant playbook rules into the plan. Then write the plan from
+   is fine), folding relevant playbook rules into the plan. Check the work is not already done:
+   search the code by domain concept, not the ticket's wording, and when it exists, report where
+   and stop. A Bug: reproduce it first, or say why it cannot be; the reproduction becomes the
+   plan's first step. Then write the plan from
    [plan-template.md](plan-template.md); a drafted ticket has no key yet, so step 5 fills it in.
    Tickets arrive well defined (usually from `jira-plan-breakdown`), so plan from the ticket; ask
    only about a decision it leaves open. Each unit gets one plan; several units: each plan carries
    Key files.
 3. **Approve.** Print the units (several tickets) and each plan with its seams; the user may
    regroup. Wait for the explicit yes; revise and re-present until it arrives. Done when no Open
-   Questions section remains: ask the user each one and fold the answer into the plan.
+   Questions section remains: ask the user all of them as one `grilling` round (numbered, each
+   with your recommended answer) and fold the answers into the plan. A question only running
+   code can answer (a state model, a UI to see) goes through `prototype` first: park the
+   prototype on a throwaway branch and leave a pointer to it on the ticket.
 4. **Transition.** Jira writes with `atlassian-cli`, skipped when there is no ticket. Done when
    each ticket exists and is `In Progress`: create an idea's confirmed draft first, then move each
    approved ticket; a transition failure warns and continues. When the approved plan changes the
@@ -79,10 +85,15 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    - Several units: a worktree replaces the checkout, one per unit
      (`git worktree add --no-track -b <branch> .claude/worktrees/<slug> <base>`, outside the
      sandbox), and every later step for that unit runs inside its worktree.
-6. **Hand off.** Invoke `run-plan` with the saved plan path and the unit's ticket keys. Several
-   units: run steps 1–5 in the main session so each plan gets the user's approval, then run step 6
-   for the units in parallel subagents, each told its worktree path, at most 3 at a time. Units
-   whose plans' Key files overlap run one after another.
+6. **Hand off.** Invoke `run-plan` with the saved plan path and the unit's ticket keys. A single
+   unit in a long session (past about 100k tokens): tell the user they can `/clear` and run
+   `/run-plan <plan-path>` fresh instead, since the plan is saved. Several units: run steps 1–5
+   in the main session so each plan gets the user's approval, then run step 6 for the
+   **frontier**: the units with no unfinished blocker, in parallel subagents, at most 3 at a
+   time. Each is told its worktree path and base, and confirms its worktree is based on that
+   base before starting. When a unit's run ends, start the units it unblocked (a unit stacked
+   on a parent branch waits until that run has pushed it). Units whose plans' Key files overlap
+   run one after another.
 
 ## Small task
 
