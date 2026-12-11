@@ -58,7 +58,7 @@ for i in "$@"; do
     exit 1
   }
   for _ in 1 2 3 4 5 6; do # the merge can finish asynchronously
-    st=$(field "$i" 'print(d["state"], (d.get("merge_commit_sha") or d.get("squash_commit_sha") or "")[:7])')
+    st=$(field "$i" 'print(d["state"], (d.get("merge_commit_sha") or d.get("squash_commit_sha") or ""))')
     case "$st" in merged*) break ;; esac
     sleep 5
   done

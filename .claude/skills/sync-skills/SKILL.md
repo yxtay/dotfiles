@@ -1,0 +1,53 @@
+---
+name: sync-skills
+description: Sync live skill edits and new skills from ~/.claude/skills and ~/.agents/skills back into the dotfiles chezmoi source.
+disable-model-invocation: true
+---
+
+# Sync skills
+
+Live skills drift from the chezmoi source: they get edited in place, and new ones appear. Pull the
+drift into `chezmoi/` so `chezmoi apply` reproduces the live set. Live is the newer side.
+
+## Steps
+
+1. **Survey.** Run chezmoi sandboxed; a `chezmoistate.boltdb: operation not permitted` error means
+   `~/.config/chezmoi` is missing from the sandbox write allowlist.
+   - Modified: `chezmoi status ~/.claude/skills ~/.agents/skills`, then their changes in one call:
+     `chezmoi diff --reverse --use-builtin-diff --pager cat --color=false <live file>...` (`+` is
+     live; the config's `delta` pager garbles plain diffs, and a directory argument prints nothing).
+   - Untracked: `chezmoi unmanaged --path-style=absolute ~/.claude/skills ~/.agents/skills`.
+
+   Done when you hold both lists and have read every modified file's diff.
+2. **Classify** every path as sync, skip or ask. Unmanaged output is mostly noise:
+   - **Skip** symlinks (`skills add` installs the Matt Pocock skills as symlinks into
+     `~/.agents/skills`; see `run_onchange_after_agent_plugins.sh.tmpl`) and `.claude` dirs.
+   - **Skip** a modified path whose `chezmoi status` shows `M` in the second column only
+     (first column blank): live is untouched since the last apply, so the source is ahead (an
+     unapplied pull). `MM` means live was edited: sync it.
+   - **Sync** a live-only file in a skill dir, and a new skill dir the user wrote. Source lives in
+     `chezmoi/private_dot_claude/skills/` for `~/.claude/skills` and in
+     `chezmoi/private_dot_agents/skills/` for `~/.agents/skills`.
+   - **Ask** about a real dir of unclear origin (tool-installed, such as `find-docs` or
+     `harness-*`), and new files in `~/.agents/skills/{databricks,glab,okf}` (likely upstream).
+   - A live-only file whose purpose a source file already covers is a **rename** or a **stale
+     leftover**: the name the live `SKILL.md` references is the keeper. Rename the source to it
+     (`git mv`) or skip the leftover, and offer to delete it live.
+
+   Done when no path is unclassified and every ask is answered.
+3. **Import.** The chezmoi config sets `git.autoCommit` and `autoPush`, so a plain `add` commits
+   with a generated message and runs the pre-commit hooks. Import through a config without `[git]`:
+   `sed '/^\[git\]/,/^$/d' ~/.config/chezmoi/chezmoi.toml > $TMPDIR/chezmoi-nogit.toml`, then
+   `chezmoi --config $TMPDIR/chezmoi-nogit.toml --persistent-state ~/.config/chezmoi/chezmoistate.boltdb`
+   with `re-add <live file>...` for modified files and `add <live file>...` for new ones. Go file
+   by file: a directory import drags in `.claude` state. chezmoi picks the `dot_`, `executable_`
+   and `literal_` names. Then read `git diff`: revert any hunk carrying a secret, an absolute home
+   path or scratch debugging, and restore any removed hunk live never edited (a pull the live copy
+   predates). Ask when a hunk might be intentionally live-only. Done when `git diff` holds only
+   changes the user would ship.
+4. **Document.** Add each newly synced skill to the README's `Current skills` list and drop each
+   removed one. Done when every skill dir this sync added or removed is reflected.
+5. **Close.** Commit (`feat(skills): sync live skills ...`) on a feature branch, then hand off to
+   `ship`. The pre-commit hooks may reformat imported files; `chezmoi apply` those paths afterwards
+   so live takes the formatted source. Done when `chezmoi status` over the skill paths prints only
+   the paths classified skip or ask.

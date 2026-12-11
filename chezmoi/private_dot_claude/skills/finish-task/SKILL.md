@@ -35,14 +35,17 @@ apply to each.
    behind, so run `<this skill's folder>/merge_glab_mrs.sh <iid>...` from the project repo's root
    in the background and watch its output (`-h` lists what it does).
 5. **Watch main.** Done when the pipeline on `main` for the merge commit has finished, and any
-   deploy job it triggers. A failure: report it and offer `git revert <squash-sha>` as a new MR; the
-   ticket waits until that is settled.
+   deploy job in that pipeline: run `<this skill's folder>/watch_glab_pipeline.sh <squash-sha>` in the
+   background (exit 0 is `success`; `-h` lists what it does). A failure: report it and offer
+   `git revert <squash-sha>` as a new MR; the ticket waits until that is settled.
 6. **Ticket.** All Jira writes happen here, after the merge, with `atlassian-cli`:
    - Significant departure from the ticket (scope, acceptance criteria or approach changed, per
      step 3 and the plan's Revision Log): update the ticket to what was built and comment what
      changed and why.
    - Each new issue from step 3: a ticket under this task's parent, written to pass the cold-read
-     test of `jira-plan-breakdown` (`write-jira-ticket` structure), linked `Relates` to this task.
+     test of `jira-plan-breakdown` (`write-jira-ticket` structure) and published as its step 4
+     does, then linked to this task:
+     `acli jira workitem link create --out <this-key> --in <new-key> --type Relates --yes`.
    - Transition the task to `Done`. For a subtask whose siblings are all `Done`, transition the
      parent too; otherwise report the parent's remaining children.
 7. **Clean up** this task's artifacts once step 4 reads `merged`; other branches stay as they are.

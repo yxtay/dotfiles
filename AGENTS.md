@@ -20,6 +20,8 @@ chezmoi apply
 ./install.sh
 ```
 
+`/sync-skills` is a repo-only skill in `.claude/skills/`; see the README's Agent skills section.
+
 ## Architecture
 
 ### Chezmoi (`chezmoi/`)

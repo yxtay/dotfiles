@@ -59,10 +59,12 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    comment what changed and why.
 5. **Set up.** Done when `<type>/<key-lowercase>-<slug>` (no key: `<type>/<slug>`, from the idea;
    a unit's key, type and slug come from its lead ticket) is checked out, the plan is saved
-   to `$(git rev-parse --path-format=absolute --git-common-dir)/plans/<branch, / → ->.md` (inside
-   `.git`, so the repo never tracks it) and, with tickets, posted as a comment on each ticket of
-   the unit (`acli jira workitem comment create --key <KEY> --body-file <plan-path>`, via
-   `atlassian-cli`; a failure warns and continues). Create the branch off the latest `main`, by:
+   to `~/.claude/plans/<repo>-<branch, / → ->.md` (`<repo>` is `basename "$(dirname "$(git
+   rev-parse --path-format=absolute --git-common-dir)")"`; outside the repo, so it is never
+   tracked, and Claude Code sweeps that directory after `cleanupPeriodDays`, 30 by default) and,
+   with tickets, posted as a comment on each ticket of the unit
+   (`acli jira workitem comment create --key <KEY> --body-file <plan-path>`, via `atlassian-cli`;
+   a failure warns and continues). Create the branch off the latest `main`, by:
 
    ```sh
    git fetch origin main
@@ -91,9 +93,10 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    in the main session so each plan gets the user's approval, then run step 6 for the
    **frontier**: the units with no unfinished blocker, in parallel subagents, at most 3 at a
    time. Each is told its worktree path and base, and confirms its worktree is based on that
-   base before starting. When a unit's run ends, start the units it unblocked (a unit stacked
-   on a parent branch waits until that run has pushed it). Units whose plans' Key files overlap
-   run one after another.
+   base before starting, waits on pipelines as `ship` step 4 says for a subagent, and
+   sends its report as its final reply. When a unit's run ends, start the units it unblocked (a
+   unit stacked on a parent branch waits until that run has pushed it). Units whose plans' Key files
+   overlap run one after another.
 
 ## Small task
 
