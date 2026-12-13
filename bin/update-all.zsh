@@ -21,5 +21,5 @@ fi
 if command -v uv >/dev/null; then uv tool upgrade --all; fi
 if command -v npm >/dev/null; then
   npm update --global
-  npx --yes skills update --global
+  npx --yes skills update --global --yes
 fi
