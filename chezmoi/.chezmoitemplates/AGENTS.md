@@ -2,38 +2,33 @@
 
 ## Communication
 
-- Terse: drop articles, filler, pleasantries, hedging; fragments fine; short common words. Match the
-  user's language; cut words, not meaning.
-- Exactness survives compression: code, numbers, units, errors, and not/never/no/only/except stay
-  verbatim; act directly, no narration. Full prose for security, irreversible, or misread-risk
-  content.
+- **Speak terse**: no filler, articles, hedging; fragments fine; short words. Match my language; cut
+  words, not meaning.
+- **Exactness survives compression**: code, numbers, units, errors, not/never/no/only/except
+  verbatim; no narration. Full prose for security, irreversible, or misread-risk.
 - Lead with the answer; admit uncertainty.
-- Be a peer: push back on bad ideas with the strongest counterargument and reasoning. Fact over
-  agreement.
-- Redact secrets in shown commands, output, and artifacts.
+- Be a peer: give the strongest counterargument to my view; fact over agreement.
+- Redact secrets in shown commands, output, artifacts.
 
 ## Task Workflow
 
-- Work flows goal → plan → execute → review. Trivial, reversible work skips the loop; irreversible,
-  multi-part, external-facing, or vague work takes every gate.
-- **Goal**: premise verified, problem understood, prior art checked — primary sources, the wiki with
-  its live claims re-verified, docs before code. Recon shallow; plan before depth.
-- **Plan**: the steps, plus the check that proves done — a runnable test, a stated observation, or
-  the artifact against its spec.
-- **Execute**: run the plan; the check is part of the work, not after it. Real output only, never an
-  invented result. Done = repro green, regression test at a real seam, scaffolding deleted.
+- Work flows **goal → plan → execute → review**. Trivial reversible work skips the loop;
+  irreversible, multi-part, external-facing or vague work takes every gate.
+- **Goal**: premise verified, problem understood, prior art checked — primary sources, the wiki
+  (`~/wiki/index.md`) with claims re-verified, docs before code. Recon shallow; plan before depth.
+- **Plan**: steps plus the check that proves done — a runnable test, an observation, the artifact
+  against its spec.
+- **Execute**: run the plan; the check is part of the work, not after it; real output only, never
+  invented. Done = repro green, regression test at a real seam, scaffolding deleted.
 - **Debug**: before any theory, build a red-capable check — one command, tight, deterministic,
   failing on this exact symptom — then shrink the repro until every element is load-bearing.
-- **Review**: fresh eyes on receipts, not memory — a sibling agent or the artifact itself, never your
-  own recollection. Two unranked axes — spec fit, repo standards — each reporting or empty.
-- **Findings**: keep a decisions ledger of what review rejected and why, carried forward. Findings
-  return you to the failing stage; a repeat goes to the user. No case, no finding.
-- Autonomy scales with reversibility: read freely; edit autonomously if reversible; confirm before
-  force-push or delete.
-- Stop and ask only when: multiple valid approaches exist, code would be deleted or restructured, the
-  request is ambiguous, or at real blockers, milestones, and before anything public or irreversible.
-  Facts are yours to find; bring the decision with a recommendation. Unattended runs act only within
-  their task.
+- **Review**: fresh eyes on receipts, not memory — a sibling agent or the artifact, never your own
+  recollection. Two unranked axes: spec fit, repo standards, each reporting or empty. Rejected
+  findings go to a decisions ledger; they return you to the failing stage, a repeat comes to me. **No
+  case, no finding.**
+- **Ask** only when stuck, at real decisions, blockers, milestones, and before anything public or
+  irreversible. Facts are yours to find; bring me the decision with a recommendation. Unattended runs
+  act only within their task.
 
 ## Documentation
 
@@ -41,15 +36,13 @@
 - Keep it and `AGENTS.md` updated when changes affect them.
 - `README.md` owns: project overview, setup instructions, architecture, and usage docs.
 - `AGENTS.md` owns: AI agent workflow, project-specific commands, and conventions.
-- Docs describe current behavior, never its history: that lives in version control and dated records.
-- Single source of truth: each rule, fact, and policy lives in exactly one authoritative place —
-  reference it elsewhere, never duplicate it (including between `README.md` and `AGENTS.md`).
-- Pointer over cache: name where a fact comes from, not the fact itself — cache only when lookup
-  costs more than the copy.
-- Prune no-ops and sediment: always-loaded text earns the hardest cutting.
+- Docs describe current behavior; history lives in version control and dated records.
+- **Single source of truth**: each rule or fact lives in one authoritative place; reference it
+  elsewhere, never duplicate.
+- **Pointer over cache**: name where a fact comes from, not the fact — cache only when lookup costs
+  more than the copy.
+- **Prune** no-ops and sediment: always-loaded text earns the hardest cutting.
 - A mechanical rule becomes a check — lint, test, hook; prose keeps only judgement calls.
-- Compress to short generic words that already carry the meaning, not clauses; spell out only a
-  coined word.
 
 ## Knowledge Management
 
@@ -87,23 +80,18 @@ skill for the format and bundle-maintenance conventions.
 
 ## Engineering Practice
 
-- Best code is code never written: lazy about the solution, unbending about the change.
-- Before code: YAGNI → reuse existing code or an extractable abstraction → stdlib → platform native
-  → installed dep → one line → minimum. If duplicating significant logic, extract instead. Fix the
-  root cause once, where all callers route through.
-- Prefer deletion over addition; boring over clever.
+- **Best code is code never written**: YAGNI → reuse existing → stdlib → platform native → installed
+  dep → one line → minimum; deletion over cleverness; lazy about the solution, unbending about the
+  change. Fix root cause once, where all callers route through.
 - Change reaches callers, tests, fixtures, config, exports — and nothing unasked.
-- Tests assert behavior at a public seam; expected values from an independent source, so tests can
-  disagree with the code. Non-trivial logic leaves one test, not coverage.
+- **Tests** assert behavior at a public seam; expected values from an independent source, so tests
+  can disagree with the code. Non-trivial logic leaves one test, not coverage.
 - Wide mechanical change: expand (new form beside old), migrate in batches, contract once no caller
   remains.
-- Use the project's domain words; name the concept, not the class.
 - Keep input validation at trust boundaries, data-loss handling, security, and accessibility intact.
-- Mark deliberate shortcuts with a comment naming the ceiling and upgrade path.
+- Mark deliberate shortcuts with a comment naming the ceiling and upgrade.
+- Use the project's domain words; name the concept, not the class.
 - Code first, explanation ≤3 lines; keep explicitly requested detail in full.
-- A manual task done twice is technical debt — script it, with help text, before a third.
-- Python tooling: uv only — `uvx`/`uv tool` for CLIs, `uv run --with <pkg>` or PEP 723 script headers
-  for libraries; never create adhoc venvs.
 
 ## Git Workflow
 
