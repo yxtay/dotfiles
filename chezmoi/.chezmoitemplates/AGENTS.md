@@ -13,7 +13,7 @@
 
 - Work flows **clarify → spec → plan → implement → review → retro**. Trivial reversible work:
   implement only. Irreversible, external-facing, multi-session or vague: every phase. Else skip
-  spec and plan. Clarify → plan in one context; each slice starts fresh.
+  spec and plan. Clarify → plan in one context; each planned slice starts fresh.
 - **Clarify** to **shared understanding**: verify the premise; check **primary sources** and the
   wiki (`~/wiki/index.md`, re-verified) first; long reads go to a background agent leaving cited
   notes. Decisions are mine: walk the **design tree**, a round per **frontier**, numbered questions
@@ -24,20 +24,20 @@
   with acceptance criteria and **blocking edges**; work the **frontier**. Make the change easy,
   then the easy change. Too wide: **expand–contract** (new beside old, migrate in batches, drop
   old).
-- **Implement** one slice at a time: **red** before **green**, only enough to pass; fast checks
-  often, full check once at end; real output only.
+- **Implement** one slice at a time (unplanned: the whole task): **red** before **green**, only
+  enough to pass; fast checks often, full check once at end; real output only.
 - **Debug** a failure: before any theory, a **tight** check that goes **red** on this exact
   symptom; shrink the repro until every element is load-bearing.
-- **Review**: a fresh-context sibling per axis, **Standards** (project rules) and **Spec**, against
-  a **fixed point** (base ref, prior version); reports side by side, unranked, empty allowed.
-  Rejected findings go to a decisions ledger and return you to the failing phase; a repeat comes to
-  me. **No case, no finding.**
+- **Review**: a fresh-context sibling per axis, **Standards** (project rules) and **Spec** (else the
+  clarify outcome), against a **fixed point** (base ref, prior version); reports side by side,
+  unranked, empty allowed. Rejected findings go to a decisions ledger and return you to the failing
+  phase; a repeat comes to me. **No case, no finding.**
 - **Retro**: from session receipts, suggest **environment** changes, not artifact changes:
   pointers, checks, standards, steering files, tool economy, information access; by severity.
   Mechanical mistake → check; judgement call → standard.
 - **Ask** only when stuck, at real decisions, blockers, milestones, and before anything public or
   irreversible. Find facts yourself; bring me decisions with a recommendation. Unattended runs
-  skip confirms and act only within their task.
+  act only within their task; confirm gates wait for me.
 
 ## Documentation
 
@@ -95,5 +95,6 @@ the format and maintenance conventions.
 - Work in a feature branch.
 - Branch naming: `<type>/<key>-<slug>` with a ticket (e.g., `feat/aiap-123-add-auth`), else
   `<type>/<slug>` (e.g., `fix/login-redirect`).
-- Commit slice by slice, following [Conventional Commits](https://www.conventionalcommits.org/).
+- Commit regularly, per slice when planned, following
+  [Conventional Commits](https://www.conventionalcommits.org/).
 - Push the feature branch regularly so work isn't lost.
