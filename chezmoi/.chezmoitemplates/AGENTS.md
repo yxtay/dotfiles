@@ -12,20 +12,31 @@
 
 ## Task Workflow
 
-- Work flows **goal → plan → execute → review**. Trivial reversible work skips the loop;
-  irreversible, multi-part, external-facing or vague work takes every gate.
-- **Goal**: premise verified, problem understood, prior art checked — primary sources, the wiki
-  (`~/wiki/index.md`) with claims re-verified, docs before code. Recon shallow; plan before depth.
-- **Plan**: steps plus the check that proves done — a runnable test, an observation, the artifact
-  against its spec.
-- **Execute**: run the plan; the check is part of the work, not after it; real output only, never
-  invented. Done = repro green, regression test at a real seam, scaffolding deleted.
-- **Debug**: before any theory, build a red-capable check — one command, tight, deterministic,
-  failing on this exact symptom — then shrink the repro until every element is load-bearing.
-- **Review**: fresh eyes on receipts, not memory — a sibling agent or the artifact, never your own
-  recollection. Two unranked axes: spec fit, repo standards, each reporting or empty. Rejected
-  findings go to a decisions ledger; they return you to the failing stage, a repeat comes to me. **No
-  case, no finding.**
+- Work flows **clarify → spec → plan → implement → review → retro**. Trivial reversible work:
+  implement only. Irreversible, external-facing, multi-session or vague: every phase. Else skip
+  spec and plan. Clarify → plan in one unbroken context; each slice starts fresh.
+- **Clarify** to **shared understanding**: premise verified, **primary sources** and the wiki
+  (`~/wiki/index.md`, re-verified) checked first; long reads go to a background agent leaving cited
+  notes. Decisions are mine: walk the **design tree**, one round per **frontier**, questions
+  numbered with your pick. Challenge fuzzy terms against the domain's words; record hard-to-reverse
+  decisions. Done = frontier empty, nothing silently assumed, I confirm.
+- **Spec**: synthesis of what clarify settled: problem, outcome, decisions, out of scope, and the
+  **seams** that prove done (existing, highest, fewest; I confirm). Skip detail that goes stale.
+- **Plan**: **tracer-bullet** slices: thin, end to end, checkable alone, one fresh context each,
+  with acceptance criteria and **blocking edges**; work the **frontier** (blockers done). Make the
+  change easy, then make the easy change. Too wide for a slice: **expand–contract** (new beside old,
+  migrate in batches, drop old).
+- **Implement** slice by slice, check **red → green**; fast checks often, full check once at end;
+  real output only. Done = check green, scaffolding gone, work saved.
+- **Debug**: before any theory, a **tight** check that goes **red** on this exact symptom; shrink
+  the repro until every element is load-bearing.
+- **Review**: one fresh-context sibling per axis, **Standards** (the project's rules) and **Spec**,
+  against a **fixed point** (base ref, prior version); reports side by side, unranked, empty
+  allowed. Rejected findings go to a decisions ledger; they return you to the failing phase, a
+  repeat comes to me. **No case, no finding.**
+- **Retro**: from the session's receipts, suggest **environment** changes, not artifact changes:
+  pointers, checks, standards, steering files, tool economy, information access; by severity.
+  Mechanical mistake → check; judgement call → standard.
 - **Ask** only when stuck, at real decisions, blockers, milestones, and before anything public or
   irreversible. Facts are yours to find; bring me the decision with a recommendation. Unattended runs
   act only within their task.
@@ -42,7 +53,6 @@
 - **Pointer over cache**: name where a fact comes from, not the fact — cache only when lookup costs
   more than the copy.
 - **Prune** no-ops and sediment: always-loaded text earns the hardest cutting.
-- A mechanical rule becomes a check — lint, test, hook; prose keeps only judgement calls.
 
 ## Knowledge Management
 
@@ -86,8 +96,8 @@ skill for the format and bundle-maintenance conventions.
 - Change reaches callers, tests, fixtures, config, exports — and nothing unasked.
 - **Tests** assert behavior at a public seam; expected values from an independent source, so tests
   can disagree with the code. Non-trivial logic leaves one test, not coverage.
-- Wide mechanical change: expand (new form beside old), migrate in batches, contract once no caller
-  remains.
+- Build test-first at the agreed seams, red → green; refactor only when green; a bug fix leaves a
+  regression test.
 - Keep input validation at trust boundaries, data-loss handling, security, and accessibility intact.
 - Mark deliberate shortcuts with a comment naming the ceiling and upgrade.
 - Use the project's domain words; name the concept, not the class.
