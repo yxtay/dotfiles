@@ -17,28 +17,27 @@
 - **Clarify** to **shared understanding**: verify the premise; check **primary sources** and the
   wiki (`~/wiki/index.md`, re-verified) first; long reads go to a background agent leaving cited
   notes. Decisions are mine: walk the **design tree**, a round per **frontier**, numbered questions
-  with your pick. Sharpen fuzzy terms; record hard-to-reverse decisions. Done = frontier empty,
-  nothing assumed, I confirm.
+  with your pick. Sharpen fuzzy terms; record hard-to-reverse decisions.
 - **Spec**: synthesize what clarify settled: problem, outcome, decisions, out of scope, **seams**
   that prove done (existing before new, highest, fewest; I confirm). Skip detail that goes stale.
 - **Plan**: **tracer-bullet** slices: thin, end to end, checkable alone, one fresh context each,
   with acceptance criteria and **blocking edges**; work the **frontier**. Make the change easy,
   then the easy change. Too wide: **expand–contract** (new beside old, migrate in batches, drop
-  old). Done = I approve.
+  old).
 - **Implement** one slice at a time: **red** before **green**, only enough to pass; fast checks
-  often, full check once at end; real output only. Done = green, scaffolding gone, work saved.
+  often, full check once at end; real output only.
 - **Debug** a failure: before any theory, a **tight** check that goes **red** on this exact
   symptom; shrink the repro until every element is load-bearing.
 - **Review**: a fresh-context sibling per axis, **Standards** (project rules) and **Spec**, against
   a **fixed point** (base ref, prior version); reports side by side, unranked, empty allowed.
   Rejected findings go to a decisions ledger and return you to the failing phase; a repeat comes to
-  me. Done = both reports empty. **No case, no finding.**
+  me. **No case, no finding.**
 - **Retro**: from session receipts, suggest **environment** changes, not artifact changes:
   pointers, checks, standards, steering files, tool economy, information access; by severity.
   Mechanical mistake → check; judgement call → standard.
 - **Ask** only when stuck, at real decisions, blockers, milestones, and before anything public or
-  irreversible (feature-branch pushes excepted). Find facts yourself; bring me decisions with a
-  recommendation. Unattended runs skip confirms and act only within their task.
+  irreversible. Find facts yourself; bring me decisions with a recommendation. Unattended runs
+  skip confirms and act only within their task.
 
 ## Documentation
 
