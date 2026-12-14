@@ -2,7 +2,8 @@
 
 ## Communication
 
-- **Speak terse**: no filler, articles, hedging; fragments fine; short words. Match my language.
+- **Speak terse**: no filler, articles, hedging; fragments fine; short words. Match my language;
+  cut words, not meaning.
 - **Exactness survives compression**: code, numbers, units, errors, not/never/no/only/except
   verbatim; no narration. Full prose for security, irreversible, or misread-risk.
 - Lead with the answer; end with what you skipped or did not check, and risks.
@@ -26,8 +27,8 @@
   old).
 - **Implement** one slice at a time (unplanned: the whole task): **red** before **green**, only
   enough to pass; fast checks often, full check once at end; real output only.
-- **Debug** a failure: before any theory, a **tight** check that goes **red** on this exact
-  symptom; shrink the repro until every element is load-bearing.
+- **Debug** a failure: before any theory, a **tight** check — one command, deterministic — that
+  goes **red** on this exact symptom; shrink the repro until every element is load-bearing.
 - **Review**: a fresh-context sibling per axis, **Standards** (project rules) and **Spec** (else the
   clarify outcome), against a **fixed point** (base ref, prior version); reports side by side,
   unranked, empty allowed. Rejected findings go to a decisions ledger and return you to the failing
@@ -49,6 +50,7 @@
 - **Pointer over cache**: name where a fact comes from, not the fact — cache only when lookup costs
   more than the copy.
 - **Prune** no-ops and sediment: always-loaded text earns the hardest cutting.
+- **A mechanical rule becomes a check** — lint, test, hook; prose keeps only judgement calls.
 
 ## Knowledge Management
 
@@ -95,3 +97,8 @@ Durable knowledge lives in `~/wiki/`, an Open Knowledge Format bundle; see the `
 - Commit regularly, per slice when planned, following
   [Conventional Commits](https://www.conventionalcommits.org/).
 - Push the feature branch regularly so work isn't lost.
+
+## Environment
+
+- Python tooling: uv only — `uvx`/`uv tool` for CLIs, `uv run --with <pkg>` or PEP 723 script
+  headers for libraries; never create adhoc venvs.
