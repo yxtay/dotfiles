@@ -26,8 +26,8 @@
   old).
 - **Implement** one slice at a time (unplanned: the whole task): **red** before **green**, only
   enough to pass; fast checks often, full check once at end; real output only.
-- **Debug** a failure: before any theory, a **tight** check — one command — that goes **red**
-  on this exact symptom; shrink the repro until every element is load-bearing.
+- **Debug** a failure: before any theory, a **tight** check that goes **red** on this exact
+  symptom; shrink the repro until every element is load-bearing.
 - **Review**: a fresh-context sibling per axis, **Standards** (project rules) and **Spec** (else the
   clarify outcome), against a **fixed point** (base ref, prior version); reports side by side,
   unranked, empty allowed. Rejected findings go to a decisions ledger and return you to the failing
