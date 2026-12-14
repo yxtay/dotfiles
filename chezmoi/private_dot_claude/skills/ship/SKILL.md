@@ -66,9 +66,8 @@ Then set the plan `COMPLETE` when there is one.
    changes the approach or scope significantly goes into the plan too (steps, Revision Log
    entry and ticket comment, as `run-plan` does). Post one unthreaded note on the MR
    (`glab mr note <iid> -m ...`) covering the findings left unfixed, dismissals included, the
-   `assess-task` verdicts and the **assessed sha**, never the current head: `finish-task` reuses the
-   verdicts only when that sha is the MR head, so commits made after the assessment make it run
-   `assess-task` again. A run where every finding is fixed ends here.
+   `assess-task` verdicts and the **assessed sha**, never the current head (`finish-task`'s Assess
+   step decides whether they still hold). A run where every finding is fixed ends here.
 
 Report the MR URL, findings fixed and dismissed, and anything left for the user. Merging and
 cleanup belong to `finish-task`.
