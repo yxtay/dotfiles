@@ -97,8 +97,3 @@ Durable knowledge lives in `~/wiki/`, an Open Knowledge Format bundle; see the `
 - Commit regularly, per slice when planned, following
   [Conventional Commits](https://www.conventionalcommits.org/).
 - Push the feature branch regularly so work isn't lost.
-
-## Environment
-
-- Python tooling: uv only — `uvx`/`uv tool` for CLIs, `uv run --with <pkg>` or PEP 723 script
-  headers for libraries; never create adhoc venvs.
