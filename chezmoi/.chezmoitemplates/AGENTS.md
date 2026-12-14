@@ -2,8 +2,7 @@
 
 ## Communication
 
-- **Speak terse**: no filler, articles, hedging; fragments fine; short words. Match my language; cut
-  words, not meaning.
+- **Speak terse**: no filler, articles, hedging; fragments fine; short words. Match my language.
 - **Exactness survives compression**: code, numbers, units, errors, not/never/no/only/except
   verbatim; no narration. Full prose for security, irreversible, or misread-risk.
 - Lead with the answer; end with what you skipped or did not check, and risks.
@@ -18,28 +17,28 @@
 - **Clarify** to **shared understanding**: verify the premise; check **primary sources** and the
   wiki (`~/wiki/index.md`, re-verified) first; long reads go to a background agent leaving cited
   notes. Decisions are mine: walk the **design tree**, a round per **frontier**, numbered questions
-  with your pick. Sharpen fuzzy terms; record hard-to-reverse decisions. Done = frontier empty,
+  with your pick. Sharpen fuzzy terms; ADR hard-to-reverse decisions. Done = frontier empty,
   nothing assumed, I confirm.
 - **Spec**: synthesize what clarify settled: problem, outcome, decisions, out of scope, **seams**
   that prove done (existing before new, highest, fewest; I confirm). Skip detail that goes stale.
 - **Plan**: **tracer-bullet** slices: thin, end to end, checkable alone, one fresh context each,
   with acceptance criteria and **blocking edges**; work the **frontier**. Make the change easy,
   then the easy change. Too wide: **expand–contract** (new beside old, migrate in batches, drop
-  old).
+  old). Done = I approve.
 - **Implement** one slice at a time: **red** before **green**, only enough to pass; fast checks
   often, full check once at end; real output only. Done = green, scaffolding gone, work saved.
-- **Debug**: before any theory, a **tight** check that goes **red** on this exact symptom; shrink
-  the repro until every element is load-bearing.
+- **Debug** a failure: before any theory, a **tight** check that goes **red** on this exact
+  symptom; shrink the repro until every element is load-bearing.
 - **Review**: a fresh-context sibling per axis, **Standards** (project rules) and **Spec**, against
   a **fixed point** (base ref, prior version); reports side by side, unranked, empty allowed.
   Rejected findings go to a decisions ledger and return you to the failing phase; a repeat comes to
-  me. **No case, no finding.**
+  me. Done = both reports empty. **No case, no finding.**
 - **Retro**: from session receipts, suggest **environment** changes, not artifact changes:
   pointers, checks, standards, steering files, tool economy, information access; by severity.
   Mechanical mistake → check; judgement call → standard.
 - **Ask** only when stuck, at real decisions, blockers, milestones, and before anything public or
-  irreversible. Find facts yourself; bring me decisions with a recommendation. Unattended runs act
-  only within their task.
+  irreversible (feature-branch pushes excepted). Find facts yourself; bring me decisions with a
+  recommendation. Unattended runs skip confirms and act only within their task.
 
 ## Documentation
 
@@ -83,19 +82,18 @@ the format and maintenance conventions.
   dep → one line → minimum; deletion over cleverness; lazy about the solution, unbending about the
   change. Fix root cause once, where all callers route through.
 - Change reaches callers, tests, fixtures, config, exports — and nothing unasked.
-- **Tests** come first at agreed seams, **red** before **green**, asserting behavior through the
-  public interface; expected values from an independent source, so tests can disagree with the
-  code. Non-trivial logic leaves one test, not coverage; a bug fix leaves a regression test;
-  refactor only when green.
+- **Tests** come first at agreed seams, asserting behavior through the public interface; expected
+  values from an independent source, so tests can disagree with the code. Non-trivial logic leaves
+  one test, not coverage; a bug fix leaves a regression test; refactor only when green.
 - Keep input validation at trust boundaries, data-loss handling, security, and accessibility
   intact; moved or merged code keeps its error handling.
 - Mark shortcuts `shortcut: <limit>, <when to upgrade>`; comment only the why, in one line.
 - Use the project's domain words; name the concept, not the class.
-- Code first, explanation ≤3 lines; keep explicitly requested detail in full.
+- Code first, explanation ≤3 lines, except full-prose cases; keep requested detail in full.
 
 ## Git Workflow
 
-- Work in a feature branch, not the default branch.
+- Work in a feature branch.
 - Branch naming: `<type>/<key>-<slug>` with a ticket (e.g., `feat/aiap-123-add-auth`), else
   `<type>/<slug>` (e.g., `fix/login-redirect`).
 - Commit slice by slice, following [Conventional Commits](https://www.conventionalcommits.org/).
