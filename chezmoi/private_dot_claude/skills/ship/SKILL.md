@@ -19,7 +19,7 @@ Done when all of these hold:
 - when a plan exists, it reads as what was built, since it feeds the MR description;
 - `assess-task`, run with the plan path and the ticket keys, reports no `partial` or `missing` item
   and no unjustified weakened test: fix each, or the MR description says why it is out of scope or
-  justified;
+  justified; note `git rev-parse HEAD` as the **assessed sha** when it returns;
 - a size flag from `assess-task` (over about 400 changed lines) is met by offering to split the
   work (through `jira-plan-breakdown` when tickets are in use), or the MR description says why it
   stays whole;
@@ -66,8 +66,9 @@ Then set the plan `COMPLETE` when there is one.
    changes the approach or scope significantly goes into the plan too (steps, Revision Log
    entry and ticket comment, as `run-plan` does). Post one unthreaded note on the MR
    (`glab mr note <iid> -m ...`) covering the findings left unfixed, dismissals included, the
-   `assess-task` verdicts and the head `sha` they were run on (`finish-task` reuses them); a run
-   where every finding is fixed ends here.
+   `assess-task` verdicts and the **assessed sha**, never the current head: `finish-task` reuses the
+   verdicts only when that sha is the MR head, so commits made after the assessment make it run
+   `assess-task` again. A run where every finding is fixed ends here.
 
 Report the MR URL, findings fixed and dismissed, and anything left for the user. Merging and
 cleanup belong to `finish-task`.
