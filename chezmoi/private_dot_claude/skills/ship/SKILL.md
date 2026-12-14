@@ -20,9 +20,6 @@ Done when all of these hold:
 - `assess-task`, run with the plan path and the ticket keys, reports no `partial` or `missing` item
   and no unjustified weakened test: fix each, or the MR description says why it is out of scope or
   justified; note `git rev-parse HEAD` as the **assessed sha** when it returns;
-- a size flag from `assess-task` (over about 400 changed lines) is met by offering to split the
-  work (through `jira-plan-breakdown` when tickets are in use), or the MR description says why it
-  stays whole;
 - when runtime behaviour changed, the app was run with the `run` skill and the evidence (command
   and output, or a screenshot) goes in the MR description;
 - the plan's Verification section (if any), lint, typecheck and the full test suite pass. Run them

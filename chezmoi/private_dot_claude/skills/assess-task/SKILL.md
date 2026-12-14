@@ -1,6 +1,6 @@
 ---
 name: assess-task
-description: Assess a diff against its tickets, plan or goal, returning per-item verdicts, weakened tests and a size flag.
+description: Assess a diff against its tickets, plan or goal, returning per-item verdicts, and weakened tests.
 model: opus
 argument-hint: "[<plan-path>] [TICKET-KEY...] [--mr <iid>]"
 ---
@@ -33,9 +33,8 @@ sandboxed and unsandboxed commands, so a file written by one is missing for the 
    follow-ups).
 2. **Tests.** Done when every test file changed or deleted against the base is listed and the diff
    is grepped for added `skip`, `only` and `xfail`; each removal or skip is flagged.
-3. **Size.** Done when the changed-line count is known; over about 400, flag it.
 
 ## Report
 
-The per-item verdicts, new issues, flagged tests and the size flag. Send it once, as your final
+The per-item verdicts, new issues and flagged tests. Send it once, as your final
 reply: run the judge in the foreground, set no wait timers, and do not re-send a finished report.
