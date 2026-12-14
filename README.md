@@ -77,7 +77,7 @@ Current skills:
 - `ship` — verify finished work, open an MR, watch the pipeline, review and fix; also usable alone
   after a small inline change
 - `assess-task` — read-only judge of a diff against its tickets, plan or goal: per-item verdicts,
-  weakened tests, size; shared by `ship`, `finish-task` and `review-mr`
+  weakened tests; shared by `ship`, `finish-task` and `review-mr`
 - `review-mr` — review someone else's MR: assess, code/security review, draft findings, then post
   them as inline comments after approval
 - `finish-task` — merge a task's MR, transition its Jira ticket to Done, clean up local branch/worktree
