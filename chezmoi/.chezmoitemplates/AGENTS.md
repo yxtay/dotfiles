@@ -17,7 +17,7 @@
 - **Clarify** to **shared understanding**: verify the premise; check **primary sources** and the
   wiki (`~/wiki/index.md`, re-verified) first; long reads go to a background agent leaving cited
   notes. Decisions are mine: walk the **design tree**, a round per **frontier**, numbered questions
-  with your pick. Sharpen fuzzy terms; record hard-to-reverse decisions (ADR). Done = frontier empty,
+  with your pick. Sharpen fuzzy terms; record hard-to-reverse decisions. Done = frontier empty,
   nothing assumed, I confirm.
 - **Spec**: synthesize what clarify settled: problem, outcome, decisions, out of scope, **seams**
   that prove done (existing before new, highest, fewest; I confirm). Skip detail that goes stale.
