@@ -41,8 +41,10 @@ for i in "$@"; do
       sleep 10
       continue
     fi
-    if [ "$hid" = "$pre" ]; then # no new pipeline yet
-      case "$pres" in running | pending) # already running (e.g. just pushed): wait it out; a rebase may cancel it first
+    # No new pipeline yet.
+    if [ "$hid" = "$pre" ]; then
+      # Already running (e.g. just pushed): wait it out; a rebase may cancel it first.
+      case "$pres" in running | pending)
         case "$s" in success | skipped) break ;; failed)
           echo "!$i pipeline failed"
           exit 1
