@@ -39,10 +39,10 @@ before step 4. For ranges ≤ 7 days, process in a single pass.
    It prints one JSON object:
    - `window.start` / `window.end` — the UTC bounds for step 2.
    - `index_exit` — `0` is a full scan. `9` is a partial scan: completed work is retained and
-     sessions load. It is usually cass-memory's own `llm-subprocess-cwd` sessions changing
-     mid-scan (`source_changed`), occasionally a busy opencode database, so it rarely costs real
-     sessions. Run `cass index --full` only if `cass health --json` reports `not_initialized`; for
-     any other value note "cass unavailable" and run step 2 without sessions.
+     sessions load. It persists on old Claude project files that cass flags `source_changed`
+     (cause unknown), so treat it as normal. Run `cass index --full` only if `cass health --json`
+     reports `not_initialized`; for any other value note "cass unavailable" and run step 2 without
+     sessions.
    - `mrs` — deduplicated by `(iid, project_path)`; match `project_path` to session `workspace`s
      during synthesis; unmatched MRs go under `Other`.
    - `prs` — GitHub PRs I authored and updated in the range; match `repo` to `workspace`s the same

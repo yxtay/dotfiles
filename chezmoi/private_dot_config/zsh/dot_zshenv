@@ -20,6 +20,8 @@ export ZDOTDIR=${XDG_CONFIG_HOME}/zsh
 
 # cass: skip raw transcript mirror; source JSONL is kept by Claude Code, DB holds parsed copy
 export CASS_RAW_MIRROR=0
+# cass: skip cass-memory's own LLM subprocess sessions (not worth indexing)
+export CASS_EXCLUDE_WORKSPACES='*/cass-memory/llm-subprocess-cwd'
 
 # custom SSL certificate
 export NODE_USE_SYSTEM_CA=1
