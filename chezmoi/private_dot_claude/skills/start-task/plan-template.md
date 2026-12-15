@@ -33,7 +33,8 @@ Add each only when the condition after its name holds, in this order, between Su
 steps (Revision Log and Verification go after them):
 
 - `## Context the repo doesn't show`: a decision, environment detail or gotcha the code cannot
-  reveal.
+  reveal. Each claim about another system cites its source (handler `file:line`, ticket comment,
+  doc) or reads "unverified"; an uncited claim is a guess the implementer will act on.
 - `## Seams`: code work with tests. List `- <seam, highest first>: <what a test here catches, what
   it misses>`, preferring the highest seam that reproduces the behaviour; docs- or config-only work
   has none.
