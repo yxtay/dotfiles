@@ -21,13 +21,16 @@ field() {
     python3 -c "import sys,json;d=json.load(sys.stdin);$2"
 }
 
+# Why an MR cannot merge: "conflict" means rebase it locally, then push and rerun.
+why() { field "$1" 'print(d.get("detailed_merge_status"), d.get("merge_error") or "")'; }
+
 for i in "$@"; do
   # A merge-result pipeline reports a temporary merge commit as its sha, never the MR head, so
   # a new pipeline is recognised by its id, not its sha.
-  pre=$(field "$i" 'print((d.get("head_pipeline") or {}).get("id"))')
+  read -r pre pres <<<"$(field "$i" 'hp=d.get("head_pipeline") or {};print(hp.get("id"),hp.get("status"))')"
   # Always request the rebase: a lazily computed "behind" count can read 0 right after a merge.
   glab api -X PUT "$mr/$i/rebase" >/dev/null 2>&1 || {
-    echo "!$i rebase failed"
+    echo "!$i rebase failed: $(why "$i")"
     exit 1
   }
   sleep 5 # let rebase_in_progress turn true
@@ -39,11 +42,21 @@ for i in "$@"; do
       continue
     fi
     if [ "$hid" = "$pre" ]; then # no new pipeline yet
+      case "$pres" in running | pending) # already running (e.g. just pushed): wait it out; a rebase may cancel it first
+        case "$s" in success | skipped) break ;; failed)
+          echo "!$i pipeline failed"
+          exit 1
+          ;;
+        esac
+        sleep 10
+        continue
+        ;;
+      esac
       nopipe=$((nopipe + 1))
       if [ $nopipe -ge 12 ]; then
         # A rebase that changed nothing starts no pipeline: the existing green one still counts.
         case "$s" in success | skipped) break ;; esac
-        echo "!$i no new pipeline after the rebase (last: $s)"
+        echo "!$i no new pipeline after the rebase (last: $s): $(why "$i")"
         exit 1
       fi
       sleep 10
@@ -68,7 +81,7 @@ for i in "$@"; do
     continue
   }
   out=$(glab api -X PUT "$mr/$i/merge" -f squash=true -f should_remove_source_branch=true 2>&1) || {
-    echo "!$i merge failed: $out"
+    echo "!$i merge failed: $out ($(why "$i"))"
     exit 1
   }
   for _ in 1 2 3 4 5 6; do # the merge can finish asynchronously

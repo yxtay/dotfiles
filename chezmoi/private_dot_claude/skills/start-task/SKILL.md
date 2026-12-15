@@ -55,9 +55,10 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    code can answer (a state model, a UI to see) goes through `prototype` first: park the
    prototype on a throwaway branch and leave a pointer to it on the ticket.
 4. **Transition.** Jira writes with `atlassian-cli`, skipped when there is no ticket. Done when
-   each ticket exists and is `In Progress`: create an idea's confirmed draft first, then move each
-   approved ticket; a transition failure warns and continues. When the approved plan changes the
-   ticket's scope, acceptance criteria or approach significantly, update the ticket to match and
+   each ticket exists and is `In Progress`: create an idea's confirmed draft first (`acli jira
+   workitem create … --json | jq -r .key`: the raw JSON is about 90 KB), then move each approved
+   ticket; a transition failure warns and continues. When the approved plan changes the ticket's
+   scope, acceptance criteria or approach significantly, update the ticket to match and
    comment what changed and why.
 5. **Set up.** Done when `<type>/<key-lowercase>-<slug>` (no key: `<type>/<slug>`, from the idea;
    a unit's key, type and slug come from its lead ticket) is checked out, the plan is saved
