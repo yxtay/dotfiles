@@ -79,7 +79,11 @@ the `gh` equivalents in `<skills dir>/ship/git-hosts.md`.
    - Plan: delete the branch's plan file (path per `start-task` step 5) and its `-notes.md`, with
      literal absolute paths in `rm`: the safety check blocks a variable-expanded target.
    - Main checkout: `git checkout main && git pull --ff-only` only when it is on `main`; on any
-     other branch (the user's work in progress) run `git fetch` and leave it.
+     other branch (the user's work in progress) run `git fetch` and leave it. Files the merge added
+     under sandbox-protected paths (such as `.claude/skills`, `.claude/hooks`) stay as untracked copies
+     once the branch is left and abort the pull. Compare each with `git show <squash-sha>:<path>`
+     (repo-relative path); when identical, tell the user, then run `rm` (literal absolute paths) and
+     the pull outside the sandbox; when they differ, ask first.
    - `git branch -D <branch>` (a squash merge leaves it looking unmerged), then
      `git fetch --prune`.
 
