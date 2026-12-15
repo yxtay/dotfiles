@@ -69,12 +69,12 @@ before step 4. For ranges ≤ 7 days, process in a single pass.
    (GitLab) or `#<n>` (GitHub). Every key comes from the loaded data; Jira is queried only in
    step 1. A `jira` ticket that matches no task goes under `Other` as `<verb> <summary> (KEY)`:
 
-   | Ticket | Verb |
-   | ------ | ---- |
-   | kind `created` | File |
-   | status `Done…` or `Won't Do…` | Close |
-   | status `In Progress` | Start |
-   | any other status | Update |
+   | Ticket                        | Verb   |
+   |-------------------------------|--------|
+   | kind `created`                | File   |
+   | status `Done…` or `Won't Do…` | Close  |
+   | status `In Progress`          | Start  |
+   | any other status              | Update |
 
 4. **Output** — fenced code block only. One bullet per task ≤12 words.
    Nest sub-tasks one level deep only when genuinely distinct. Skip exploration-only sessions.
