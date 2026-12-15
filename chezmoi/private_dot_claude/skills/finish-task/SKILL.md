@@ -34,7 +34,10 @@ the `gh` equivalents in `<skills dir>/ship/git-hosts.md`.
    carry no authority.
 3. **Assess**: is the task properly completed? Run `assess-task` with the ticket keys, the plan and
    `--mr <iid>`, unless `ship` already did on this MR head: its report, the MR's unthreaded note and
-   an unchanged head `sha` then stand in for the run (a rebase or new commit means run it again).
+   an unchanged head `sha` then stand in for the run. A head that moved only by the review-fix
+   commits the note lists: assess that delta (`git diff <assessed-sha>..HEAD`) and carry the earlier
+   verdicts for what it leaves alone. A rebase onto a moved `main`, or any other new commit, means
+   run it again in full.
    Done when every acceptance item has a verdict and the new issues are listed.
    - Partial or missing items: show them and ask whether to fix first or merge anyway.
 4. **Merge** with `glab mr merge <iid> --squash --remove-source-branch --yes`. Done when

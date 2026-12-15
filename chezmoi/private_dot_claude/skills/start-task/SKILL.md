@@ -44,10 +44,12 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    [plan-template.md](plan-template.md); a drafted ticket has no key yet, so step 5 fills it in.
    Before the plan settles a behaviour of shared code (what a function returns or throws on odd
    input), run the tests of its callers against that behaviour: each test it breaks is a locked-in
-   behaviour, and the plan names it and settles it. Tickets arrive well defined (usually from
-   `jira-plan-breakdown`), so plan from the ticket; ask only about a decision it leaves open. Each
-   unit gets one plan; several units: each plan carries
-   Key files.
+   behaviour, and the plan names it and settles it. A claim about another system's wire shape or
+   deployed version (a field core omits, which env runs which release) is read from that system's
+   own repo after `git fetch`, and the plan cites `file:line`; the ticket's wording only points
+   there. Tickets arrive well defined (usually from `jira-plan-breakdown`), so plan from the
+   ticket; ask only about a decision it leaves open. Each unit gets one plan; several units: each
+   plan carries Key files.
 3. **Approve.** Print the units (several tickets) and each plan with its seams; the user may
    regroup. Wait for the explicit yes; revise and re-present until it arrives. Done when no Open
    Questions section remains: ask the user all of them as one `grilling` round (numbered, each
@@ -98,9 +100,11 @@ of step 3; steps 4–6 write. Outside plan mode, recommend `/plan` before going 
    **frontier**: the units with no unfinished blocker, in parallel subagents, at most 3 at a
    time. Each is told its worktree path and base, and confirms its worktree is based on that
    base before starting, waits on pipelines as `ship` step 4 says for a subagent, and
-   sends its report as its final reply. When a unit's run ends, start the units it unblocked (a
-   unit stacked on a parent branch waits until that run has pushed it). Units whose plans' Key files
-   overlap run one after another.
+   sends its report as its final reply. Every brief also says: git writes and network git in a
+   worktree need the sandbox off (`.git/worktrees` is read-only there), the husky "could not lock
+   `.git/config`" error from `npm install` is harmless, and reviews run as `ship` step 5 says.
+   When a unit's run ends, start the units it unblocked (a unit stacked on a parent branch waits
+   until that run has pushed it). Units whose plans' Key files overlap run one after another.
 
 ## Small task
 

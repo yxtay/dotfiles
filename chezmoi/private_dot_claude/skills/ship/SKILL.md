@@ -42,7 +42,9 @@ Then set the plan `COMPLETE` when there is one.
    `pr` skill with the plan path (if any), the ticket keys (each subtask, not its parent) and a
    request to skip its template-review pause. Add sample CLI output to the description when CLI
    behaviour changed. Open it ready for review (`glab mr update <iid> --ready` if it opened as a
-   draft).
+   draft). Done when each ticket key has the MR URL as a comment:
+   `acli jira workitem comment create --key <KEY> --body <url>` (the Jira MCP gateway can be
+   unauthenticated in a session, so `acli` is the path; on failure retry once, then tell the user).
 4. **Pipeline.** Wait for the MR's pipeline: in the main session with one background `until` loop;
    as a subagent, in the foreground with short repeated `glab ci status` checks, since nothing
    wakes a subagent when a background loop ends. Return only on a final status. A failed job: have a
@@ -56,15 +58,18 @@ Then set the plan `COMPLETE` when there is one.
    sits in a worktree. First `simplify`, briefed with the acceptance items (tickets, plan or goal):
    text an item requires stays, even a repeat. It also returns the list of edits it made (it edits
    the tree, so the reviews read the simplified code). Then, in parallel, one Agent each for
-   `code-review` at `high`, `security-review` and `ponytail:ponytail-review`. Done when all four
-   have returned findings or `none`.
+   `code-review` at `high <MR iid>` (the MR target pins it to this diff), `security-review` and
+   `ponytail:ponytail-review`. Done when all four have returned findings or `none`, and each
+   names files from `git diff --name-only origin/main...HEAD`: a review that read another tree is
+   void; rerun it with the tree named.
 6. **Fix** every real finding, or dismiss it with a reason. When `simplify` edited files, rerun
    Verify's lint and tests and revert any edit that breaks them. Then commit and push. A fix that
    changes the approach or scope significantly goes into the plan too (steps, Revision Log
    entry and ticket comment, as `run-plan` does). Post one unthreaded note on the MR
    (`glab mr note <iid> -m ...`) covering the findings left unfixed, dismissals included, the
    `assess-task` verdicts and the **assessed sha**, never the current head (`finish-task`'s Assess
-   step decides whether they still hold). A run where every finding is fixed ends here.
+   step decides whether they still hold) and the commits since the assessed sha that were review
+   fixes. A run where every finding is fixed ends here.
 
 Report the MR URL, findings fixed and dismissed, and anything left for the user. Merging and
 cleanup belong to `finish-task`.
