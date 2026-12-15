@@ -115,6 +115,8 @@ brew "kubernetes-cli"
 brew "dicklesworthstone/tap/cass"
 brew "dicklesworthstone/tap/cm"
 brew "ctx7"
+brew "can1357/tap/omp"
+brew "opencode"
 
 {{- if eq .chezmoi.os "darwin" }}
 
