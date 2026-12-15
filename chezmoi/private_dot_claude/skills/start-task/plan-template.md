@@ -39,8 +39,8 @@ steps (Revision Log and Verification go after them):
   it misses>`, preferring the highest seam that reproduces the behaviour; docs- or config-only work
   has none.
 - `## Trust boundary`: the change acts with credentials or merge rights on input someone else
-  controls (an MR branch, a ticket, a user's repo). List who controls it, what the action trusts
-  about it (a green pipeline, a label, a file name) and the check that replaces that trust.
+  controls (an MR branch, a ticket, a user's repo). List who controls the input, what the action
+  trusts about it (a green pipeline, a label, a file name) and the check that replaces that trust.
 - `## Out of Scope`: a boundary or constraint is not obvious from the Summary.
 - `## Key files`: a file or pattern to follow, one bullet each with its purpose; not an exhaustive
   list. Required when several units run in parallel, since `start-task` serialises plans whose Key
