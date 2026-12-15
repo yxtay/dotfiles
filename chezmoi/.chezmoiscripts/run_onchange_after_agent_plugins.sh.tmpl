@@ -2,7 +2,7 @@
 set -euo pipefail
 
 {{- if not .is_ci }}
-npx --yes ctx7 setup --cli --opencode --yes
+npx --yes ctx7 setup --cli --opencode --pi --yes
 if command -v claude >/dev/null; then
   npx --yes ctx7 setup --cli --claude --yes
 fi
