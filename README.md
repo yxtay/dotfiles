@@ -101,8 +101,8 @@ last few entries of the previous session's transcript (the project session last 
 current one started) and pulls more context only where needed.
 
 `/sync-skills` is a repo-only skill (`.claude/skills/sync-skills/`, not deployed by chezmoi): it
-imports live skill edits and new skills from `~/.claude/skills` and `~/.agents/skills` back into
-`chezmoi/`.
+imports live edits to chezmoi-managed skills in `~/.claude/skills` and `~/.agents/skills` back into
+`chezmoi/`; unmanaged skills are ignored.
 
 ## License
 
