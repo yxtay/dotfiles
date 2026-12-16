@@ -35,7 +35,7 @@ Key scripts:
 - `run_before_brew_install.sh.tmpl` — installs Homebrew if missing, then installs all packages/casks
 - `run_onchange_macos_defaults.sh.tmpl` — applies macOS system settings
 - `run_onchange_after_setup_claude.sh.tmpl` — installs Claude Code plugins and local marketplace
-- `run_onchange_after_setup_omp.sh.tmpl` — installs omp via omp.sh installer if brew did not
+- `run_onchange_after_setup_opencode.sh.tmpl` — installs OpenCode
 - `run_onchange_after_agent_plugins.sh.tmpl` — installs agent plugins and skills (`skills add --global`)
 
 ### CI (`.github/workflows/`)
