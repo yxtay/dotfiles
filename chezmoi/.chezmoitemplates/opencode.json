@@ -3,5 +3,17 @@
   "experimental": {
     "todo": true
   },
-  "formatter": true
+  "formatter": true,
+  "providers": {
+    "commandcode": {
+      "models": {
+        "deepseek/deepseek-v4.1-flash": {
+          "limit": {
+            "context": 300000,
+            "input": 300000
+          }
+        }
+      }
+    }
+  }
 }
