@@ -118,7 +118,6 @@ evals=(
   # brew "brew shellenv"  # not idempotent
   direnv "direnv hook zsh"
   fzf "fzf --zsh"
-  gt "gt autocomplete script zsh"
   mise "mise activate zsh"
   omp "omp completions zsh"
   pay-respects "pay-respects zsh --alias"
@@ -190,6 +189,8 @@ zmodule MichaelAquilina/zsh-you-should-use --if '[[ $1 == "defer" ]]'
 for name cmd in ${comps}; do
   zmodule-custom ${name} --comp "${cmd}" --if '[[ $1 == "defer" ]]'
 done
+# gt: fpath only; its `autocomplete script` eval calls compinit again. Refresh: gt autocomplete -r
+zmodule ${HOME}/Library/Caches/gt/autocomplete --name gt --fpath functions/zsh --if '(( ${+commands[gt]} )) && [[ $1 == "defer" ]]'
 # Additional completion definitions for Zsh.
 zmodule zsh-users/zsh-completions --fpath src --if '[[ $1 == "defer" ]]'
 # Enables and configures smart and extensive tab completion.
