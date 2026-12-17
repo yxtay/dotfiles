@@ -1,6 +1,11 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
-  "session": {
-    "permissions": "autoaccept"
+  "attention": {
+    "notifications": true,
+    "sound": true
+  },
+  "mini": {
+    "tools": "show",
+    "shell_output": "show"
   }
 }

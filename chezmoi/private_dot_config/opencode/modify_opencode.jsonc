@@ -1,0 +1,7 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $current := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $current = fromJsonc .chezmoi.stdin -}}
+{{- end -}}
+{{- $template := includeTemplate "opencode.jsonc" . | fromJsonc -}}
+{{ mergeOverwrite $current $template | toPrettyJson }}
