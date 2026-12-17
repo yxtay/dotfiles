@@ -1,20 +1,21 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "model": "opusplan",
-  "fallbackModel": ["bedrock.claude-sonnet-5"],
+  "fallbackModel": ["claude-sonnet-5"],
   "modelOverrides": {
-    "claude-fable-5-1": "bedrock.claude-fable-5-1",
     "claude-haiku-5-5": "bedrock.claude-haiku-5-5",
     "claude-sonnet-5": "bedrock.claude-sonnet-5",
     "claude-sonnet-5-5": "bedrock.claude-sonnet-5-5",
     "claude-opus-5": "bedrock.claude-opus-5",
     "claude-opus-5-5": "bedrock.claude-opus-5-5"
   },
-  "env": {
-    "ANTHROPIC_DEFAULT_FABLE_MODEL": "bedrock.claude-fable-5-1",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "bedrock.claude-haiku-5-5",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "bedrock.claude-opus-5-5",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "bedrock.claude-sonnet-5-5"
+  "modelPicker": {
+    "options": [
+      {
+        "model": "opusplan"
+      }
+    ],
+    "replaceBuiltInOptions": false
   },
   "allowManagedMcpServersOnly": true,
   "autoCompactEnabled": true,
@@ -24,6 +25,7 @@
   "editorMode": "normal",
   "enableAllProjectMcpServers": false,
   "effortLevel": "high",
+  "maxEffortLevel": "high",
   "fileCheckpointingEnabled": true,
   "modelSettings": {
     "claude-haiku-5-5": {
