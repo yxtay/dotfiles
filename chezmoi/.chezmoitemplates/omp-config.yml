@@ -2,3 +2,11 @@ defaultThinkingLevel: high
 hideThinkingBlock: true
 display:
   toolActivity: concise
+modelRoles:
+  plan: "@default:max"
+  smol: "@default:low"
+  memory: "@smol"
+memory:
+  backend: mnemopi
+mnemopi:
+  scoping: per-project-tagged
