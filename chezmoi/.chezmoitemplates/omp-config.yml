@@ -1,12 +1,39 @@
 defaultThinkingLevel: high
+modelRoles:
+  plan: "@default:max"
+  slow: "@default:max"
+  smol: "@default:low"
+  commit: "@smol"
+  memory: "@smol"
+  task: "@default:high"
+title:
+  generator: tiny
 hideThinkingBlock: true
 display:
   toolActivity: concise
-modelRoles:
-  plan: "@default:max"
-  smol: "@default:low"
-  memory: "@smol"
+compaction:
+  thresholdTokens: 300000
 memory:
   backend: mnemopi
 mnemopi:
   scoping: per-project-tagged
+autolearn:
+  enabled: true
+retry:
+  fallbackChains:
+    default:
+      - commandcode/deepseek/deepseek-v4.1-flash-fast
+      - commandcode/claude-sonnet-5-5
+tools:
+  restrictedFolders:
+    - ~/.aws
+    - ~/.azure
+    - ~/.config/gh
+    - ~/.docker
+    - ~/.gnupg
+    - ~/.kube
+    - ~/.ssh
+bash:
+  gitGuard: true
+secrets:
+  enabled: "on"

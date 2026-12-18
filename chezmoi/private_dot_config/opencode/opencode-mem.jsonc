@@ -1,0 +1,5 @@
+{
+  "opencodeProvider": "commandcode",
+  "opencodeModel": "deepseek/deepseek-v4.1-flash",
+  "opencodeVariant": "low"
+}
