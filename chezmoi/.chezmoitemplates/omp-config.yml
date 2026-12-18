@@ -8,7 +8,6 @@ modelRoles:
   memory: "@smol"
   task: "@default"
   widget: "@tiny"
-  judge: "@tiny"
 title:
   generator: tiny
 hideThinkingBlock: true
