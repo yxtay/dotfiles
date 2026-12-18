@@ -4,10 +4,13 @@
   "share": "disabled",
   "formatter": true,
   "agents": {
+    "build": { "model": "commandcode/deepseek/deepseek-v4.1-flash#high" },
     "plan": { "model": "commandcode/deepseek/deepseek-v4.1-flash#max" },
-    "title": { "model": "commandcode/deepseek/deepseek-v4.1-flash#low" },
-    "summary": { "model": "commandcode/deepseek/deepseek-v4.1-flash#low" },
+    "general": { "model": "commandcode/deepseek/deepseek-v4.1-flash#high" },
+    "explore": { "model": "commandcode/deepseek/deepseek-v4.1-flash#low" },
     "compaction": { "model": "commandcode/deepseek/deepseek-v4.1-flash#low" },
+    "title": { "model": "commandcode/deepseek/deepseek-v4.1-flash#none" },
+    "summary": { "model": "commandcode/deepseek/deepseek-v4.1-flash#low" },
   },
   "providers": {
     "govtech": {

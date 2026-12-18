@@ -1,10 +1,13 @@
 defaultThinkingLevel: high
 modelRoles:
-  plan: "@default:max"
-  slow: "@default:max"
   smol: "@default:low"
+  slow: "@default:max"
+  plan: "@default:max"
   commit: "@smol"
+  tiny: "@default:off"
   memory: "@smol"
+  task: "@default"
+  widget: "@tiny"
 title:
   generator: tiny
 hideThinkingBlock: true
