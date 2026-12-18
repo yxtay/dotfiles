@@ -2,9 +2,7 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "commandcode/deepseek/deepseek-v4.1-flash",
   "share": "disabled",
-  "update": "disable",
   "formatter": true,
-  "snapshots": true,
   "experimental": {
     "todo": true,
   },
@@ -33,7 +31,6 @@
         "deepseek/deepseek-v4.1-flash": {
           "limit": {
             "context": 300000,
-            "input": 300000,
           },
         },
       },
