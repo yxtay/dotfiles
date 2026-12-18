@@ -1,4 +1,34 @@
 defaultThinkingLevel: high
+modelRoles:
+  plan: "@default:max"
+  slow: "@default:max"
+  smol: "@default:low"
+  commit: "@smol"
+  memory: "@smol"
+  task: "@default:high"
+title:
+  generator: tiny
 hideThinkingBlock: true
 display:
   toolActivity: concise
+compaction:
+  thresholdTokens: 300000
+memory:
+  backend: mnemopi
+mnemopi:
+  scoping: per-project-tagged
+autolearn:
+  enabled: true
+tools:
+  restrictedFolders:
+    - ~/.aws
+    - ~/.azure
+    - ~/.config/gh
+    - ~/.docker
+    - ~/.gnupg
+    - ~/.kube
+    - ~/.ssh
+bash:
+  gitGuard: true
+secrets:
+  enabled: "on"
