@@ -3,6 +3,9 @@
   "model": "commandcode/deepseek/deepseek-v4.1-flash",
   "share": "disabled",
   "formatter": true,
+  "experimental": {
+    "todo": true,
+  },
   "agents": {
     "build": { "model": "commandcode/deepseek/deepseek-v4.1-flash#high" },
     "plan": { "model": "commandcode/deepseek/deepseek-v4.1-flash#max" },
@@ -21,6 +24,15 @@
       },
       "discovery": {
         "format": "openai",
+      },
+    },
+    "commandcode": {
+      "models": {
+        "deepseek/deepseek-v4.1-flash": {
+          "limit": {
+            "context": 300000,
+          },
+        },
       },
     },
   },

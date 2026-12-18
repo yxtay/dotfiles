@@ -14,7 +14,7 @@ hideThinkingBlock: true
 display:
   toolActivity: concise
 compaction:
-  thresholdTokens: 300000
+  thresholdTokens: 270000
 checkpoint:
   enabled: true
 memory:
@@ -30,15 +30,12 @@ task:
   enableLsp: true
 tools:
   approvalMode: write
-  restrictedFolders:
-    - ~/.aws
-    - ~/.azure
-    - ~/.config/gh
-    - ~/.config/gcloud
-    - ~/.docker
-    - ~/.gnupg
-    - ~/.kube
-    - ~/.ssh
+  approval:
+    ctx_doctor: allow
+    ctx_index: allow
+    ctx_resume: allow
+    ctx_search: allow
+    ctx_stats: allow
 bash:
   gitGuard: true
 secrets:
