@@ -5,7 +5,6 @@ modelRoles:
   smol: "@default:low"
   commit: "@smol"
   memory: "@smol"
-  task: "@default:high"
 title:
   generator: tiny
 hideThinkingBlock: true
@@ -13,17 +12,26 @@ display:
   toolActivity: concise
 compaction:
   thresholdTokens: 300000
+checkpoint:
+  enabled: true
 memory:
   backend: mnemopi
 mnemopi:
   scoping: per-project-tagged
 autolearn:
   enabled: true
+lsp:
+  formatOnWrite: true
+  diagnosticsOnEdit: true
+task:
+  enableLsp: true
 tools:
+  approvalMode: write
   restrictedFolders:
     - ~/.aws
     - ~/.azure
     - ~/.config/gh
+    - ~/.config/gcloud
     - ~/.docker
     - ~/.gnupg
     - ~/.kube
