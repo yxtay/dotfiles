@@ -14,7 +14,7 @@ hideThinkingBlock: true
 display:
   toolActivity: concise
 compaction:
-  thresholdTokens: 280000
+  thresholdTokens: 270000
 checkpoint:
   enabled: true
 memory:
