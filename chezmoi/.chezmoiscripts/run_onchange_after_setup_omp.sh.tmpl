@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v omp >/dev/null; then
+  curl -fsSL https://omp.sh/install | sh
+fi
+
+marketplaces=(
+  DietrichGebert/ponytail
+)
+for entry in "${marketplaces[@]}"; do
+  if ! omp plugin marketplace list 2>/dev/null | grep -q "${entry##*/}"; then
+    omp plugin marketplace add "${entry}"
+  fi
+done
+
+plugins=(
+  context-mode
+  ponytail@ponytail
+)
+for entry in "${plugins[@]}"; do
+  if ! omp plugin list 2>/dev/null | grep -qF "${entry}"; then
+    omp plugin install "${entry}"
+  fi
+done

@@ -12,5 +12,9 @@
       },
     },
   },
-  "plugins": ["@devtheops/opencode-plugin-otel", "@dietrichgebert/ponytail"],
+  "plugins": [
+    "context-mode",
+    "@devtheops/opencode-plugin-otel",
+    "@dietrichgebert/ponytail",
+  ],
 }
