@@ -1,4 +1,16 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["@dietrichgebert/ponytail"],
+  "plugins": ["@devtheops/opencode-plugin-otel", "@dietrichgebert/ponytail"],
+  "providers": {
+    "govtech": {
+      "env": ["GOVTECH_MODELS_API_KEY"],
+      "package": "@opencode/ai/providers/anthropic-compatible",
+      "settings": {
+        "baseURL": "{env:GOVTECH_MODELS_API_URL}",
+      },
+      "discovery": {
+        "format": "openai",
+      },
+    },
+  },
 }
