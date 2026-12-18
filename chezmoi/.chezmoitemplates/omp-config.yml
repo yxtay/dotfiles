@@ -10,8 +10,6 @@ title:
 hideThinkingBlock: true
 display:
   toolActivity: concise
-tui:
-  screen: fullscreen
 compaction:
   thresholdTokens: 300000
 checkpoint:
