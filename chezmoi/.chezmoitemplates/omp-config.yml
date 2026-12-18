@@ -19,11 +19,6 @@ mnemopi:
   scoping: per-project-tagged
 autolearn:
   enabled: true
-retry:
-  fallbackChains:
-    default:
-      - commandcode/deepseek/deepseek-v4.1-flash-fast
-      - commandcode/claude-sonnet-5-5
 tools:
   restrictedFolders:
     - ~/.aws
