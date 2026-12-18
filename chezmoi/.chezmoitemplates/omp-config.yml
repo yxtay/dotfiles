@@ -31,12 +31,11 @@ task:
 tools:
   approvalMode: write
   approval:
-    ctx_batch: allow
-    ctx_execute: allow
+    ctx_doctor: allow
     ctx_index: allow
-    ctx_purge: allow
     ctx_resume: allow
     ctx_search: allow
+    ctx_stats: allow
 bash:
   gitGuard: true
 secrets:
