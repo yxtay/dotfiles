@@ -8,10 +8,10 @@ if command -v claude >/dev/null; then
 fi
 
 # Hindsight daemon profile the hooks start on demand. The hooks merge into it, keeping these
-# values and adding the anthropic provider and key from ANTHROPIC_API_KEY. The port is the
-# plugin's default. The model is the gateway's alias for Haiku.
+# values and adding the anthropic provider and key from ANTHROPIC_API_KEY. The model is the
+# gateway's alias for Haiku; 8888 is Hindsight's default port (the flag is required).
 haiku=bedrock.claude-haiku-5-5
-uvx hindsight-embed@latest profile create coding-agent --merge --port 9077 \
+uvx hindsight-embed@latest profile create coding-agent --merge --port 8888 \
   --env HINDSIGHT_API_LLM_MODEL="${haiku}"
 
 # Stages the runtime and merges its hooks into every detected agent's config (idempotent);
