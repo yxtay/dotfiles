@@ -21,10 +21,7 @@ memory:
   backend: hindsight
 hindsight:
   apiUrl: http://127.0.0.1:9077
-  scoping: per-project-tagged
   bankId: coding
-mnemopi:
-  scoping: per-project-tagged
 autolearn:
   enabled: true
 lsp:
