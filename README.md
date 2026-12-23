@@ -59,7 +59,7 @@ pre-commit install
 memory per git project in every repo. `chezmoi apply` installs the hooks for every detected agent
 and `~/.hindsight/coding-agent.json` (`serverMode: daemon`) through `install all --server daemon`.
 The same script creates the `coding-agent` profile (model). The first hook starts a local daemon
-(`uvx hindsight-embed`, embedded Postgres, port 8888) that calls the LLM through the gateway with
+(`uvx hindsight-embed`, embedded Postgres, port 9077) that calls the LLM through the gateway with
 `ANTHROPIC_API_KEY`. Use `uvx hindsight-embed -p coding-agent daemon status|stop` to manage it.
 
 ## Agent skills
