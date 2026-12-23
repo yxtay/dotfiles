@@ -1,7 +1,13 @@
 {
   "serverMode": "daemon",
   "bankId": "shared",
-  "retainTags": ["project:{gitProject}"],
-  "retainMetadata": { "repo": "{gitRepoFullName}" },
-  "recallTags": ["project:{gitProject}"]
+  "retainTags": [
+    "project:{gitProject}"
+  ],
+  "retainMetadata": {
+    "repo": "{gitRepoFullName}"
+  },
+  "recallTags": [
+    "project:{gitProject}"
+  ]
 }
