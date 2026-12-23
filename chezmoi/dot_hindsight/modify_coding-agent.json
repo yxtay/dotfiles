@@ -3,11 +3,5 @@
 {{- if .chezmoi.stdin | trim -}}
 {{-   $current = fromJson .chezmoi.stdin -}}
 {{- end -}}
-{{- /* One static bank ("coding"), memories tagged and recalled per git project. */ -}}
-{{- $managed := dict
-  "serverMode" "daemon"
-  "dynamicBankId" false
-  "retainTags" (list "project:{gitProject}")
-  "recallTags" (list "project:{gitProject}")
--}}
-{{ mergeOverwrite $current $managed | toPrettyJson }}
+{{- $template := includeTemplate "hindsight.json" . | fromJson -}}
+{{ mergeOverwrite $current $template | toPrettyJson }}
