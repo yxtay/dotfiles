@@ -62,6 +62,9 @@ The same script creates the `coding-agent` profile (model). The first hook start
 (`uvx hindsight-embed`, embedded Postgres, port 9077) that calls the LLM through the gateway with
 `ANTHROPIC_API_KEY`. Use `uvx hindsight-embed -p coding-agent daemon status|stop` to manage it.
 
+`~/.hindsight/coding-agent.json` is merged from `chezmoi/dot_hindsight/modify_coding-agent.json`:
+one static bank (`coding`) for every repo, with memories tagged and recalled by `project:{gitProject}`.
+
 ## Agent skills
 
 Personal agent skills deployed by `chezmoi apply`. Agent-agnostic skills (`databricks`, `glab`, `okf`)
