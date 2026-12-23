@@ -31,4 +31,21 @@ if command -v atuin >/dev/null; then
   atuin setup --only --agent-history --agents claude-code
 fi
 
+{{ if not .is_ci -}}
+if command -v uvx >/dev/null && command -v npx >/dev/null; then
+  # Hindsight daemon profile the hooks start on demand. The hooks merge into it, keeping these
+  # values and adding the anthropic provider and key from ANTHROPIC_API_KEY. The port is the
+  # plugin's default. The model is the gateway's alias for Haiku; retention 0 keeps session
+  # turns (default 7 days).
+  haiku=bedrock.claude-haiku-5-5
+  uvx hindsight-embed@latest profile create coding-agent --merge --port 9077 \
+    --env HINDSIGHT_API_LLM_MODEL="${haiku}" \
+    --env HINDSIGHT_API_SESSION_RETENTION_DAYS=0
+
+  # Stages the runtime and merges its hooks into Claude Code's settings (idempotent);
+  # --server daemon writes ~/.hindsight/coding-agent.json.
+  npx --yes @vectorize-io/hindsight-coding-agents@latest install claude-code --server daemon
+fi
+{{- end }}
+
 {{- end }}
