@@ -58,8 +58,7 @@ pre-commit install
 [Hindsight](https://hindsight.ai/oss/sdks/integrations/coding-agents) gives Claude Code long-term
 memory per git project in every repo. `chezmoi apply` installs the Claude Code hooks and
 `~/.hindsight/coding-agent.json` (`serverMode: daemon`) through `install --server daemon`. The
-the same
-script creates the `coding-agent` profile (model, retention). The first hook starts a local daemon
+same script creates the `coding-agent` profile (model). The first hook starts a local daemon
 (`uvx hindsight-embed`, embedded Postgres, port 9077) that calls the LLM through the gateway with
 `ANTHROPIC_API_KEY`. Use `uvx hindsight-embed -p coding-agent daemon
 status|stop` to manage it.
