@@ -38,7 +38,6 @@
   },
   "plugins": [
     "context-mode",
-    "{{ .chezmoi.homeDir }}/.hindsight/coding-agents",
     "@devtheops/opencode-plugin-otel",
     "@dietrichgebert/ponytail",
   ],
