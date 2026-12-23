@@ -28,7 +28,7 @@ for entry in "${plugins[@]}"; do
 done
 
 if command -v atuin >/dev/null; then
-  atuin hook install claude-code
+  atuin setup --only --agent-history --agents claude-code
 fi
 
 {{- end }}
