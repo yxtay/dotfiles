@@ -18,7 +18,7 @@ compaction:
 checkpoint:
   enabled: true
 memory:
-  backend: mnemopi
+  backend: hindsight
 hindsight:
   apiUrl: http://127.0.0.1:9077
   scoping: per-project-tagged
