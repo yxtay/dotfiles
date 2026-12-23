@@ -28,7 +28,7 @@ for entry in "${plugins[@]}"; do
 done
 
 if command -v atuin >/dev/null; then
-  atuin setup --only --agent-history --agents claude-code --threads --daemon
+  atuin setup --only --agent-history --agents claude-code
 fi
 
 {{ if not .is_ci -}}
