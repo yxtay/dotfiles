@@ -11,6 +11,5 @@
   "recallTags": [
     "project:{gitProject}",
     "repo:{gitRepoFullName}"
-  ],
-  "recallTagsMatch": "all"
+  ]
 }

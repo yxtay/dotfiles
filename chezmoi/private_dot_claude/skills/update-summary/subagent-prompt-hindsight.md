@@ -26,7 +26,7 @@ session's `document_id`, its project and repo, and the time it was said.
    curl -s -m 30 -G "$API/v1/default/banks/shared/memories/list" \
      --data-urlencode time_field=mentioned_at \
      --data-urlencode "start_date=<START>" --data-urlencode "end_date=<END>" \
-     --data-urlencode tags=source:chat \
+     --data-urlencode tags=source:chat --data-urlencode tags_match=any_strict \
      --data-urlencode limit=200 --data-urlencode offset=<N> \
      | jq '{total, items: [.items[]
          | {document_id, repo: .metadata.repo, type: .fact_type, at: .mentioned_at, text,
@@ -34,6 +34,8 @@ session's `document_id`, its project and repo, and the time it was said.
    ```
 
    `time_field=mentioned_at` filters on when it was said, not on when the session was imported.
+   `tags_match=any_strict` drops the untagged `observation` facts, which the default `any` lets
+   through and dates by consolidation time.
 
 3. Clean and group:
    - Drop facts whose repo is `unknown` or whose project is `project:llm-subprocess-cwd`.
@@ -43,9 +45,7 @@ session's `document_id`, its project and repo, and the time it was said.
    - Group by `repo`, then by `document_id`, in chronological order. Skip a session whose
      facts show only exploration and no change.
    - Use `repo` (`owner/name`) as the workspace label; it matches the GitLab `project_path` and
-     the GitHub `repo` that step 3 matches against. `observation` facts (consolidated across
-     sessions) have a null `repo`: label them with their `project` tag instead, and merge them
-     into that repo's group when a fact there has the same project.
+     the GitHub `repo` that step 3 matches against.
 
 4. Treat "Assistant said ..." facts as the agent's claim; keep one only if the same session has
    a shell command or a commit that agrees, or the fact names an MR or PR.
