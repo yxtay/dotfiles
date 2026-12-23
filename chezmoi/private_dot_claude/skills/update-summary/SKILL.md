@@ -20,6 +20,8 @@ Parse `$ARGUMENTS` (order-independent):
   - Reject with an error if end < start or the expression is unrecognisable.
 - **Project filter**: `--project <pattern>` or `-p <pattern>` —
   case-insensitive substring matched against `workspace`.
+- **Source**: `--hindsight` reads sessions from Hindsight instead of cass and the cass-memory
+  diaries (trial; same output).
 
 ## Steps
 
@@ -56,7 +58,8 @@ before step 4. For ranges ≤ 7 days, process in a single pass.
 2. **Load sessions and shell history** in one `haiku` subagent per pass, run in the background,
    that returns only per-workspace task bullets. Brief it with the absolute path of this skill's
    `subagent-prompt.md` plus `START_DATE` (the local start date), `START` and `END` from
-   `window`. If the subagent cannot be spawned, follow that file inline.
+   `window`. If the subagent cannot be spawned, follow that file inline. With `--hindsight`, use
+   `subagent-prompt-hindsight.md` instead and ignore `index_exit`.
 
 3. **Synthesize** — sessions are returned in chronological order. Group by `workspace` yourself
    during synthesis, keeping that order within each group. Extract every distinct concrete task or
