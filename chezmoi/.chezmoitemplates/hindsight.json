@@ -1,0 +1,6 @@
+{
+  "serverMode": "daemon",
+  "dynamicBankId": false,
+  "retainTags": ["project:{gitProject}"],
+  "recallTags": ["project:{gitProject}"]
+}

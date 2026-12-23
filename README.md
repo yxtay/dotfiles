@@ -53,6 +53,18 @@ pre-commit install
 ./bin/cleanup-all.zsh
 ```
 
+## Agent memory (Hindsight)
+
+[Hindsight](https://hindsight.ai/oss/sdks/integrations/coding-agents) gives coding agents long-term
+memory per git project in every repo. `chezmoi apply` installs the hooks for every detected agent
+and `~/.hindsight/coding-agent.json` (`serverMode: daemon`) through `install all --server daemon`.
+The same script creates the `coding-agent` profile (model). The first hook starts a local daemon
+(`uvx hindsight-embed`, embedded Postgres, port 9077) that calls the LLM through the gateway with
+`ANTHROPIC_API_KEY`. Use `uvx hindsight-embed -p coding-agent daemon status|stop` to manage it.
+
+`~/.hindsight/coding-agent.json` is merged from `chezmoi/.chezmoitemplates/hindsight.json`:
+one static bank (`coding`) for every repo, with memories tagged and recalled by `project:{gitProject}`.
+
 ## Agent skills
 
 Personal agent skills deployed by `chezmoi apply`. Agent-agnostic skills (`databricks`, `glab`, `okf`)

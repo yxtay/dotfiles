@@ -18,9 +18,10 @@ compaction:
 checkpoint:
   enabled: true
 memory:
-  backend: mnemopi
-mnemopi:
-  scoping: per-project-tagged
+  backend: hindsight
+hindsight:
+  apiUrl: http://127.0.0.1:9077
+  bankId: coding
 autolearn:
   enabled: true
 lsp:
