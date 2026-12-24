@@ -1,6 +1,7 @@
 {
   "serverMode": "daemon",
   "dynamicBankId": false,
+  "autoInject": "thoughts",
   "retainTags": ["project:{gitProject}"],
   "recallTags": ["project:{gitProject}"]
 }
