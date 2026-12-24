@@ -64,7 +64,8 @@ gateway with `ANTHROPIC_API_KEY`. Use `uvx hindsight-embed -p coding-agent daemo
 manage it.
 
 `~/.hindsight/coding-agent.json` is merged from `chezmoi/.chezmoitemplates/hindsight.json`:
-one static bank (`coding`) for every repo, with memories tagged and recalled by `project:{gitProject}`.
+one static bank (`coding`) for every repo, with memories tagged and recalled by `project:{gitProject}`
+and a reranker score floor.
 
 ## Agent skills
 

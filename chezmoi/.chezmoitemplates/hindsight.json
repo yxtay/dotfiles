@@ -1,6 +1,7 @@
 {
   "serverMode": "daemon",
   "dynamicBankId": false,
+  "recallOptions": { "min_scores": { "reranker": 0.3 } },
   "retainTags": ["project:{gitProject}"],
   "recallTags": ["project:{gitProject}"]
 }
