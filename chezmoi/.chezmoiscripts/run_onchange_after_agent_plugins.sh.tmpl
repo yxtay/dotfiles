@@ -16,8 +16,7 @@ uvx hindsight-embed@latest profile create coding-agent --merge --port 9077 \
   --env HINDSIGHT_API_LLM_PROVIDER=anthropic \
   --env HINDSIGHT_API_LLM_MODEL="${haiku}" \
   --env HINDSIGHT_API_LLM_TRACE_DETAIL=metadata \
-  --env HINDSIGHT_API_EMBEDDINGS_LOCAL_MODEL=hindsight-ai/hs-embed-1 \
-  --env HINDSIGHT_API_SESSION_THOUGHTS=true
+  --env HINDSIGHT_API_EMBEDDINGS_LOCAL_MODEL=hindsight-ai/hs-embed-1
 
 # Stages the runtime and merges its hooks into every detected agent's config (idempotent);
 # --server daemon writes ~/.hindsight/coding-agent.json.
