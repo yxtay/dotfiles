@@ -58,17 +58,14 @@ pre-commit install
 [Hindsight](https://hindsight.ai/oss/sdks/integrations/coding-agents) gives coding agents long-term
 memory per git project in every repo. `chezmoi apply` installs the hooks for every detected agent
 and `~/.hindsight/coding-agent.json` (`serverMode: daemon`) through `install all --server daemon`.
-The same script creates the `coding-agent` profile (LLM and embedding model, trace detail). The
-first hook starts a local daemon (`uvx hindsight-embed`, embedded Postgres, port 9077) that calls
-the LLM through the gateway with `ANTHROPIC_API_KEY`. Use
-`uvx hindsight-embed -p coding-agent daemon status|stop` to manage it. Changing the embedding model
-leaves stored vectors in the old space: reseed the bank (or run `hindsight-admin reembed`).
+The same script creates the `coding-agent` profile (models, trace detail). The first hook starts a
+local daemon (`uvx hindsight-embed`, embedded Postgres, port 9077) that calls the LLM through the
+gateway with `ANTHROPIC_API_KEY`. Use `uvx hindsight-embed -p coding-agent daemon status|stop` to
+manage it. After changing the embedding model, reseed the bank or run `hindsight-admin reembed`.
 
 `~/.hindsight/coding-agent.json` is merged from `chezmoi/.chezmoitemplates/hindsight.json`:
-one static bank (`coding`) for every repo, with memories tagged and recalled by `project:{gitProject}`.
-`recallOptions` drops recalled memories scoring under 0.3 on the reranker (uncalibrated; revisit
-once the bank has data). `autoInject: thoughts` has Hindsight follow the session and send notes
-when memory helps (Claude Code and Codex only; other agents fall back to `reflect`).
+one static bank (`coding`) for every repo, with memories tagged and recalled by `project:{gitProject}`,
+live `thoughts` injection (Claude Code and Codex only) and a reranker score floor.
 
 ## Agent skills
 
