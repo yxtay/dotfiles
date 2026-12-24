@@ -66,8 +66,9 @@ leaves stored vectors in the old space: reseed the bank (or run `hindsight-admin
 
 `~/.hindsight/coding-agent.json` is merged from `chezmoi/.chezmoitemplates/hindsight.json`:
 one static bank (`coding`) for every repo, with memories tagged and recalled by `project:{gitProject}`.
-`autoInject: thoughts` has Hindsight follow the session and send notes when memory helps (Claude Code
-and Codex only; other agents fall back to `reflect`).
+`recallOptions` drops recalled memories scoring under 0.3 on the reranker (uncalibrated; revisit
+once the bank has data). `autoInject: thoughts` has Hindsight follow the session and send notes
+when memory helps (Claude Code and Codex only; other agents fall back to `reflect`).
 
 ## Agent skills
 
