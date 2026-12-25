@@ -21,6 +21,9 @@ uvx hindsight-embed@latest profile create coding-agent --merge --port 9077 \
 # Stages the runtime and merges its hooks into every detected agent's config (idempotent);
 # --server daemon writes ~/.hindsight/coding-agent.json.
 npx --yes @vectorize-io/hindsight-coding-agents@latest install all --server daemon
+
+# Graphify CLI (PyPI name has a double y); the skill below calls it.
+uv tool install --upgrade graphifyy
 {{- end }}
 
 agents=(universal)
@@ -38,6 +41,7 @@ repo_skills=(
   # Agent environment: skill routing, skill writing, retrospectives and setup
   mattpocock/skills=ask-matt,writing-for-agents,retro,setup-matt-pocock-skills
   herdrdev/herdr=herdr
+  Graphify-Labs/graphify=graphify
 )
 for entry in "${repo_skills[@]}"; do
   repo="${entry%%=*}"

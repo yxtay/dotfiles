@@ -76,6 +76,7 @@ brew "yarn"
 brew "ruff"
 brew "ty"
 brew "uv"
+uv "graphifyy"
 
 # dev tools
 brew "direnv"
