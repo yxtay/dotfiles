@@ -7,12 +7,16 @@ if command -v claude >/dev/null; then
   npx --yes ctx7 setup --cli --claude --yes
 fi
 
+# Installed tools make uvx use them; --upgrade keeps them current. graphifyy has a double y.
+uv tool install --upgrade hindsight-embed
+uv tool install --upgrade graphifyy
+
 # Hindsight daemon profile the hooks start on demand. The hooks merge into it, keeping these
 # values and adding the key from ANTHROPIC_API_KEY (kept out of this script so rotation reaches
 # the profile). The port is the plugin's default. The model is the gateway's alias for Haiku.
 # Trace detail "metadata" keeps prompts and replies out of the LLM trace.
 haiku=bedrock.claude-haiku-5-5
-uvx hindsight-embed@latest profile create coding-agent --merge --port 9077 \
+uvx hindsight-embed profile create coding-agent --merge --port 9077 \
   --env HINDSIGHT_API_LLM_PROVIDER=anthropic \
   --env HINDSIGHT_API_LLM_MODEL="${haiku}" \
   --env HINDSIGHT_API_LLM_TRACE_DETAIL=metadata \
@@ -21,9 +25,6 @@ uvx hindsight-embed@latest profile create coding-agent --merge --port 9077 \
 # Stages the runtime and merges its hooks into every detected agent's config (idempotent);
 # --server daemon writes ~/.hindsight/coding-agent.json.
 npx --yes @vectorize-io/hindsight-coding-agents@latest install all --server daemon
-
-# Graphify CLI (PyPI name has a double y); the skill below calls it.
-uv tool install --upgrade graphifyy
 {{- end }}
 
 agents=(universal)

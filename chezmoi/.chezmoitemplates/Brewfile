@@ -77,6 +77,7 @@ brew "ruff"
 brew "ty"
 brew "uv"
 uv "graphifyy"
+uv "hindsight-embed"
 
 # dev tools
 brew "direnv"
