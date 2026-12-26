@@ -119,7 +119,6 @@ evals=(
   direnv "direnv hook zsh"
   fzf "fzf --zsh"
   mise "mise activate zsh"
-  omp "omp completions zsh"
   pay-respects "pay-respects zsh --alias"
   zoxide "zoxide init zsh"
 )

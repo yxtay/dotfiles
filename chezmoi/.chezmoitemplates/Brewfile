@@ -4,7 +4,6 @@
 
 tap "anomalyco/tap", trusted: true
 tap "atlassian/acli", trusted: true
-tap "can1357/tap", trusted: true
 tap "databricks/tap", trusted: true
 tap "dicklesworthstone/tap", trusted: true
 tap "hashicorp/tap", trusted: true
