@@ -4,7 +4,6 @@
 
 tap "anomalyco/tap", trusted: true
 tap "atlassian/acli", trusted: true
-tap "can1357/tap", trusted: true
 tap "databricks/tap", trusted: true
 tap "dicklesworthstone/tap", trusted: true
 tap "hashicorp/tap", trusted: true
@@ -119,7 +118,6 @@ brew "kubernetes-cli"
 brew "dicklesworthstone/tap/cass"
 brew "dicklesworthstone/tap/cm"
 brew "ctx7"
-brew "can1357/tap/omp"
 brew "anomalyco/tap/opencode-v2"
 
 {{- if eq .chezmoi.os "darwin" }}
@@ -191,6 +189,8 @@ cask "slack"
 cask "zoom"
 
 # dev
+cask "antigravity"
+cask "antigravity-cli"
 cask "claude-code"
 cask "gcloud-cli"
 cask "github"
