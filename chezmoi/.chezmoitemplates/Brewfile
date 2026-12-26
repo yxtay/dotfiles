@@ -80,6 +80,7 @@ uv "graphifyy"
 uv "hindsight-embed"
 
 # dev tools
+brew "ast-grep"
 brew "direnv"
 brew "just"
 brew "libomp"
