@@ -59,11 +59,12 @@ pre-commit install
 memory per git project in every repo. `chezmoi apply` installs the hooks for every detected agent
 and `~/.hindsight/coding-agent.json` (`serverMode: daemon`) through `install all --server daemon`.
 The same script creates the `coding-agent` profile (models, trace detail). The first hook starts a
-local daemon (`uvx hindsight-embed`, embedded Postgres, port 9077) that calls the LLM through the
-gateway with `ANTHROPIC_API_KEY`. `hindsight-embed` is a `uv tool` on `PATH`; use
-`hindsight-embed -p coding-agent daemon status|stop` to manage it. The `hindsight` CLI
-(`~/.local/bin`) is a chezmoi external tracking the latest release, so `chezmoi apply` refreshes it
-weekly; `uv tool upgrade --all` does not touch it.
+local daemon (the plugin runs `uvx hindsight-embed@latest`, which ignores the installed tool;
+embedded Postgres, port 9077) that calls the LLM through the gateway with `ANTHROPIC_API_KEY`.
+`hindsight-embed` is also a `uv tool` on `PATH`; manage the daemon with
+`hindsight-embed -p coding-agent daemon status|stop`. The `hindsight` CLI (`~/.local/bin`) is a
+chezmoi external tracking the latest release, so `chezmoi apply` refreshes it weekly;
+`uv tool upgrade --all` does not touch it.
 
 `~/.hindsight/coding-agent.json` is merged from `chezmoi/.chezmoitemplates/hindsight.json`:
 one static bank (`coding`) for every repo, with memories tagged and recalled by `project:{gitProject}`

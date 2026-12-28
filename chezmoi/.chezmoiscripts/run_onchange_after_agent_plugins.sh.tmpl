@@ -16,7 +16,7 @@ uv tool install "graphifyy[pdf,sql,terraform]"
 # the profile). The port is the plugin's default. The model is the gateway's alias for Haiku.
 # Trace detail "metadata" keeps prompts and replies out of the LLM trace.
 haiku=bedrock.claude-haiku-5-5
-uvx hindsight-embed profile create coding-agent --merge --port 9077 \
+hindsight-embed profile create coding-agent --merge --port 9077 \
   --env HINDSIGHT_API_LLM_PROVIDER=anthropic \
   --env HINDSIGHT_API_LLM_MODEL="${haiku}" \
   --env HINDSIGHT_API_LLM_TRACE_DETAIL=metadata \
