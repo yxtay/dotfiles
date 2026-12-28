@@ -1,4 +1,4 @@
-{{- /* Deep merge .tpl over .cur as JSON: objects merge, scalars take .tpl, arrays take .tpl unless their key is in .union (then union, sorted). */ -}}
+{{- /* Args: (list CURRENT TEMPLATE UNION_KEYS). Deep merge TEMPLATE over CURRENT as JSON: objects merge, scalars take TEMPLATE, arrays take TEMPLATE unless their key is in UNION_KEYS (then union, sorted). */ -}}
 {{- $q := `
 def dm($a; $b; $k; $u):
   if ($a|type)=="object" and ($b|type)=="object" then
@@ -8,4 +8,4 @@ def dm($a; $b; $k; $u):
   else $b end;
 dm(.cur; .tpl; ""; .union)
 ` -}}
-{{ dict "cur" .cur "tpl" .tpl "union" (.union | default list) | jq $q | first | toJson }}
+{{ dict "cur" (index . 0) "tpl" (index . 1) "union" (index . 2) | jq $q | first | toJson }}
