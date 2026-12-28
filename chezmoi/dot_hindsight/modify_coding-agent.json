@@ -4,4 +4,6 @@
 {{-   $current = fromJson .chezmoi.stdin -}}
 {{- end -}}
 {{- $template := includeTemplate "hindsight.json" . | fromJson -}}
+{{- /* The merge keeps keys the template no longer has; unset autoInject to use the plugin default (reflect). */ -}}
+{{- $current = unset $current "autoInject" -}}
 {{ mergeOverwrite $current $template | toPrettyJson }}
