@@ -1,10 +1,10 @@
-{{- /* Args: (list CURRENT TEMPLATE UNION_KEYS). Deep merge TEMPLATE over CURRENT as JSON: objects merge, scalars take TEMPLATE, arrays take TEMPLATE unless their key is in UNION_KEYS (then union, sorted). */ -}}
+{{- /* Args: (list CURRENT TEMPLATE UNION_KEYS). Deep merge TEMPLATE over CURRENT as JSON: objects merge, scalars take TEMPLATE, arrays take TEMPLATE unless their key is in UNION_KEYS (then union, sorted); "*" in UNION_KEYS unions every array. */ -}}
 {{- $q := `
 def dm($a; $b; $k; $u):
   if ($a|type)=="object" and ($b|type)=="object" then
     reduce ($b|keys[]) as $key ($a;
       .[$key] = (if has($key) then dm(.[$key]; $b[$key]; $key; $u) else $b[$key] end))
-  elif ($a|type)=="array" and ($b|type)=="array" and any(($u // [])[]; . == $k) then ($a + $b | unique)
+  elif ($a|type)=="array" and ($b|type)=="array" and any(($u // [])[]; . == $k or . == "*") then ($a + $b | unique)
   else $b end;
 dm(.cur; .tpl; ""; .union)
 ` -}}
