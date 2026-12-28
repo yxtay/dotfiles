@@ -6,6 +6,6 @@ def dm($a; $b; $k; $u):
       .[$key] = (if has($key) then dm(.[$key]; $b[$key]; $key; $u) else $b[$key] end))
   elif ($a|type)=="array" and ($b|type)=="array" and any(($u // [])[]; . == $k or . == "*") then ($a + $b | unique)
   else $b end;
-dm(.cur; .tpl; ""; .union)
+dm(.cur | fromjson; .tpl | fromjson; ""; .union)
 ` -}}
-{{ dict "cur" (index . 0) "tpl" (index . 1) "union" (index . 2) | jq $q | first | toJson }}
+{{ dict "cur" (index . 0 | toJson) "tpl" (index . 1 | toJson) "union" (index . 2) | jq $q | first | toJson }}

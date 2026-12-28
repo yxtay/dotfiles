@@ -5,7 +5,7 @@
 {{- end -}}
 {{- $template := includeTemplate "claude-settings.json" . | fromJson -}}
 {{- $union := list "allow" "ask" "deny" "additionalDirectories" -}}
-{{- $merged := includeTemplate "merge-union.json" (list $current $template $union) | fromJson -}}
+{{- $merged := includeTemplate "merge-union.tmpl" (list $current $template $union) | fromJson -}}
 {{- if hasKey $merged "extraKnownMarketplaces" -}}
 {{-   range $name, $marketplace := $merged.extraKnownMarketplaces -}}
 {{-     $merged = setValueAtPath (list "extraKnownMarketplaces" $name "autoUpdate") true $merged -}}
