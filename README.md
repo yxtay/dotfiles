@@ -98,7 +98,7 @@ Current skills:
 - `glab` — GitLab merge requests, issues, CI/CD pipelines, pipeline jobs, and repositories
 - `graphify-hooks` — hooks-only skill-dir plugin: `graphify hook-guard` nudges Claude Code toward
   the graphify knowledge graph on Bash/Grep/Read/Glob calls (and after compaction); inert in repos
-  without `graphify-out/`. The CLI comes from the Brewfile, the skill from the agent plugins script
+  without `graphify-out/`. The CLI and skill come from the agent plugins script
 - `jira-plan-breakdown` — break a plan/spec into Jira tickets (parent, subtasks, blocking links),
   reusing `to-tickets` slicing
 - `okf` — OKF skill + wiki maintenance hook that distils cass-memory session diaries into the
