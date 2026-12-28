@@ -1,0 +1,34 @@
+.env
+.env.*
+!.env.example
+.envrc
+
+*.bak*
+*.cache
+*-cache
+*_cache
+*.tmp
+
+# python
+__pycache__
+*.py[codz]
+.venv
+
+# node
+node_modules
+
+# graphify
+.gitattributes
+graphify-out/
+.husky/post-checkout
+.husky/post-commit
+.husky/post-merge
+.husky/post-rewrite
+
+# claude
+**/.claude/.cc-writes/
+**/.claude/settings.local.json
+.scratch
+
+# antigravity
+.antigravitycli/
