@@ -20,8 +20,6 @@ brew "herdr"
 brew "tlrc"
 brew "zoxide"
 
-cargo "pay-respects"
-
 # system
 brew "btop"
 brew "duf"
