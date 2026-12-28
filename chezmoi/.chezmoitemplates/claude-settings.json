@@ -78,8 +78,7 @@
       "Read(~/.gnupg/**)",
       "Read(~/.kube/**)",
       "Read(~/.ssh/**)"
-    ],
-    "deny": []
+    ]
   },
   "sandbox": {
     "enabled": true,
