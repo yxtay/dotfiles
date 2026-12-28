@@ -4,4 +4,4 @@
 {{-   $current = fromJsonc .chezmoi.stdin -}}
 {{- end -}}
 {{- $template := includeTemplate "opencode.jsonc" . | fromJsonc -}}
-{{ mergeOverwrite $current $template | toPrettyJson }}
+{{ includeTemplate "merge-union.json" (dict "cur" $current "tpl" $template "union" (list "plugins")) | fromJson | toPrettyJson }}

@@ -1,0 +1,11 @@
+{{- /* Deep merge .tpl over .cur as JSON: objects merge, scalars take .tpl, arrays take .tpl unless their key is in .union (then union, sorted). */ -}}
+{{- $q := `
+def dm($a; $b; $k; $u):
+  if ($a|type)=="object" and ($b|type)=="object" then
+    reduce ($b|keys[]) as $key ($a;
+      .[$key] = (if has($key) then dm(.[$key]; $b[$key]; $key; $u) else $b[$key] end))
+  elif ($a|type)=="array" and ($b|type)=="array" and any(($u // [])[]; . == $k) then ($a + $b | unique)
+  else $b end;
+dm(.cur; .tpl; ""; .union)
+` -}}
+{{ dict "cur" .cur "tpl" .tpl "union" (.union | default list) | jq $q | first | toJson }}
