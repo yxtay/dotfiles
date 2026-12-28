@@ -6,3 +6,14 @@
   executable = true
   refreshPeriod = "168h"
 {{- end }}
+
+[".local/bin/pay-respects"]
+  type = "archive-file"
+{{- if eq .chezmoi.os "darwin" }}
+  url = "{{ gitHubLatestReleaseAssetURL "iffse/pay-respects" (printf "pay-respects-*-%s-apple-darwin.tar.zst" .arch) }}"
+{{- else }}
+  url = "{{ gitHubLatestReleaseAssetURL "iffse/pay-respects" (printf "pay-respects-*-%s-unknown-linux-musl.tar.zst" .arch) }}"
+{{- end }}
+  path = "pay-respects"
+  executable = true
+  refreshPeriod = "168h"
