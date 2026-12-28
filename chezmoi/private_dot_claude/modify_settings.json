@@ -4,7 +4,8 @@
 {{-   $current = fromJson .chezmoi.stdin -}}
 {{- end -}}
 {{- $template := includeTemplate "claude-settings.json" . | fromJson -}}
-{{- $merged := mergeOverwrite $current $template -}}
+{{- $union := list "allow" "ask" "deny" "additionalDirectories" -}}
+{{- $merged := includeTemplate "merge-union.json" (list $current $template $union) | fromJson -}}
 {{- if hasKey $merged "extraKnownMarketplaces" -}}
 {{-   range $name, $marketplace := $merged.extraKnownMarketplaces -}}
 {{-     $merged = setValueAtPath (list "extraKnownMarketplaces" $name "autoUpdate") true $merged -}}

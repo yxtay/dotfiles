@@ -13,11 +13,14 @@ The cass index may have just ended with a partial-scan warning (exit 9); session
    ```sh
    cass sessions --since "<START_DATE>" --limit 1000 --json \
      | jq '[.sessions[]
+         | .modified //= .ended_at
          | select(.path | contains("/subagents/") | not)
          | select(.human_turns > 1)
          | select(.modified >= "<START>" and .modified <= "<END>")
          | {path, workspace, agent, title, modified, message_count}]'
    ```
+
+   `.modified //= .ended_at` is for opencode sessions, whose `modified` is null.
 
    If empty, report "No cass sessions found" and continue.
 
