@@ -3,6 +3,9 @@
   "model": "commandcode/deepseek/deepseek-v4.1-flash",
   "share": "disabled",
   "formatter": true,
+  "compaction": {
+    "buffer": 16000,
+  },
   "experimental": {
     "todo": true,
   },
@@ -30,7 +33,16 @@
       "models": {
         "deepseek/deepseek-v4.1-flash": {
           "limit": {
-            "context": 300000,
+            "context": 262144,
+          },
+        },
+      },
+    },
+    "opencode-go": {
+      "models": {
+        "deepseek-v4.1-flash": {
+          "limit": {
+            "context": 262144,
           },
         },
       },
