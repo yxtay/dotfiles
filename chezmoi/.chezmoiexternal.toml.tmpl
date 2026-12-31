@@ -7,6 +7,14 @@
   refreshPeriod = "168h"
 {{- end }}
 
+{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64") }}
+[".local/bin/gwscli"]
+  type = "file"
+  url = "https://dl.google.com/workspace-cli/macos_silicon/gwscli"
+  executable = true
+  refreshPeriod = "168h"
+{{- end }}
+
 [".local/bin/hindsight"]
   type = "file"
   url = "{{ gitHubLatestReleaseAssetURL "vectorize-io/hindsight" (printf "hindsight-%s-%s" .chezmoi.os .chezmoi.arch) }}"
@@ -23,11 +31,3 @@
   path = "pay-respects"
   executable = true
   refreshPeriod = "168h"
-{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64") }}
-
-[".local/bin/gwscli"]
-  type = "file"
-  url = "https://dl.google.com/workspace-cli/macos_silicon/gwscli"
-  executable = true
-  refreshPeriod = "168h"
-{{- end }}
